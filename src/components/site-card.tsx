@@ -53,7 +53,7 @@ export function SiteCard({ project, badge, lang = "pt", onOpenDetails }: SiteCar
           )}
           <h3 className="font-headline-md text-headline-md mb-2">{project.title}</h3>
           <p className="text-on-surface-variant mb-6 line-clamp-2">{project.description}</p>
-          <div className="flex flex-wrap gap-2 mb-6">
+          <div className="flex flex-wrap gap-2 mt-auto mb-6">
             {project.technologies.slice(0, 3).map((tech) => (
               <span
                 key={tech.name}
@@ -68,7 +68,7 @@ export function SiteCard({ project, badge, lang = "pt", onOpenDetails }: SiteCar
               </span>
             )}
           </div>
-          <div className="flex gap-3 mt-auto">
+          <div className="flex gap-3">
             {project.demoUrl && (
               <Button
                 render={<a href={project.demoUrl} target="_blank" rel="noopener noreferrer" />}

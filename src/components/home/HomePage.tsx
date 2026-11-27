@@ -151,7 +151,7 @@ export default function Home({ lang = "pt" }: HomePageProps) {
   const FeaturedCard = ({ project }: { project: ProjectDetails }) => (
     <div className="glass-card rounded-lg overflow-hidden group">
       <div className="grid grid-cols-1 lg:grid-cols-2">
-        <div className="relative overflow-hidden aspect-video lg:aspect-auto">
+        <div className="relative overflow-hidden aspect-video">
           <img
             src={project.image || "/placeholder.svg"}
             alt={project.title}
@@ -159,7 +159,7 @@ export default function Home({ lang = "pt" }: HomePageProps) {
             height={600}
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors duration-500" />
         </div>
