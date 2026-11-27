@@ -17,7 +17,6 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const [showDetails, setShowDetails] = useState(false)
 
   const isPrivate = project.status === "private"
-  const isDemoOnly = project.status === "demo-only"
   const isPublic = project.status === "public"
 
   return (
@@ -55,10 +54,6 @@ export function ProjectCard({ project }: ProjectCardProps) {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <CardTitle className="font-display text-xl font-bold tracking-tight text-zinc-100 md:text-2xl">{project.title}</CardTitle>
-            </div>
-            <div className="flex gap-1.5">
-              {isPrivate && <Badge className="rounded-full bg-zinc-800 text-[10px] uppercase tracking-wider text-zinc-400 border-none">Privado</Badge>}
-              {isDemoOnly && <Badge className="rounded-full bg-amber-500/10 text-[10px] uppercase tracking-wider text-amber-500 border border-amber-500/20">Demo</Badge>}
             </div>
           </div>
           <CardDescription className="line-clamp-2 text-sm leading-relaxed text-zinc-400">
@@ -111,17 +106,6 @@ export function ProjectCard({ project }: ProjectCardProps) {
             <div className="flex h-9 flex-1 items-center justify-center rounded-md bg-zinc-800/40 text-[10px] font-medium uppercase tracking-wider text-zinc-300">
               <Lock className="mr-1.5 h-3 w-3" /> Privado
             </div>
-          )}
-
-          {project.codeUrl && isPublic && (
-            <Button
-              variant="outline"
-              
-              className="flex-1"
-              render={<a href={project.codeUrl} target="_blank" rel="noopener noreferrer" />}
-            >
-              <Code className="mr-1.5 h-3.5 w-3.5" /> Código
-            </Button>
           )}
         </CardFooter>
       </Card>

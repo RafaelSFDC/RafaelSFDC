@@ -232,7 +232,6 @@ export default function Home({ lang = "pt" }: HomePageProps) {
               <SiteCard
                 key={site.id}
                 project={site}
-                badge={t.sections.works.badgeClient}
                 lang={lang}
                 onOpenDetails={() => handleOpenDetails(site)}
               />

@@ -101,7 +101,7 @@ function DialogBody({
     <div
       data-slot="dialog-body"
       className={cn(
-        "dialog-scroll scroll-fade-y min-h-0 flex-1 overflow-y-auto overscroll-contain",
+        "dialog-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain",
         className
       )}
       {...props}

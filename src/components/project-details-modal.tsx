@@ -20,7 +20,6 @@ interface ProjectDetailsModalProps {
 
 export function ProjectDetailsModal({ project, open, onOpenChange }: ProjectDetailsModalProps) {
   const isPrivate = project.status === "private"
-  const isDemoOnly = project.status === "demo-only"
   const isPublic = project.status === "public"
 
   return (
@@ -29,8 +28,6 @@ export function ProjectDetailsModal({ project, open, onOpenChange }: ProjectDeta
         <DialogHeader className="shrink-0 space-y-1.5">
           <div className="flex items-center gap-3 flex-wrap">
             <DialogTitle className="text-2xl">{project.title}</DialogTitle>
-            {isPrivate && <Badge className="bg-zinc-700 text-zinc-300">Privado</Badge>}
-            {isDemoOnly && <Badge className="bg-amber-600/20 text-amber-400 border-amber-500/30">Demo</Badge>}
           </div>
           <DialogDescription className="text-zinc-400">{project.description}</DialogDescription>
         </DialogHeader>
@@ -123,16 +120,6 @@ export function ProjectDetailsModal({ project, open, onOpenChange }: ProjectDeta
                   render={<a href={project.demoUrl} target="_blank" rel="noopener noreferrer" />}
                 >
                   <ExternalLink className="mr-2 h-4 w-4" /> Visitar Site
-                </Button>
-              )}
-
-              {/* Só mostra o código fonte se for público (não demo-only) */}
-              {project.codeUrl && isPublic && (
-                <Button
-                  variant="outline"
-                  render={<a href={project.codeUrl} target="_blank" rel="noopener noreferrer" />}
-                >
-                  <Code className="mr-2 h-4 w-4" /> Código Fonte
                 </Button>
               )}
             </>

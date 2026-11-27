@@ -21,7 +21,7 @@
 
 ## Principais Produtos SaaS & Projetos
 - [Kataly](https://kataly.com.br): Plataforma SaaS all-in-one multi-workspace para negócios digitais com 4 verticais, WhatsApp Cloud API oficial com IA, workflows em nós e Cloudflare Edge. [Código](https://github.com/RafaelSFDC/kataly)
-- [Cadence](https://cadence.rafaelsfcarvalho.workers.dev/): Plataforma SaaS ágil e multi-tenant para times modernos com projetos, tarefas, formulários dinâmicos de intake, presença em tempo real e automações com IA.
+- [Cadenty](https://cadenty.app/): Plataforma SaaS de gestão de projetos com 6 visões sincronizadas (Lista, Kanban, Calendário, Cronograma Gantt, Painel e Arquivos), aprovações em 1 clique pelo WhatsApp Oficial da Meta, formulários públicos de briefing, automações com IA sob revisão humana e preço fixo em Reais por equipe.
 - [Reroll](https://reroll.rafaelsfcarvalho.workers.dev/): Plataforma completa de catálogo e comunidade social para animes, mangás, games, séries e livros com chat em tempo real via Cloudflare Durable Objects e WebRTC. [Código](https://github.com/RafaelSFDC/Reroll)
 
 ## Links do Site & Documentação

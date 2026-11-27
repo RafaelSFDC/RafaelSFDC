@@ -108,23 +108,23 @@ Não apenas escrevo código: **projeto arquiteturas**, **tomo decisões de produ
 
 ---
 
-### ⏱️ [Cadence](https://cadence.rafaelsfcarvalho.workers.dev/) — Plataforma Ágil & Colaboração em Tempo Real
+### ⏱️ [Cadenty](https://cadenty.app/) — Gestão de Projetos & Aprovações no WhatsApp Oficial
 
-> Sistema operacional ágil e multi-tenant para times de alta performance. Gestão de demandas, formulários dinâmicos de intake, colaboração ao vivo e automações com IA.
+> Plataforma SaaS de gestão de projetos para agências e equipes de serviços: 6 visões sincronizadas, briefings públicos, automações com IA sob revisão humana, aprovações em 1 clique pelo WhatsApp Oficial da Meta e preço fixo em Reais.
 
 | Feature | Detalhe |
 |---|---|
-| 🏢 **Isolamento Multi-Tenant** | Workspaces estritamente isolados com RBAC, convites de equipe e faturamento independente |
-| 📋 **Gestão Ágil Completa** | Quadros Kanban, listas, sprints e metas estratégicas (OKRs) com navegação 0ms sem bloqueios |
-| 📝 **Formulários Dinâmicos** | Construtor visual de formulários para intake público com conversão automática em tarefas |
-| ⚡ **Presença & Tempo Real** | Colaboração ao vivo e sincronização persistente via Cloudflare Durable Objects |
-| 🤖 **Triagem Inteligente com IA** | Classificação automatizada de demandas, sugestão de responsáveis e resumos de contexto |
-| 💳 **Billing por Workspace** | Planos e assinaturas Stripe Checkout configurados de forma autônoma por organização |
+| ✅ **Aprovações no WhatsApp Oficial** | Clientes aprovam entregas em 1 clique pela Meta Cloud API sem criar conta, com trava de conclusão e auditoria |
+| 📋 **6 Visões Sincronizadas** | Lista, Quadro Kanban (com WIP), Calendário, Cronograma Gantt com dependências, Painel de métricas e Arquivos |
+| 📝 **Formulários Públicos de Briefing** | Links compartilháveis por projeto que convertem demandas direto na coluna certa do Kanban |
+| ⚡ **Adoção no 1º Dia** | Workspace pré-configurado em 5 áreas fixas (Início, Minhas Tarefas, Caixa de Entrada, Projetos, Equipes) |
+| 🤖 **Regras & IA sob Revisão** | Automações por etapa/prazo e assistente de IA opt-in com confirmação humana (sem treino em dados do cliente) |
+| 💳 **Preço Fixo em Reais** | Planos por equipe com NF-e (Free, Essencial, Pro/Agências e Enterprise) e clientes/leitores sempre a R$ 0 |
 
-**Stack:** TanStack Start · React 19 · Cloudflare Workers (D1, R2, Durable Objects) · Drizzle ORM · Better Auth · Stripe Billing · Tailwind CSS v4
+**Stack:** TanStack Start · React 19 · Cloudflare Workers (D1, R2, Durable Objects) · Drizzle ORM · Meta WhatsApp Cloud API · Better Auth · Stripe Billing · Tailwind CSS v4
 
-[![Demo](https://img.shields.io/badge/Demo-Live-success?style=flat-square)](https://cadence.rafaelsfcarvalho.workers.dev/)
-[![Status](https://img.shields.io/badge/Status-Comercial_/_Closed--Source-blueviolet?style=flat-square)](https://cadence.rafaelsfcarvalho.workers.dev/)
+[![Site](https://img.shields.io/badge/🌐_Site-cadenty.app-0066FF?style=flat-square)](https://cadenty.app/)
+[![Status](https://img.shields.io/badge/Status-Produção_/_Comercial-blueviolet?style=flat-square)](https://cadenty.app/)
 
 ---
 

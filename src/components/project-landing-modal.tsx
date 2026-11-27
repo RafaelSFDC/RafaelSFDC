@@ -155,8 +155,7 @@ function HighlightsGrid({ highlights }: { highlights: NonNullable<ProjectDetails
 // ─── Section Title ─────────────────────────────────────────────────────────────
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="text-xs font-semibold uppercase tracking-widest text-[#FD4E27]/70 mb-4 flex items-center gap-2">
-      <span className="w-4 h-px bg-[#FD4E27]/50" />
+    <h3 className="text-xs font-semibold uppercase tracking-widest text-[#FD4E27]/70 mb-4">
       {children}
     </h3>
   )
@@ -216,14 +215,6 @@ function SaaSContent({ project }: { project: ProjectDetails }) {
         <SectionTitle>Sobre o Produto</SectionTitle>
         <p className="text-white/65 leading-relaxed text-sm md:text-base">{project.longDescription}</p>
       </div>
-
-      {/* Highlights */}
-      {project.highlights && project.highlights.length > 0 && (
-        <div>
-          <SectionTitle>Diferenciais</SectionTitle>
-          <HighlightsGrid highlights={project.highlights} />
-        </div>
-      )}
 
       {/* Features */}
       {project.features && project.features.length > 0 && (
@@ -431,11 +422,6 @@ function WhiteLabelContent({ project }: { project: ProjectDetails }) {
           <CTASecondary href={getWhatsAppUrl(project.title, "acquire")} icon={ArrowRight}>
             Quero Adquirir
           </CTASecondary>
-          {project.codeUrl && project.status === "public" && (
-            <CTASecondary href={project.codeUrl} icon={Code}>
-              Ver Código Fonte
-            </CTASecondary>
-          )}
         </div>
       </div>
     </div>
@@ -468,15 +454,10 @@ function FooterActions({ project }: { project: ProjectDetails }) {
     <>
       {project.demoUrl && (
         <CTAPrimary href={project.demoUrl} icon={ExternalLink} className={size}>
-          Visitar Demo
+          Visitar Site
         </CTAPrimary>
       )}
-      {project.codeUrl && isPublic && (
-        <CTASecondary href={project.codeUrl} icon={Code} className={size}>
-          Ver Código Fonte
-        </CTASecondary>
-      )}
-      {!project.demoUrl && !project.codeUrl && (
+      {!project.demoUrl && (
         <CTASecondary href={getWhatsAppUrl(project.title, "demo")} icon={MessageCircle} className={size}>
           Solicitar Demonstração
         </CTASecondary>
@@ -495,22 +476,7 @@ interface ProjectLandingModalProps {
   onOpenChange: (open: boolean) => void
 }
 
-const TYPE_LABELS: Record<string, { label: string; color: string }> = {
-  saas: { label: "Produto SaaS", color: "bg-violet-500/15 text-violet-300 border-violet-500/25" },
-  client: { label: "Projeto de Cliente", color: "bg-emerald-500/15 text-emerald-300 border-emerald-500/25" },
-  whitelabel: { label: "White Label", color: "bg-amber-500/15 text-amber-300 border-amber-500/25" },
-}
-
-const STATUS_LABELS: Record<string, { label: string; color: string }> = {
-  public: { label: "Open Source", color: "bg-[#FD4E27]/10 text-[#FD4E27] border-[#FD4E27]/20" },
-  "demo-only": { label: "Demo", color: "bg-amber-500/10 text-amber-400 border-amber-500/20" },
-  private: { label: "Privado", color: "bg-zinc-700/50 text-zinc-400 border-zinc-600/30" },
-}
-
 export function ProjectLandingModal({ project, open, onOpenChange }: ProjectLandingModalProps) {
-  const typeLabel = TYPE_LABELS[project.type] || TYPE_LABELS.saas
-  const statusLabel = STATUS_LABELS[project.status]
-
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent hideCloseButton className="flex flex-col gap-0 overflow-hidden text-white w-full max-w-[calc(100vw-1.5rem)] sm:max-w-4xl dialog-max-h p-0 rounded-lg shadow-2xl ">
@@ -521,18 +487,6 @@ export function ProjectLandingModal({ project, open, onOpenChange }: ProjectLand
         <div className="shrink-0 px-6 py-4 border-b border-white/6 flex items-start justify-between gap-4">
 
           <div className="flex-1 min-w-0">
-            {/* Type + Status badges */}
-            <div className="flex flex-wrap gap-2 mb-2">
-              <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider border ${typeLabel.color}`}>
-                {typeLabel.label}
-              </span>
-              {project.status !== "private" && (
-                <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider border ${statusLabel.color}`}>
-                  {statusLabel.label}
-                </span>
-              )}
-            </div>
-
             <h2 className="text-xl md:text-2xl font-bold text-white leading-tight">{project.title}</h2>
             {project.tagline && (
               <p className="text-white/50 text-sm mt-1 leading-snug">{project.tagline}</p>
