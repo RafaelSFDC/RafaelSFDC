@@ -13,8 +13,7 @@ import {
   FolderKanban,
   Briefcase,
   Code2,
-  Search,
-  CheckCircle,
+  User,
   ExternalLink,
   Eye,
   Mail,
@@ -285,7 +284,7 @@ export default function Home({ lang = "pt" }: HomePageProps) {
         {/* Sobre */}
         <Section id="sobre">
           <SectionHeader
-            icon={Search}
+            icon={User}
             title={t.sections.about.title}
             description={t.sections.about.description}
           />
@@ -309,8 +308,7 @@ export default function Home({ lang = "pt" }: HomePageProps) {
               </h3>
               <ul className="space-y-6">
                 {t.sections.about.items.map((item, idx) => (
-                  <li key={idx} className="flex gap-4">
-                    <CheckCircle className="size-6 text-surface-tint shrink-0 mt-0.5" />
+                  <li key={idx}>
                     <div>
                       <h4 className="font-bold mb-1">{item.title}</h4>
                       <p className="text-on-surface-variant text-sm">
