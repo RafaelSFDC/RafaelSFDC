@@ -262,8 +262,8 @@ export const translations: Record<Locale, Translations> = {
     },
     resume: {
       label: "Resume",
-      fileName: "Curriculo_Rafael_Carvalho.pdf",
-      downloadPath: "/Curriculo_Rafael_Carvalho.pdf",
+      fileName: "Rafael_Carvalho_Resume_EN.pdf",
+      downloadPath: "/Rafael_Carvalho_Resume_EN.pdf",
     },
     footer: {
       copyright: "© 2026 Rafael SFDC. All rights reserved.",

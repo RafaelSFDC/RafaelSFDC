@@ -7,7 +7,8 @@
         "build": "astro build",
         "dev": "astro dev",
         "cf:preview": "wrangler pages dev dist",
-        "deploy": "astro build && wrangler pages deploy dist"
+        "deploy": "astro build && wrangler pages deploy dist",
+        "build:resume": "node scripts/build-resume.mjs"
     },
     "keywords": [],
     "author": "",

@@ -1,49 +1,61 @@
 # RAFAEL SILVA FERREIRA DE CARVALHO
-**Desenvolvedor Frontend / Engenheiro de Interface Sênior | React 19 • Next.js • TypeScript • Tailwind CSS**  
+**Desenvolvedor Frontend / Engenheiro de Interface Sênior | React 19 • TanStack Start • Next.js • TypeScript • Tailwind CSS**  
 Rio de Janeiro, RJ – Brasil (Disponível para Remoto / Híbrido)  
-Telefone / WhatsApp: [+55 (21) 97967-4045](https://wa.me/5521979674045) | Email: [rafaelsfcarvalho@outlook.com](mailto:rafaelsfcarvalho@outlook.com) / [rafaelhibiki@gmail.com](mailto:rafaelhibiki@gmail.com)  
+Telefone / WhatsApp: [+55 (21) 97967-4045](https://wa.me/5521979674045) | Email: [rafaelsfcarvalho@outlook.com](mailto:rafaelsfcarvalho@outlook.com)  
 [LinkedIn](https://www.linkedin.com/in/rafael-silva-ferreira-de-carvalho) | [GitHub](https://github.com/RafaelSFDC) | [Portfólio](https://rafaelsfcarvalho.com/)
 
 ---
 
 ## RESUMO PROFISSIONAL
-Engenheiro Frontend com 6 anos de experiência consolidada na construção de interfaces web fluidas, performáticas e de alta conversão. Especialista em **React (incluindo React 19), Next.js (App Router, Server Actions, SSR), TypeScript, TanStack e Tailwind CSS**. Foco extremo em **Core Web Vitals**, acessibilidade (WCAG), Design Systems escaláveis, SEO técnico e arquitetura de componentes reutilizáveis. Vivência em integração de APIs RESTful e GraphQL, WebSockets em tempo real e orquestração de estados complexos de ponta a ponta.
+Engenheiro Frontend com 5+ anos de experiência consolidada na construção de interfaces web fluidas, performáticas e de alta conversão. Especialista em **React (React 19), TanStack (Start, Router, Query), Next.js (App Router, SSR, SSG), TypeScript e Tailwind CSS**. Foco extremo em **Core Web Vitals**, acessibilidade (WCAG), Design Systems escaláveis, SEO técnico e arquitetura de componentes reutilizáveis. Vivência em integração de APIs RESTful, webhooks, WebSockets em tempo real, apps desktop com Tauri 2 e orquestração de estados complexos de ponta a ponta.
 
 ---
 
 ## HABILIDADES TÉCNICAS (PALAVRAS-CHAVE ATS)
-- **Frameworks & Bibliotecas Frontend:** React (React 18 / 19), Next.js (App Router, Page Router), TanStack Router, TanStack Query, Astro, React Native.
-- **Linguagens & Core Web:** TypeScript (tipagem estrita), JavaScript moderno (ESNext), HTML5 Semântico, CSS3 / CSS Modules, Sass.
-- **Estilização & Design Systems:** Tailwind CSS (v3 / v4), Shadcn UI, Radix UI, Framer Motion, Styled Components, Figma (UI/UX Handoff), Design Tokens.
-- **Gerenciamento de Estado & Data Fetching:** TanStack Query (React Query), Zustand, Context API, Redux Toolkit, SWR, Server Actions.
-- **Performance & Qualidade:** Core Web Vitals (LCP, FID, CLS, INP), SEO Técnico, Code Splitting, Lazy Loading, Acessibilidade (WCAG / a11y), Jest, React Testing Library.
-- **Ferramental & Build Tools:** Vite, Turbopack, Webpack, Git, GitHub Actions, npm, pnpm.
-- **Integração com Backend & Nuvem:** REST APIs, GraphQL, WebSockets, WebRTC, Cloudflare Pages, Vercel, Supabase.
+- **Frameworks & Bibliotecas Frontend:** React (React 18 / 19), TanStack Start, TanStack Router, TanStack Query, Next.js (App Router, SSR/SSG), Astro, React Native.
+- **Linguagens & Core Web:** TypeScript (tipagem estrita), JavaScript moderno (ESNext), HTML5 Semântico, CSS3, Rust (Tauri 2).
+- **Estilização & Design Systems:** Tailwind CSS (v3 / v4), Shadcn UI, Radix UI, Framer Motion, Figma (UI/UX Handoff), Design Tokens.
+- **Gerenciamento de Estado & Data Fetching:** TanStack Query, Zustand, Context API, React Hook Form, Zod.
+- **Performance & Qualidade:** Core Web Vitals (LCP, INP, CLS), SEO Técnico, Code Splitting, Lazy Loading, Acessibilidade (WCAG / a11y), Dados Estruturados (JSON-LD).
+- **Ferramental & Build Tools:** Vite, Git, GitHub Actions (CI/CD), pnpm, Docker.
+- **Integração com Backend & Nuvem:** REST APIs, Webhooks, WebSockets (Durable Objects), WebRTC, Cloudflare Pages/Workers, Better Auth.
 - **Idiomas:** Português (Nativo) | Inglês (Avançado / Conversação e Escrita Profissional).
 
 ---
 
-## EXPERIÊNCIA PROFISSIONAL & PROJETOS DE DESTAQUE
+## EXPERIÊNCIA PROFISSIONAL
 
-### Engenheiro Frontend & Arquiteto de Interfaces | Freelancer
-*Janeiro de 2018 – Presente*
-- Desenvolveu e entregou mais de 30 interfaces e plataformas web responsivas para e-commerces, sistemas corporativos e produtos SaaS.
-- Implementou Design Systems modulares e tipados em TypeScript, reduzindo o tempo de criação de novas telas em mais de 40% e garantindo consistência visual.
-- Realizou auditorias completas de performance e SEO, elevando consistentemente as métricas de Google Lighthouse para 95+ em Performance, Acessibilidade e Melhores Práticas.
+### Engenheiro Frontend & Arquiteto de Interfaces | Autônomo / Freelance
+*2021 – Presente*
+- Desenvolveu e entregou mais de 30 interfaces e plataformas web responsivas para produtos SaaS, e-commerces e sistemas corporativos.
+- Implementou Design Systems modulares e tipados em TypeScript com Tailwind CSS e Shadcn UI, acelerando a entrega de novas telas com consistência visual.
+- Realizou auditorias de performance e SEO técnico (Core Web Vitals, JSON-LD, SSR/SSG), garantindo carregamento rápido e alta indexabilidade.
+
+### Desenvolvedor Front-End (Freelancer) | Rede Trade
+*Agosto de 2023 – Janeiro de 2024*
+- Refatorou e expandiu módulos de dashboard corporativo em React.js e TypeScript, otimizando o tempo de renderização e a responsividade entre telas.
+- Integrou APIs REST de backend e participou do refinamento técnico de fluxos críticos junto ao time de produto.
+
+### Desenvolvedor Full-Stack (Freelancer) | Alucamp Máquinas
+*Fevereiro de 2024 – Março de 2024*
+- Construiu dashboard corporativa responsiva e CRM em Next.js e TypeScript para centralização de catálogo de máquinas, clientes e orçamentos.
+- Implementou controle de acesso baseado em papéis (RBAC) e gráficos analíticos interativos para acompanhamento de vendas.
+
+---
+
+## PROJETOS DE DESTAQUE & OPEN-SOURCE
 
 ### Kataly – Plataforma SaaS Multi-Workspace & Builder de Interfaces
-*[kataly.com.br](https://kataly.com.br)*
-- Conduziu a arquitetura frontend de uma plataforma multitenant com 4 verticais completas utilizando **React 19, TanStack Start e Tailwind CSS**.
-- Integrou construtor de páginas drag-and-drop dinâmico (Puck CMS) com IA para permitir que usuários não-técnicos personalizem storefronts em tempo real.
-- Desenvolveu interface gráfica interativa de nós e fluxogramas via XY Flow para modelagem de workflows de automação com feedback visual instantâneo.
-- Otimizou fluxos de checkout e conversão de pedidos com validação de formulários em tempo real (Zod + React Hook Form).
+*[kataly.com.br](https://kataly.com.br) | React 19 · TanStack Start · Tailwind CSS v4*
+- Conduziu a arquitetura frontend de uma plataforma multi-tenant com 4 verticais completas e storefronts públicos por workspace.
+- Integrou construtor visual drag-and-drop (Puck CMS) com IA e editor gráfico interativo de fluxos em nós via XY Flow.
+- Otimizou fluxos de checkout (Stripe/PIX) e formulários complexos com validação em tempo real via Zod e React Hook Form.
 
-### Reroll – Plataforma Social & Mídia em Tempo Real
-*[reroll.rafaelsfcarvalho.workers.dev](https://reroll.rafaelsfcarvalho.workers.dev/)*
-- Implementou interface imersiva de feed, catálogo e salas de áudio/chat em tempo real utilizando WebSockets e WebRTC com latência sub-segundo.
-- Aplicou técnicas de Virtualized Lists para renderização suave de milhares de itens de mídia sem perda de taxa de quadros (60 FPS constantes).
+### Cadenty – Gestão de Projetos com 6 Visões Sincronizadas
+*[cadenty.app](https://cadenty.app/) | React 19 · TanStack Start · Tailwind CSS v4*
+- Construiu interface rica com 6 visões sincronizadas em tempo real (Lista, Quadro Kanban com limite de WIP, Calendário, Cronograma Gantt com dependências, Painel e Arquivos).
+- Desenvolveu formulários públicos de briefing compartilháveis e fluxos de aprovação de clientes em 1 clique integrados ao WhatsApp Oficial da Meta.
 
-### Alucamp Máquinas – Dashboard de Gerenciamento & CRM
-*Fevereiro de 2024 – Março de 2024*
-- Desenvolveu dashboard corporativa responsiva e intuitiva em Next.js e Tailwind CSS para visualização de relatórios de faturamento e métricas de vendas.
-- Integrou bibliotecas de gráficos dinâmicos para análise de dados gerenciais com renderização performática.
+### Edgekit – Suíte Open-Source Serverless BaaS na Cloudflare Edge
+*[github.com/RafaelSFDC](https://github.com/RafaelSFDC) | React 19 · Hono · Cloudflare Workers · Durable Objects*
+- Construiu interfaces de administração (Admin Studio em React) e SDKs TypeScript para 5 módulos desacoplados: [Platform](https://github.com/RafaelSFDC/Edgekit-Platform), [Auth](https://github.com/RafaelSFDC/Edgekit-Auth), [Storage](https://github.com/RafaelSFDC/Edgekit-Storage), [Queue](https://github.com/RafaelSFDC/Edgekit-Queue) e [Events](https://github.com/RafaelSFDC/Edgekit-Events).

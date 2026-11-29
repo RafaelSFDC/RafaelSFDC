@@ -1,56 +1,62 @@
 # RAFAEL SILVA FERREIRA DE CARVALHO
-**Desenvolvedor Full-Stack Pleno / Sênior | React • Next.js • TypeScript • Node.js**  
+**Desenvolvedor Full-Stack Pleno / Sênior | React 19 • TanStack Start • Next.js • TypeScript • Cloudflare Edge**  
 Rio de Janeiro, RJ – Brasil (Disponível para Remoto / Híbrido)  
-Telefone / WhatsApp: [+55 (21) 97967-4045](https://wa.me/5521979674045) | Email: [rafaelsfcarvalho@outlook.com](mailto:rafaelsfcarvalho@outlook.com) / [rafaelhibiki@gmail.com](mailto:rafaelhibiki@gmail.com)  
+Telefone / WhatsApp: [+55 (21) 97967-4045](https://wa.me/5521979674045) | Email: [rafaelsfcarvalho@outlook.com](mailto:rafaelsfcarvalho@outlook.com)  
 [LinkedIn](https://www.linkedin.com/in/rafael-silva-ferreira-de-carvalho) | [GitHub](https://github.com/RafaelSFDC) | [Portfólio](https://rafaelsfcarvalho.com/)
 
 ---
 
 ## RESUMO PROFISSIONAL
-Desenvolvedor Full-Stack com mais de 6 anos de experiência prática na concepção, arquitetura e entrega de aplicações web escaláveis, microsserviços e plataformas SaaS multitenant de ponta a ponta. Especialista no ecossistema JavaScript/TypeScript moderno (**React 19, Next.js App Router, TanStack Start, Node.js**) e arquiteturas em nuvem Serverless/Edge (**Cloudflare Workers, Durable Objects, D1, R2**). Histórico consistente na criação de sistemas transacionais com checkout transparente (Mercado Pago, Stripe), automação com Inteligência Artificial (Google Gemini API, Vercel AI SDK) e dashboards com altos padrões de segurança, SEO técnico e performance (Core Web Vitals).
+Desenvolvedor Full-Stack com 5+ anos de experiência prática na concepção, arquitetura e entrega de aplicações web escaláveis, microsserviços e plataformas SaaS multi-tenant de ponta a ponta. Especialista no ecossistema JavaScript/TypeScript moderno (**React 19, TanStack Start, Next.js App Router, Node.js**) e arquiteturas em nuvem Serverless/Edge (**Cloudflare Workers, Durable Objects, D1, R2**). Histórico consistente na criação de sistemas transacionais com checkout transparente (Stripe, PIX BACEN), automação com Inteligência Artificial (Google Gemini API, AI SDK) e dashboards com altos padrões de segurança (RBAC, Passkeys FIDO2), SEO técnico e performance (Core Web Vitals).
 
 ---
 
 ## HABILIDADES TÉCNICAS (PALAVRAS-CHAVE ATS)
-- **Linguagens de Programação:** TypeScript, JavaScript (ES6+), PHP, SQL, HTML5, CSS3, Rust (básico/intermediário).
-- **Frontend & UI:** React (React 18 / 19), Next.js (App Router, SSR, SSG, ISR), TanStack (Start, Router, Query), Tailwind CSS, Astro, Shadcn UI, Responsive Web Design, Web Vitals.
-- **Backend & APIs:** Node.js, Express.js, NestJS (conceitos), RESTful APIs, GraphQL, WebSockets (Durable Objects), WebRTC (P2P Mesh), Laravel (PHP).
-- **Inteligência Artificial & Automação:** Vercel AI SDK, Google Gemini API, OpenAI API, Engenharia de Prompt, Agentes Autônomos, Meta WhatsApp Cloud API.
-- **Bancos de Dados & ORMs:** PostgreSQL, MySQL, SQLite, Cloudflare D1 (Serverless SQL), Redis (caching), Drizzle ORM, Prisma ORM.
-- **Cloud, Edge & DevOps:** Cloudflare (Workers, Pages, Durable Objects, R2 Storage), Docker, Git, GitHub Actions (CI/CD), Vercel, Supabase.
-- **Metodologias & Práticas:** Arquitetura Serverless, Micro-frontends, Clean Code, Clean Architecture, Scrum / Kanban, UI/UX (Figma).
+- **Linguagens de Programação:** TypeScript, JavaScript (ES6+), PHP, SQL, HTML5, CSS3, Rust.
+- **Frontend & UI:** React (React 18 / 19), TanStack (Start, Router, Query), Next.js (App Router, SSR, SSG, ISR), Tailwind CSS, Astro, Shadcn UI, Responsive Web Design, Core Web Vitals, SEO Técnico.
+- **Backend & APIs:** Node.js, Express.js, Hono, RESTful APIs, Webhooks, WebSockets (Durable Objects), WebRTC (P2P Mesh), Laravel (PHP), Better Auth.
+- **Inteligência Artificial & Automação:** Google Gemini API, AI SDK, Agentes Autônomos, Meta WhatsApp Cloud API.
+- **Bancos de Dados & ORMs:** Cloudflare D1 (Serverless SQL), PostgreSQL, MySQL, SQLite, Redis, Drizzle ORM, Prisma ORM.
+- **Cloud, Edge, Desktop & DevOps:** Cloudflare (Workers, Pages, Durable Objects, R2 Storage), Tauri 2 (Desktop), Docker, Git, GitHub Actions (CI/CD).
+- **Segurança, Pagamentos & Metodologias:** Multi-tenant SaaS, RBAC, Passkeys (WebAuthn/FIDO2), JWKS, Stripe, PIX (BACEN CRC-16), Clean Code, Scrum / Kanban, UI/UX (Figma).
 - **Idiomas:** Português (Nativo) | Inglês (Avançado / Conversação e Escrita Profissional).
 
 ---
 
-## EXPERIÊNCIA PROFISSIONAL & PROJETOS PRINCIPAIS
+## EXPERIÊNCIA PROFISSIONAL
 
-### Desenvolvedor de Software Freelancer & Arquiteto SaaS | Autônomo
-*Janeiro de 2018 – Presente*
-- Desenvolveu e implantou mais de 30 projetos e plataformas web completas para clientes de diversos segmentos, garantindo 100% de pontualidade e foco em retorno sobre investimento (ROI).
-- Projetou arquiteturas serverless distribuídas com zero tempo de inicialização (zero cold-start) e redução drástica de custos operacionais utilizando Cloudflare Edge e SQLite distribuído (D1).
-- Implementou rotinas de CI/CD automatizadas via GitHub Actions, reduzindo o tempo de deploy de novas features para menos de 5 minutos com verificação estática de tipos.
+### Desenvolvedor Full-Stack & Arquiteto SaaS | Autônomo / Freelance
+*2021 – Presente*
+- Projetou e implantou mais de 30 aplicações web comerciais, incluindo plataformas SaaS multi-tenant, e-commerces, APIs REST e landing pages de alta conversão.
+- Arquitetei backends serverless distribuídos na Cloudflare Edge (Workers, D1 SQLite, R2, Durable Objects), alcançando latência sub-100ms e custo operacional zero em idle.
+- Integrou gateways de pagamento (Mercado Pago via PIX BACEN CRC-16, Stripe), webhooks, WhatsApp Cloud API oficial da Meta e agentes de IA com Google Gemini SDK.
 
-### Projeto Principal: Kataly – Sistema Operacional All-in-One para Negócios Digitais
-*[kataly.com.br](https://kataly.com.br)*
-- **Arquitetura Multi-Tenant & Edge:** Projetou arquitetura SaaS serverless de alta concorrência com isolamento por workspace utilizando TanStack Start, React 19, Cloudflare Workers e Better Auth.
-- **Integração de IA & Omnichannel:** Desenvolveu agente inteligente de atendimento 24/7 integrado nativamente à Meta WhatsApp Cloud API oficial e Google Gemini AI, processando centenas de interações automatizadas com contexto dinâmico.
-- **Editor Visual & Workflows:** Integrou construtor visual drag-and-drop (Puck CMS) e orquestrador de workflows em grafos visuais (XY Flow) para automação de tarefas de back-office.
-- **Pagamentos & Finanças:** Implementou checkout transparente de alta conversão (PIX instantâneo e Cartão via Mercado Pago e Stripe) e sincronização de pedidos com Bling ERP e cálculo de frete (SuperFrete).
-
-### Projeto: Reroll – Plataforma de Comunidade & Mídia em Tempo Real
-*[reroll.rafaelsfcarvalho.workers.dev](https://reroll.rafaelsfcarvalho.workers.dev/)*
-- Construiu plataforma completa de catálogo e rede social com chat e áudio em tempo real utilizando Cloudflare Durable Objects (WebSockets distribuídos) e WebRTC.
-- Otimizou o tempo de carregamento inicial (LCP < 0.8s) e obteve pontuação 98+ no Google Lighthouse através de estratégias avançadas de streaming SSR e cache de borda.
-
-### Desenvolvedor Full-Stack | Alucamp Máquinas (Freelancer)
+### Desenvolvedor Full-Stack (Freelancer) | Alucamp Máquinas
 *Fevereiro de 2024 – Março de 2024*
-- **Dashboard Centralizada & CRM:** Desenvolveu sistema de gerenciamento interno completo em Next.js e TypeScript para controle de estoque de máquinas, clientes corporativos e funil de vendas.
-- **Segurança & RBAC:** Implementou controle de acesso baseado em funções (RBAC) com autenticação JWT segura, prevenindo acessos indevidos e isolando dados financeiros sensíveis.
-- **Relatórios & Tomada de Decisão:** Criou painéis visuais interativos para acompanhamento de métricas de vendas e giro de maquinário em tempo real.
+- Construiu painel operacional e CRM completo em Next.js e TypeScript para centralização de catálogo de máquinas, clientes corporativos e geração de orçamentos.
+- Implementou autenticação segura com controle de acesso baseado em papéis (RBAC) e módulos de relatórios analíticos para acompanhamento de vendas.
+
+### Desenvolvedor Front-End (Freelancer) | Rede Trade
+*Agosto de 2023 – Janeiro de 2024*
+- Refatorou e expandiu módulos de dashboard corporativo em React.js e TypeScript, otimizando o tempo de renderização e a responsividade entre telas.
+- Integrou APIs REST de backend e participou do refinamento técnico de fluxos críticos junto ao time de produto.
 
 ---
 
-## FORMAÇÃO ACADÊMICA
-- **Graduação em Tecnologia da Informação / Análise e Desenvolvimento de Sistemas** (Em andamento / Concluído)
-- **Aprendizado Contínuo:** Certificações e cursos livres em TypeScript Avançado, Next.js, Cloud Architecture e Engenharia de IA.
+## PROJETOS EM PRODUÇÃO & OPEN-SOURCE
+
+### Kataly – Sistema Operacional & Ecossistema SaaS Multi-Workspace
+*[kataly.com.br](https://kataly.com.br) | TanStack Start · React 19 · Cloudflare Edge · Drizzle ORM*
+- **Arquitetura Multi-Tenant & Edge:** Projetou plataforma SaaS serverless com isolamento por workspace e 4 verticais integradas (Lojas Virtuais, Restaurantes/PDV, Serviços/OS e Imobiliárias).
+- **Integração de IA & Omnichannel:** Desenvolveu agente inteligente de atendimento 24/7 integrado nativamente à Meta WhatsApp Cloud API oficial e Google Gemini AI.
+- **Editor Visual, Workflows & Pagamentos:** Integrou construtor visual drag-and-drop (Puck CMS), orquestrador de workflows em grafos (XY Flow), checkout Stripe/PIX e sincronização com Bling ERP.
+
+### Cadenty – Gestão de Projetos com Aprovação via WhatsApp
+*[cadenty.app](https://cadenty.app/) | TanStack Start · React 19 · Cloudflare D1/R2 · Stripe*
+- **Visões Sincronizadas & Briefings:** Desenvolveu plataforma B2B com 6 visões em tempo real (Lista, Quadro Kanban com WIP, Calendário, Gantt com dependências, Painel e Arquivos) e formulários públicos de briefing.
+- **Aprovação sem Login & Automações:** Implementou aprovações formais de clientes em 1 clique pelo WhatsApp Oficial da Meta, regras de automação, assistente de IA opt-in e webhooks/API REST.
+
+### Edgekit – Suíte Open-Source Serverless BaaS na Cloudflare Edge
+*[github.com/RafaelSFDC](https://github.com/RafaelSFDC) | Cloudflare Workers · Hono · Durable Objects · Better Auth*
+- **Core, Auth & Storage:** Construiu suíte modular com custo zero em idle: [Edgekit Platform](https://github.com/RafaelSFDC/Edgekit-Platform) (D1 SQLite + Drizzle + REST Data API), [Edgekit Auth](https://github.com/RafaelSFDC/Edgekit-Auth) (Passkeys FIDO2/WebAuthn, 2FA/TOTP, Magic Link e JWKS) e [Edgekit Storage](https://github.com/RafaelSFDC/Edgekit-Storage) (Cloudflare R2 com URLs assinadas HMAC-SHA256).
+- **Filas & Realtime:** Implementou infraestrutura distribuída sobre Durable Objects com [Edgekit Queue](https://github.com/RafaelSFDC/Edgekit-Queue) (filas assíncronas, retries/DLQ e Redis REST) e [Edgekit Events](https://github.com/RafaelSFDC/Edgekit-Events) (WebSockets Hibernation compatível com `pusher-js` e Laravel Echo).

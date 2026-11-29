@@ -3,4 +3,4 @@ export const SITE_URL =
 
 export const SITE_NAME = "Rafael SFDC";
 
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/optimized-app.webp`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
