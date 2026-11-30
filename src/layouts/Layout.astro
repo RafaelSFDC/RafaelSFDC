@@ -10,6 +10,10 @@ export interface Props {
   ogType?: string;
   noindex?: boolean;
   lang?: Locale;
+  alternateUrls?: {
+    pt: string;
+    en: string;
+  };
 }
 
 const currentLocale = (Astro.currentLocale as Locale) || 'pt';
@@ -22,6 +26,7 @@ const {
   ogImage = '/og-image.png',
   ogType = 'website',
   noindex = false,
+  alternateUrls,
 } = Astro.props;
 
 const SITE_URL = import.meta.env.PUBLIC_APP_URL || 'https://rafaelsfcarvalho.com';
@@ -29,8 +34,8 @@ const SITE_NAME = 'Rafael SFDC';
 const canonicalURL = new URL(canonical, SITE_URL).toString();
 const ogImageURL = ogImage.startsWith('http') ? ogImage : new URL(ogImage, SITE_URL).toString();
 
-const ptURL = new URL('/', SITE_URL).toString();
-const enURL = new URL('/en', SITE_URL).toString();
+const ptURL = new URL(alternateUrls?.pt || '/', SITE_URL).toString();
+const enURL = new URL(alternateUrls?.en || '/en', SITE_URL).toString();
 const jobTitle = translations[lang]?.meta.jobTitle || 'Full-Stack Developer';
 const htmlLang = lang === 'pt' ? 'pt-BR' : 'en';
 const ogLocale = lang === 'pt' ? 'pt_BR' : 'en_US';
@@ -68,9 +73,17 @@ const ogLocale = lang === 'pt' ? 'pt_BR' : 'en_US';
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "WebSite",
@@ -109,6 +122,7 @@ const ogLocale = lang === 'pt' ? 'pt_BR' : 'en_US';
         if (t === 'dark') document.documentElement.classList.add('dark');
       } catch (e) {}
     </script>
+    <slot name="head" />
   </head>
   <body>
     <slot />

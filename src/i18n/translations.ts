@@ -83,6 +83,33 @@ export interface Translations {
     description: string;
     jobTitle: string;
   };
+  projectPage: {
+    homeBreadcrumb: string;
+    projectsBreadcrumb: string;
+    opensourceBreadcrumb: string;
+    backToPortfolio: string;
+    visitSite: string;
+    talkAboutProject: string;
+    aboutTitle: string;
+    contextTitle: string;
+    problemLabel: string;
+    audienceLabel: string;
+    scopeTitle: string;
+    architectureTitle: string;
+    decisionProblemLabel: string;
+    decisionSolutionLabel: string;
+    capabilitiesTitle: string;
+    galleryTitle: string;
+    highlightsTitle: string;
+    featuresTitle: string;
+    challengesTitle: string;
+    techStackTitle: string;
+    modulesTitle: string;
+    viewRepository: string;
+    otherProjectsTitle: string;
+    ctaTitle: string;
+    ctaDescription: string;
+  };
 }
 
 export const translations: Record<Locale, Translations> = {
@@ -179,6 +206,33 @@ export const translations: Record<Locale, Translations> = {
       description: "Portfólio de Rafael SFDC, desenvolvedor full-stack especializado em TanStack Start, React 19, Cloudflare Edge, Tauri/Rust, SEO técnico e SaaS multi-tenant.",
       jobTitle: "Desenvolvedor Full-Stack",
     },
+    projectPage: {
+      homeBreadcrumb: "Início",
+      projectsBreadcrumb: "Projetos",
+      opensourceBreadcrumb: "Open-Source",
+      backToPortfolio: "Voltar ao Portfólio",
+      visitSite: "Visitar Site",
+      talkAboutProject: "Falar sobre este projeto",
+      aboutTitle: "Sobre o Projeto",
+      contextTitle: "Contexto & Problema",
+      problemLabel: "Problema Resolvido",
+      audienceLabel: "Público-Alvo",
+      scopeTitle: "Escopo & Superfície de Engenharia",
+      architectureTitle: "Arquitetura & Decisões de Engenharia",
+      decisionProblemLabel: "Restrição",
+      decisionSolutionLabel: "Solução",
+      capabilitiesTitle: "Capacidades do Produto",
+      galleryTitle: "Interface do Produto",
+      highlightsTitle: "Destaques & Diferenciais",
+      featuresTitle: "Principais Funcionalidades",
+      challengesTitle: "Desafios Técnicos & Arquitetura",
+      techStackTitle: "Stack Tecnológica",
+      modulesTitle: "Módulos do Ecossistema Edgekit",
+      viewRepository: "Ver Repositório no GitHub",
+      otherProjectsTitle: "Explore Outros Projetos",
+      ctaTitle: "Quer construir algo parecido?",
+      ctaDescription: "Desenvolvo plataformas SaaS multi-tenant, arquiteturas Edge na Cloudflare e sistemas sob medida do MVP à escala.",
+    },
   },
   en: {
     nav: {
@@ -272,6 +326,33 @@ export const translations: Record<Locale, Translations> = {
       title: "Rafael SFDC | Full-Stack Developer, TanStack, Cloudflare Edge & Tauri",
       description: "Portfolio of Rafael SFDC, full-stack engineer specialized in TanStack Start, React 19, Cloudflare Edge, Tauri/Rust, technical SEO, and multi-tenant SaaS.",
       jobTitle: "Full-Stack Developer",
+    },
+    projectPage: {
+      homeBreadcrumb: "Home",
+      projectsBreadcrumb: "Projects",
+      opensourceBreadcrumb: "Open-Source",
+      backToPortfolio: "Back to Portfolio",
+      visitSite: "Visit Live Site",
+      talkAboutProject: "Discuss this project",
+      aboutTitle: "About the Project",
+      contextTitle: "Problem & Context",
+      problemLabel: "Problem Solved",
+      audienceLabel: "Target Users",
+      scopeTitle: "Engineering Scope & Footprint",
+      architectureTitle: "Architecture & Engineering Decisions",
+      decisionProblemLabel: "Constraint",
+      decisionSolutionLabel: "Solution",
+      capabilitiesTitle: "Core Capabilities",
+      galleryTitle: "Product Interface",
+      highlightsTitle: "Key Highlights",
+      featuresTitle: "Core Features",
+      challengesTitle: "Technical Challenges & Architecture",
+      techStackTitle: "Tech Stack",
+      modulesTitle: "Edgekit Ecosystem Modules",
+      viewRepository: "View on GitHub",
+      otherProjectsTitle: "Explore Other Projects",
+      ctaTitle: "Want to build something similar?",
+      ctaDescription: "I architect multi-tenant SaaS platforms, Cloudflare Edge backends, and custom software from MVP to scale.",
     },
   },
 };

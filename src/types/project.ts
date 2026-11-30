@@ -32,6 +32,43 @@ export interface ProjectStep {
   description: string
 }
 
+export interface ProjectCapabilityGroup {
+  title: string
+  summary?: string
+  items: string[]
+}
+
+export interface ProjectEngineeringDecision {
+  title: string
+  problem: string
+  solution: string
+}
+
+export interface ProjectTechGroup {
+  category: string
+  items: string[]
+}
+
+export interface ProjectScopeItem {
+  label: string
+  value: string
+  detail?: string
+}
+
+export interface ProjectCaseStudy {
+  context: {
+    problem: string
+    audience: string
+  }
+  architecture: {
+    summary: string
+    decisions: ProjectEngineeringDecision[]
+  }
+  capabilities: ProjectCapabilityGroup[]
+  scope?: ProjectScopeItem[]
+  techGroups?: ProjectTechGroup[]
+}
+
 export interface ProjectDetails {
   id: string
   title: string
@@ -54,6 +91,7 @@ export interface ProjectDetails {
   testimonial?: ProjectTestimonial
   targetAudience?: string
   steps?: ProjectStep[]
+  caseStudy?: ProjectCaseStudy
   year: number
   category: string
   client?: string

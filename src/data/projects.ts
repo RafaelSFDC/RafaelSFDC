@@ -6,11 +6,11 @@ export const projectsPt: ProjectDetails[] = [
     id: "kataly",
     type: "saas",
     title: "Kataly",
-    tagline: "O Sistema Operacional Multi-Workspace para Negócios Digitais",
+    tagline: "Plataforma Multi-Tenant de E-commerce, CRM e Vendas no WhatsApp na Edge",
     description:
-      "Plataforma SaaS all-in-one multi-tenant com 4 verticais de negócio, storefronts por workspace, CRM, automação de workflows e integração oficial com WhatsApp e IA.",
+      "SaaS multi-workspace para lojistas brasileiros que unifica storefront visual (Puck CMS), pedidos, CRM, checkout split (Mercado Pago) e agente de vendas no WhatsApp Cloud API sobre Cloudflare Workers.",
     longDescription:
-      "Kataly é uma plataforma SaaS all-in-one multi-workspace projetada para pequenos negócios e microempreendedores brasileiros (e-commerce, restaurantes, serviços profissionais e imobiliárias). O sistema permite criar storefronts profissionais em minutos com o Page Builder Puck, gerenciar vendas com checkout transparente (Mercado Pago Pix/cartão e Stripe), automatizar processos com editor de workflows em nós (XY Flow) e engajar clientes com atendimento automatizado 24/7 via WhatsApp Cloud API oficial da Meta integrado ao Gemini. Construído com arquitetura serverless moderna em TanStack Start, React 19, Drizzle ORM e Cloudflare Edge (Workers, D1, R2 e Durable Objects).",
+      "Kataly é uma plataforma SaaS multi-tenant para e-commerce e vendas via WhatsApp construída sobre Cloudflare Workers, D1, R2 e Durable Objects. Reúne construtor visual de vitrines com Puck CMS, gestão unificada de pedidos e CRM, checkout transparente com split via Mercado Pago, cálculo de frete SuperFrete, exportação para Bling ERP, 14 automações pré-configuradas e três agentes Gemini especializados com autenticação de clientes por OTP.",
     image: "/optimized-app.webp",
     images: [
       "/optimized-app.webp",
@@ -22,127 +22,285 @@ export const projectsPt: ProjectDetails[] = [
     technologies: [
       { name: "TanStack Start" },
       { name: "React 19" },
-      { name: "Cloudflare D1 & R2" },
-      { name: "Durable Objects" },
+      { name: "Cloudflare Workers & D1" },
+      { name: "Durable Objects & R2" },
       { name: "Drizzle ORM" },
       { name: "Better Auth" },
+      { name: "Puck CMS" },
       { name: "WhatsApp Cloud API" },
       { name: "Google Gemini AI" },
-      { name: "Tailwind CSS v4" },
       { name: "Mercado Pago & Stripe" },
     ],
     demoUrl: "https://kataly.com.br",
-    features: [
-      "Arquitetura SaaS Multi-Workspace com isolamento por tenant e equipes",
-      "4 Verticais integradas: E-commerce, Restaurantes (PDV/KDS), Serviços (Agenda/OS) e Imobiliária",
-      "Sub-sites e storefronts públicos independentes por workspace (/loja, /restaurante, /servicos, /imobiliaria)",
-      "WhatsApp Cloud API oficial (Meta) com inbox compartilhado, templates e auto-resposta com IA (Gemini 24/7)",
-      "Page Builder drag-and-drop proprietário (Puck CMS) com IA para customização visual",
-      "Automação de workflows visuais baseada em nós via XY Flow com histórico de execuções",
-      "CRM completo com funil de vendas (Kanban de negócios e leads), clientes e tarefas",
-      "Checkout transparente direto na conta do vendedor com Mercado Pago (PIX instantâneo) e Stripe",
-      "Módulos de gestão de despesas, fornecedores, faturas públicas e integração com Bling ERP e SuperFrete",
-    ],
-    results: [
-      { label: "Verticais integradas", value: "4" },
-      { label: "Rotas & Módulos", value: "120+" },
-      { label: "WhatsApp & IA", value: "Meta Cloud API" },
-      { label: "Infraestrutura", value: "Cloudflare Edge" },
-    ],
-    highlights: [
-      {
-        title: "WhatsApp Oficial & IA Nativa",
-        description: "Meta Cloud API oficial integrada com caixa de entrada unificada multi-workspace, templates e agente Gemini 24/7.",
-        icon: "brain",
+    caseStudy: {
+      context: {
+        problem:
+          "Lojistas PME costumam operar com ferramentas desconectadas entre vitrine, CRM, atendimento no WhatsApp, checkout, frete e ERP — gerando estoque dessincronizado, perda de contexto no atendimento e custo operacional alto.",
+        audience:
+          "Pequenos e médios lojistas brasileiros com operações de catálogo online, vendas assistidas por WhatsApp e equipes distribuídas (suporte a até 50 workspaces por conta e até 20 membros por workspace).",
       },
-      {
-        title: "4 Verticais num Só Produto",
-        description: "Lojas virtuais, delivery/restaurantes com PDV/KDS, serviços com agenda/OS e imobiliárias em uma só plataforma.",
-        icon: "layers",
+      scope: [
+        {
+          label: "Persistência",
+          value: "53 tabelas D1 + 4 DO",
+          detail: "48 migrações SQL com Drizzle ORM",
+        },
+        {
+          label: "Superfície",
+          value: "90 rotas · 50 actions",
+          detail: "54 schemas Zod e 64 hooks de API",
+        },
+        {
+          label: "Edge & IA",
+          value: "2 Durable Objects · 3 agentes",
+          detail: "26 skills de cliente no WhatsApp",
+        },
+        {
+          label: "Qualidade",
+          value: "250 Vitest + 50 E2E",
+          detail: "SQLite local, Miniflare e Playwright",
+        },
+      ],
+      capabilities: [
+        {
+          title: "Storefront & Puck CMS",
+          summary: "Construtor visual desacoplado do runtime público para carregamento rápido na borda.",
+          items: [
+            "Modos loja e vitrine com whitelist de 56 blocos Puck, 38 temas CSS carregados sob demanda e 4 presets visuais.",
+            "Roteamento multi-tenant por /loja/$slug, subdomínios (*.kataly.com.br) e domínios customizados verificados.",
+            "Portal do cliente, busca no catálogo, favoritos, confirmação HMAC-signed e acompanhamento de pedidos.",
+          ],
+        },
+        {
+          title: "Pedidos, CRM & Operação Financeira",
+          summary: "Única fonte de verdade entre vendas, atendimento e faturamento.",
+          items: [
+            "Modelo unificado em sales e orderItems com visão em tabela e Kanban de 6 colunas para fulfillment.",
+            "CRM normalizado (customers, endereços, tags), cupons, avaliações de produtos e programa de afiliados.",
+            "Controle de despesas, biblioteca de arquivos em R2/local e feed XML pronto para Google Shopping.",
+          ],
+        },
+        {
+          title: "WhatsApp Cloud API & 3 Agentes Gemini",
+          summary: "Atendimento transacional via Cloudflare AI Gateway com isolamento estrito por tenant.",
+          items: [
+            "Webhook multi-tenant roteado por phone_number_id (sem fallback) com validação x-hub-signature-256 e inbox unificado.",
+            "Agente da loja com 26 skills (catálogo, carrinho, frete, checkout, status/estorno) e OTP por e-mail de 6 dígitos (CSPRNG).",
+            "Copiloto interno no painel (7 ferramentas) e agente XML para geração e edição assistida de páginas Puck.",
+          ],
+        },
+        {
+          title: "Checkout Split, Logística & Automações",
+          summary: "Fluxos comerciais prontos para produção no mercado brasileiro.",
+          items: [
+            "Checkout transparente via Mercado Pago OAuth com split automático de marketplaceFee por plano (2%, 1% ou 0,5%).",
+            "Cotações e geração de etiquetas via SuperFrete, exportação OAuth2 para Bling ERP e cobrança SaaS via Stripe e PIX.",
+            "14 gatilhos pré-configurados (receita, status, retenção e operação) com cancelamento automático e idempotência.",
+          ],
+        },
+      ],
+      architecture: {
+        summary:
+          "Aplicação full-stack em TanStack Start e React 19 rodando em Cloudflare Workers com Smart Placement. Contexto de workspace, papel (29 capacidades RBAC) e plano são resolvidos em 1 SQL JOIN memoizado por requisição via AsyncLocalStorage, com persistência dual (D1 + R2 em produção; better-sqlite3 + storage local em dev/testes).",
+        decisions: [
+          {
+            title: "Limite de 100 binds no D1 e bug de batch no Drizzle",
+            problem:
+              "O SQLite local aceita 999+ parâmetros por query, mas o D1 em produção falha acima de 100 binds e o drizzle-orm@0.45.4 quebrava quando .get() dentro de db.batch() retornava 0 linhas.",
+            solution:
+              "Implementação de chunkIds(90), chunkRows e executeBatch() para fatiamento seguro, além de patch em D1PreparedQuery.prototype.mapGetResult no bootstrap do banco.",
+          },
+          {
+            title: "Rajadas no WhatsApp e orçamento de latência da IA",
+            problem:
+              "Clientes enviam múltiplas mensagens seguidas e Workers impõem janelas rígidas de execução para chamadas externas de LLM.",
+            solution:
+              "WhatsAppConversationDurableObject serializa cada conversa como Actor com debounce de 1500 ms, inflight_buffer contra falhas e DLQ; roteadores determinísticos limitam ferramentas a ≤10 por turno sob timeout de 18s com fallback.",
+          },
+          {
+            title: "Tamanho de bundle no Worker e cache de storefronts",
+            problem:
+              "O runtime completo do @puckeditor/core, SDKs de pagamento e bibliotecas PDF inflam o bundle SSR e penalizam páginas públicas.",
+            solution:
+              "Vitrines públicas usam StorefrontPuckRender (zero @puckeditor/core) atrás de cache em 2 camadas (Map em memória de 500 entradas + caches.default por build ID com purge seletivo), enquanto o Vite faz stub de libs browser-only no SSR.",
+          },
+          {
+            title: "Substituição de grafos livres por automações determinísticas",
+            problem:
+              "Editores livres em nós aumentavam atrito de configuração e modelos separados de pedidos/vendas geravam divergência de estado.",
+            solution:
+              "Substituição por 14 automações orientadas a eventos com travas de cancelamento por mudança de status e unificação completa em sales + orderItems.",
+          },
+        ],
       },
-      {
-        title: "Edge & Local-First Stack",
-        description: "Alta velocidade com TanStack Start, React 19, Drizzle ORM, D1 SQLite e Durable Objects para tempo real.",
-        icon: "zap",
-      },
-    ],
-    challenges: [
-      "Arquitetura multi-tenant com isolamento estrito de workspaces em SQLite distribuído (Cloudflare D1)",
-      "Integração bidirecional em tempo real com WhatsApp Cloud API oficial da Meta e suporte a templates",
-      "Orquestração de múltiplos subsistemas verticais (PDV, KDS, Agendamento e Imóveis) num core unificado",
-      "Motor de automação de workflows com interface gráfica baseada em nós via XY Flow",
-    ],
+      techGroups: [
+        {
+          category: "Frontend & Estado",
+          items: ["TanStack Start & Router", "React 19", "TypeScript 7", "Tailwind CSS v4", "Base UI + shadcn/ui", "Puck CMS"],
+        },
+        {
+          category: "Cloudflare Edge & Dados",
+          items: ["Cloudflare Workers", "Cloudflare D1", "Cloudflare R2", "Drizzle ORM", "RealtimeDurableObject", "WhatsAppConversationDO"],
+        },
+        {
+          category: "Auth, Pagamentos & APIs",
+          items: ["Better Auth", "Meta WhatsApp Cloud API", "Google Gemini (AI Gateway)", "Mercado Pago OAuth Split", "Stripe & PIX", "SuperFrete & Bling ERP"],
+        },
+        {
+          category: "Qualidade & Tooling",
+          items: ["Vite 8", "Vitest (250 specs)", "Playwright (50 E2E)", "Zod", "Oxlint & Oxfmt"],
+        },
+      ],
+    },
     year: 2026,
-    category: "SaaS / Ecossistema de Negócios",
+    category: "SaaS / E-commerce & WhatsApp Commerce",
   },
   {
     id: "cadenty",
     type: "saas",
     title: "Cadenty",
-    tagline: "Gestão de projetos que sua equipe usa e seu cliente aprova no WhatsApp",
+    tagline: "Gestão de Projetos, Aprovações Formais e Automação Operacional em Tempo Real",
     description:
-      "Plataforma SaaS B2B de gestão de projetos com 6 visões sincronizadas, briefings públicos, automações com IA sob revisão humana, aprovações em 1 clique no WhatsApp Oficial da Meta e preço fixo em Reais.",
+      "Plataforma SaaS B2B para agências e equipes de serviço com 5 pilares operacionais, 6 visões sincronizadas, aprovações com trava de conclusão, alertas no WhatsApp oficial e cobrança fixa em Reais.",
     longDescription:
-      "Cadenty é uma plataforma SaaS em produção voltada para agências, escritórios e empresas de serviços que precisam organizar demandas, prazos e entregas sem planilhas paralelas nem retrabalho. Estruturada em 5 áreas fixas e 6 visões sincronizadas no mesmo projeto (Lista, Quadro Kanban com limite de WIP, Calendário, Cronograma Gantt com dependências anti-ciclo, Painel de métricas e Arquivos), conta com aprovações formais em 1 clique pelo WhatsApp Oficial da Meta (sem login do cliente e com trava de conclusão), formulários públicos de briefing que viram tarefas, regras de automação, assistente de IA opt-in com confirmação humana, webhooks/API REST e preço fixo em Reais por equipe com NF-e e clientes gratuitos.",
+      "Cadenty é uma plataforma SaaS B2B construída sobre Cloudflare Workers, D1, R2 e Durable Objects para agências, consultorias e squads de entrega. Organiza a operação em 5 pilares fixos e 6 visões sincronizadas (incluindo Gantt com detecção anti-ciclo por DFS), aprovações formais com trava de conclusão, formulários públicos de briefing, regras de automação com limite de cascata, alertas via Meta WhatsApp Cloud API, integração GitHub PR-to-task e assistente Gemini opt-in sem retenção de dados.",
     image: "/cadenty-home.webp",
     images: ["/cadenty-home.webp", "/cadenty-features.webp", "/cadenty-pricing.webp"],
     status: "demo-only",
     technologies: [
       { name: "TanStack Start" },
       { name: "React 19" },
-      { name: "Cloudflare D1 & R2" },
-      { name: "Durable Objects" },
+      { name: "Cloudflare Workers & D1" },
+      { name: "Durable Objects & R2" },
       { name: "Drizzle ORM" },
-      { name: "Meta WhatsApp Cloud API" },
       { name: "Better Auth" },
-      { name: "Tailwind CSS v4" },
+      { name: "Meta WhatsApp Cloud API" },
+      { name: "Google Gemini AI" },
       { name: "Stripe Billing" },
     ],
     demoUrl: "https://cadenty.app/",
-    features: [
-      "Aprovações de clientes em 1 clique via WhatsApp Oficial (Meta Cloud API) sem criar conta, com registro auditável e trava de conclusão",
-      "6 visões sincronizadas em tempo real: Lista, Quadro Kanban (com WIP), Calendário, Cronograma Gantt com dependências, Painel e Arquivos",
-      "Formulários públicos de briefing compartilháveis por projeto que convertem respostas direto na coluna certa do Kanban",
-      "Adoção no 1º dia com workspace pré-configurado em 5 áreas fixas (Início, Minhas Tarefas, Caixa de Entrada, Projetos, Equipes)",
-      "Regras de automação por etapa, prazo ou aprovação e assistente de IA opt-in sob revisão humana (sem treino em dados do cliente)",
-      "Preço fixo em Reais por equipe (com NF-e, sem IOF), clientes e leitores sempre a R$ 0 e membro extra unitário",
-      "Controle de horas, campos customizados por projeto, boletins de status e privacidade granular por equipe",
-      "Portabilidade completa com importação CSV pré-validada, exportação CSV/JSON, API REST e webhooks de saída (n8n, Make, Zapier)",
-    ],
-    results: [
-      { label: "Visões Sincronizadas", value: "6 Modos" },
-      { label: "Aprovação Cliente", value: "1 Clique (WhatsApp)" },
-      { label: "Clientes & Leitores", value: "R$ 0 (Ilimitado)" },
-      { label: "Infraestrutura", value: "Cloudflare Edge" },
-    ],
-    highlights: [
-      {
-        title: "Aprovação no WhatsApp sem Login",
-        description:
-          "Envie entregas pela Meta Cloud API oficial e grave o aceite formal com data, versão e trava de conclusão direto na tarefa.",
-        icon: "zap",
+    caseStudy: {
+      context: {
+        problem:
+          "Agências e equipes de serviço perdem histórico entre planilhas, quadros Kanban desconectados e aprovações informais em mensageiros — enquanto ferramentas globais cobram em dólar por assento, inclusive para clientes convidados.",
+        audience:
+          "Agências digitais, consultorias, estúdios e squads operacionais brasileiros (3 a 25+ membros) que colaboram com clientes externos sem custo adicional para perfis viewer.",
       },
-      {
-        title: "6 Visões Sempre Sincronizadas",
-        description:
-          "Lista, Kanban, Calendário, Cronograma Gantt, Painel e Arquivos sobre a mesma base com atualização instantânea.",
-        icon: "layers",
+      scope: [
+        {
+          label: "Persistência",
+          value: "44 tabelas D1 + 2 DO",
+          detail: "31 migrações SQL com Drizzle ORM",
+        },
+        {
+          label: "Superfície",
+          value: "39 rotas · 23 actions",
+          detail: "28 schemas Zod e 8 rotas de API",
+        },
+        {
+          label: "Governança & Fluxo",
+          value: "5 áreas · 6+1 visões · 18 RBAC",
+          detail: "Trilha completa em audit_log",
+        },
+        {
+          label: "Qualidade",
+          value: "112 Vitest + 47 E2E",
+          detail: "Testes com teto explícito de queries SQL",
+        },
+      ],
+      capabilities: [
+        {
+          title: "5 Pilares & Visões Sincronizadas",
+          summary: "Estrutura previsível para adoção imediata sem configuração complexa.",
+          items: [
+            "Navegação fixa em 5 áreas (Início, Minhas Tarefas, Caixa de Entrada, Projetos, Equipes) e console administrativo do workspace.",
+            "6 visões sobre o mesmo estado: Lista, Kanban com limites de WIP, Calendário, Gantt (zoom 14d/30d/90d e conflitos), Painel e Arquivos, além da aba Atividade por projeto.",
+            "Validação DAG no servidor (DFS com visited + inStack) bloqueando ciclos diretos e transitivos antes de gravar dependências.",
+          ],
+        },
+        {
+          title: "Aprovações Formais, Briefings & Regras",
+          summary: "Controle de entrega ponta a ponta sem retrabalho manual.",
+          items: [
+            "Fluxo de aprovação formal (pending, approved, rejected, changes_requested) com trava rígida que impede concluir tarefa pendente.",
+            "Formulários públicos de briefing (/f/$workspaceSlug/$formSlug) vinculados a campos customizados e rate limit de 20 req/60s.",
+            "Motor de automações com 6 gatilhos, 5 operadores e 7 ações, limite de cascata <= 3, coalescência de UPDATE e deduplicação SHA-256.",
+          ],
+        },
+        {
+          title: "Integrações & Assistente de IA Opt-In",
+          summary: "Conexões verificadas com governança explícita de dados.",
+          items: [
+            "Notificações de saída e alertas de aprovação via Meta WhatsApp Cloud API (Graph v20.0) com verificação HMAC-SHA256 de status no webhook.",
+            "GitHub App webhook que interpreta referências CAD-123 / task-<id> em branches e PRs para mover etapas e concluir tarefas no merge.",
+            "Assistente Gemini 2.0 Flash desativado por padrão: exige opt-in registrado em audit_log, zero_retention, cota mensal de tokens e atua apenas por sugestão.",
+          ],
+        },
+        {
+          title: "RBAC Granular, Portabilidade & Billing BRL",
+          summary: "Segurança multi-tenant, conformidade e previsibilidade de custo.",
+          items: [
+            "RBAC em 3 níveis (Workspace com 18 permissões, Equipe e Projeto) com herança de acesso, headers HTTP rígidos e trilha de auditoria.",
+            "Importação CSV com inferência e pré-visualização de colunas e exportação completa em CSV e JSON.",
+            "Planos em Reais via Stripe (Free, Essential R$ 149/mês, Pro R$ 249/mês, Enterprise) com grace period de 24h e clientes/viewers isentos de cota.",
+          ],
+        },
+      ],
+      architecture: {
+        summary:
+          "TanStack Start com React 19 (React Compiler) em Cloudflare Workers. Rotas principais usam ssr: 'data-only' para hidratar sessão e coleções em 1 passo no Worker, enquanto rotas filhas operam client-first com prefetch por intenção e RealtimeDurableObject hibernável com ACLs avaliadas na borda.",
+        decisions: [
+          {
+            title: "Sincronia atômica de Kanban e posicionamento O(1)",
+            problem:
+              "Mover cards entre colunas do Kanban precisa atualizar o status canônico da tarefa sem race conditions nem reordenação em massa da tabela.",
+            solution:
+              "Índice único parcial (project_section_project_mapped_status_unique) mantém coluna e task.status sincronizados em uma única operação, aliado a posicionamento fracionário por ponto médio.",
+          },
+          {
+            title: "ACLs em WebSocket hibernável e navegação instantânea",
+            problem:
+              "Projetos restritos não podem vazar eventos em broadcast, e consultar o banco a cada evento ou transição de rota penaliza a latência.",
+            solution:
+              "RealtimeDurableObject persiste identidade e papel via serializeAttachment durante a hibernação para filtrar eventos sem ler o D1, mantendo HotEventRing (50 eventos/canal) e supressão de eco por clientId da aba.",
+          },
+          {
+            title: "Orçamentos executáveis de queries SQL",
+            problem:
+              "Regressões silenciosas de N+1 degradam rapidamente endpoints multi-tenant em SQLite distribuído.",
+            solution:
+              "Suíte backend-perf.test.ts intercepta better-sqlite3.prepare para validar tetos estritos de statements nos caminhos críticos (getSession <= 2 e +0 em cache, switchActiveWorkspace <= 2, createWorkspace <= 4).",
+          },
+          {
+            title: "Peculiaridades do D1 e empacotamento dual-runtime",
+            problem:
+              "O D1 em produção limita binds a 100 parâmetros e falhava em .get() vazio dentro de batches, enquanto libs de PDF/diagramas quebram o build SSR.",
+            solution:
+              "Helpers chunkIds(90), chunkRows, executeBatch() com patch para .get() vazio e aliases no Vite para isolar dependências exclusivamente browser do runtime Workers.",
+          },
+        ],
       },
-      {
-        title: "Regras Diretas e IA sob Revisão",
-        description:
-          "Automações por etapa ou prazo e assistente de IA opt-in que resume projetos e sugere subtarefas apenas após confirmação.",
-        icon: "users",
-      },
-    ],
-    challenges: [
-      "Integração bidirecional com WhatsApp Oficial (Meta Cloud API / WABA) para aprovações em 1 clique com trilha de auditoria",
-      "Sincronização instantânea entre 6 visões de projeto (incluindo Gantt com detecção anti-ciclo) sobre Cloudflare D1",
-      "Arquitetura multi-tenant com isolamento estrito por workspace, RBAC granular e governança LGPD",
-      "Motor de automações e formulários públicos de briefing com conversão direta e portabilidade CSV/JSON/Webhooks",
-    ],
+      techGroups: [
+        {
+          category: "Frontend & Estado",
+          items: ["TanStack Start, Router, Query & Table", "React 19 (Compiler)", "Tailwind CSS v4", "Base UI + shadcn/ui", "TipTap & dnd-kit", "Recharts"],
+        },
+        {
+          category: "Cloudflare Edge & Dados",
+          items: ["Cloudflare Workers", "Cloudflare D1", "Cloudflare R2", "Drizzle ORM", "RealtimeDurableObject", "Edge Cache (caches.default)"],
+        },
+        {
+          category: "Auth, Integrações & Billing",
+          items: ["Better Auth", "Meta WhatsApp Cloud API", "GitHub App Webhooks", "Gemini 2.0 Flash (Opt-in)", "Stripe Billing (BRL)"],
+        },
+        {
+          category: "Qualidade & Tooling",
+          items: ["Vite 8", "Vitest (112 specs + SQL budgets)", "Playwright (47 E2E)", "Zod"],
+        },
+      ],
+    },
     year: 2026,
-    category: "SaaS / Gestão de Projetos & Aprovações",
+    category: "SaaS B2B / Gestão de Projetos & Operações",
   },
 ];
 
@@ -151,11 +309,11 @@ export const projectsEn: ProjectDetails[] = [
     id: "kataly",
     type: "saas",
     title: "Kataly",
-    tagline: "The Multi-Workspace Operating System for Digital Businesses",
+    tagline: "Edge-Native Multi-Tenant E-Commerce, CRM & WhatsApp Sales Platform",
     description:
-      "All-in-one multi-tenant SaaS platform featuring 4 business verticals, independent storefronts, visual workflow automation, CRM, and official Meta WhatsApp Cloud API.",
+      "Multi-workspace SaaS for Brazilian SMB merchants unifying a Puck CMS storefront builder, order fulfillment, CRM, Mercado Pago split checkout, and a WhatsApp Cloud API sales agent on Cloudflare Workers.",
     longDescription:
-      "Kataly is an all-in-one multi-tenant SaaS operating system tailored for SMBs and digital entrepreneurs (e-commerce, restaurants, professional services, and real estate). Allows instant creation of customized storefronts via Puck CMS page builder, online sales with seamless transparent checkout (Mercado Pago & Stripe), workflow automation using node-based XY Flow, and 24/7 AI-powered customer support via Meta's official WhatsApp Cloud API integrated with Google Gemini. Engineered with TanStack Start, React 19, Drizzle ORM, and Cloudflare Edge.",
+      "Kataly is a multi-tenant e-commerce and WhatsApp commerce SaaS built on Cloudflare Workers, D1, R2, and Durable Objects. It brings together a Puck CMS storefront builder, unified order fulfillment and CRM, transparent split checkout via Mercado Pago, SuperFrete shipping, Bling ERP sync, 14 preset event-driven store automations, and three specialized Gemini agents with OTP-authenticated customer actions.",
     image: "/optimized-app.webp",
     images: [
       "/optimized-app.webp",
@@ -167,127 +325,285 @@ export const projectsEn: ProjectDetails[] = [
     technologies: [
       { name: "TanStack Start" },
       { name: "React 19" },
-      { name: "Cloudflare D1 & R2" },
-      { name: "Durable Objects" },
+      { name: "Cloudflare Workers & D1" },
+      { name: "Durable Objects & R2" },
       { name: "Drizzle ORM" },
       { name: "Better Auth" },
+      { name: "Puck CMS" },
       { name: "WhatsApp Cloud API" },
       { name: "Google Gemini AI" },
-      { name: "Tailwind CSS v4" },
       { name: "Mercado Pago & Stripe" },
     ],
     demoUrl: "https://kataly.com.br",
-    features: [
-      "Multi-workspace SaaS architecture with strict tenant isolation and team roles",
-      "4 integrated verticals: E-commerce, Restaurants (POS/KDS), Services (Scheduling), and Real Estate",
-      "Independent public sub-storefronts per workspace (/store, /restaurant, /services, /real-estate)",
-      "Official Meta WhatsApp Cloud API with shared team inbox, templates, and 24/7 Gemini AI replies",
-      "Proprietary drag-and-drop page builder (Puck CMS) with AI visual customization",
-      "Visual node-based workflow automation engine via XY Flow with execution logs",
-      "Full CRM suite featuring sales pipelines (Kanban deals/leads), customer profiles, and tasks",
-      "Transparent direct seller checkout with Mercado Pago instant PIX and Stripe cards",
-      "Expense management, supplier tracking, public invoices, and Bling ERP & shipping integrations",
-    ],
-    results: [
-      { label: "Verticals", value: "4" },
-      { label: "Routes & Modules", value: "120+" },
-      { label: "WhatsApp & AI", value: "Meta Cloud API" },
-      { label: "Infrastructure", value: "Cloudflare Edge" },
-    ],
-    highlights: [
-      {
-        title: "Official WhatsApp & Native AI",
-        description: "Integrated Meta Cloud API with unified multi-workspace inbox, message templates, and Gemini AI agent.",
-        icon: "brain",
+    caseStudy: {
+      context: {
+        problem:
+          "SMB retail merchants typically stitch together disconnected storefront, CRM, WhatsApp support, checkout split, shipping, and ERP tools — causing inventory drift, lost sales context, and high operational overhead.",
+        audience:
+          "Brazilian small and mid-sized retail merchants managing online catalogs, WhatsApp-assisted sales, and multi-member teams (supporting up to 50 workspaces per account and 20 members per workspace).",
       },
-      {
-        title: "4 Verticals in One Product",
-        description: "E-commerce, restaurant POS/KDS, service appointments, and real estate listings under a single platform.",
-        icon: "layers",
+      scope: [
+        {
+          label: "Persistence",
+          value: "53 D1 + 4 DO tables",
+          detail: "48 SQL migrations via Drizzle ORM",
+        },
+        {
+          label: "App Surface",
+          value: "90 routes · 50 actions",
+          detail: "54 Zod schemas and 64 API hook modules",
+        },
+        {
+          label: "Edge & AI",
+          value: "2 Durable Objects · 3 agents",
+          detail: "26 WhatsApp customer skills",
+        },
+        {
+          label: "Test Suite",
+          value: "250 Vitest + 50 E2E",
+          detail: "Local SQLite, Miniflare & Playwright",
+        },
+      ],
+      capabilities: [
+        {
+          title: "Storefront & Puck CMS",
+          summary: "Visual editor decoupled from the public storefront runtime for fast edge delivery.",
+          items: [
+            "Store and showcase modes with a 56-block Puck whitelist, 38 on-demand CSS themes, and 4 style presets.",
+            "Multi-tenant routing over /loja/$slug, subdomains (*.kataly.com.br), and verified custom domains.",
+            "Catalog search, favorites, customer portal, HMAC-signed order confirmation, and public order tracking.",
+          ],
+        },
+        {
+          title: "Orders, CRM & Financial Ops",
+          summary: "Single source of truth shared across storefront checkout, fulfillment, and CRM.",
+          items: [
+            "Unified sales and orderItems schema powering table views and a 6-column fulfillment Kanban board.",
+            "Normalized CRM (customers, addresses, tags), coupons, product reviews, and affiliate commission tracking.",
+            "Expense ledger, R2/local asset library, and Google Shopping XML product feed generation.",
+          ],
+        },
+        {
+          title: "WhatsApp Cloud API & 3 Gemini Agents",
+          summary: "Transactional conversational commerce routed via Cloudflare AI Gateway with strict tenant isolation.",
+          items: [
+            "Multi-tenant webhook resolved by phone_number_id (zero fallback) with x-hub-signature-256 verification and shared inbox.",
+            "Store WhatsApp agent with 26 skills (catalog, cart, shipping, checkout, order status/refund) gated by CSPRNG 6-digit email OTP.",
+            "Internal dashboard copilot (7-tool router) and Puck XML agent for schema-validated page generation and editing.",
+          ],
+        },
+        {
+          title: "Split Checkout, Shipping & Automations",
+          summary: "Production commerce integrations tailored for Brazilian payment and logistics rails.",
+          items: [
+            "Mercado Pago OAuth transparent split checkout calculating marketplaceFee per owner plan (2%, 1%, or 0.5%).",
+            "SuperFrete shipping quotes and label lifecycle, Bling ERP OAuth2 order export, and Stripe/PIX SaaS billing.",
+            "14 preset event-driven store automations (revenue, status, retention, ops) with status-change cancellation and idempotency.",
+          ],
+        },
+      ],
+      architecture: {
+        summary:
+          "Full-stack TanStack Start and React 19 application running on Cloudflare Workers with Smart Placement. Active workspace, role (29 RBAC capabilities), and subscription resolve in 1 SQL JOIN memoized per request via AsyncLocalStorage, backed by dual persistence (D1 + R2 in production; better-sqlite3 + local storage in dev/tests).",
+        decisions: [
+          {
+            title: "D1 100-Bind Parameter Limit & Drizzle Batch Bug",
+            problem:
+              "Local SQLite permits 999+ bind variables while production Cloudflare D1 fails above 100, and drizzle-orm@0.45.4 crashed when .get() inside db.batch() returned zero rows.",
+            solution:
+              "Built chunkIds(90), chunkRows, and executeBatch() helpers for safe chunking, and patched D1PreparedQuery.prototype.mapGetResult during database initialization.",
+          },
+          {
+            title: "WhatsApp Message Bursts & AI Latency Budget",
+            problem:
+              "Customers send rapid multi-message bursts while Workers enforce tight execution and upstream LLM timeout limits.",
+            solution:
+              "WhatsAppConversationDurableObject acts as a per-conversation Actor with a 1500 ms alarm debounce, crash-safe inflight_buffer, and DLQ; deterministic tool routers cap calls at <=10 tools/turn under an 18s timeout with transient fallback.",
+          },
+          {
+            title: "Workers Bundle Budget & Storefront Edge Caching",
+            problem:
+              "Shipping the full @puckeditor/core runtime, payment SDKs, and PDF libraries in SSR inflates Worker bundles and slows public storefronts.",
+            solution:
+              "Public storefronts render through a zero-editor-runtime StorefrontPuckRender behind a 2-tier cache (500-entry isolate Map + build-keyed caches.default with targeted purge), while Vite stubs browser-only libs in SSR.",
+          },
+          {
+            title: "Replacing Node Graphs & Split Order Entities",
+            problem:
+              "Freeform node workflow builders created merchant onboarding friction, and separate order/sale entities caused state drift.",
+            solution:
+              "Replaced the node canvas with 14 high-intent preset store automations and consolidated fulfillment onto sales + orderItems with synchronized query invalidation.",
+          },
+        ],
       },
-      {
-        title: "Edge & Local-First Stack",
-        description: "High-throughput architecture built with TanStack Start, React 19, Drizzle ORM, D1 SQLite, and Durable Objects.",
-        icon: "zap",
-      },
-    ],
-    challenges: [
-      "Multi-tenant isolation across distributed edge SQLite databases (Cloudflare D1)",
-      "Bidirectional real-time webhooks with Meta's official WhatsApp Cloud API",
-      "Orchestrating diverse vertical workflows (POS, KDS, appointments) into a coherent core",
-      "Building a performant node-based visual workflow automation engine with XY Flow",
-    ],
+      techGroups: [
+        {
+          category: "Frontend & State",
+          items: ["TanStack Start & Router", "React 19", "TypeScript 7", "Tailwind CSS v4", "Base UI + shadcn/ui", "Puck CMS"],
+        },
+        {
+          category: "Cloudflare Edge & Data",
+          items: ["Cloudflare Workers", "Cloudflare D1", "Cloudflare R2", "Drizzle ORM", "RealtimeDurableObject", "WhatsAppConversationDO"],
+        },
+        {
+          category: "Auth, Payments & APIs",
+          items: ["Better Auth", "Meta WhatsApp Cloud API", "Google Gemini (AI Gateway)", "Mercado Pago OAuth Split", "Stripe & PIX", "SuperFrete & Bling ERP"],
+        },
+        {
+          category: "Quality & Tooling",
+          items: ["Vite 8", "Vitest (250 specs)", "Playwright (50 E2E)", "Zod", "Oxlint & Oxfmt"],
+        },
+      ],
+    },
     year: 2026,
-    category: "SaaS / Business Operating System",
+    category: "SaaS / E-Commerce & WhatsApp Commerce",
   },
   {
     id: "cadenty",
     type: "saas",
     title: "Cadenty",
-    tagline: "Project management your team actually uses and clients approve on WhatsApp",
+    tagline: "Real-Time Project Management, Formal Approvals & Operational Automation",
     description:
-      "B2B project management SaaS platform with 6 synchronized views, public intake forms, human-reviewed AI automations, 1-click approvals via Official Meta WhatsApp API, and fixed team pricing.",
+      "B2B SaaS for agencies and service teams featuring 5 operational pillars, 6 synchronized views, completion-locked formal approvals, official WhatsApp alerts, and fixed BRL team pricing.",
     longDescription:
-      "Cadenty is a production SaaS platform built for agencies, studios, and service businesses to organize tasks, deadlines, and client deliverables without parallel spreadsheets or rework. Structured around 5 fixed workspace areas and 6 synchronized project views (List, Kanban Board with WIP limits, Calendar, Gantt Timeline with anti-cycle dependencies, Metrics Dashboard, and Files), it features 1-click formal client approvals via Official Meta WhatsApp (no client login required and completion locks), public briefing forms that convert straight into tasks, automation rules, an opt-in AI assistant with human confirmation, REST API/webhooks, and fixed BRL team pricing with free clients and viewers.",
+      "Cadenty is a B2B SaaS platform built on Cloudflare Workers, D1, R2, and Durable Objects for agencies, consultancies, and delivery squads. It organizes execution across 5 fixed workspace areas and 6 synchronized views (including a Gantt timeline with DFS anti-cycle validation), completion-locked formal approvals, public briefing intake forms, cascade-bounded automation rules, Meta WhatsApp Cloud API outbound notifications, GitHub PR-to-task sync, and an opt-in zero-retention Gemini assistant.",
     image: "/cadenty-home.webp",
     images: ["/cadenty-home.webp", "/cadenty-features.webp", "/cadenty-pricing.webp"],
     status: "demo-only",
     technologies: [
       { name: "TanStack Start" },
       { name: "React 19" },
-      { name: "Cloudflare D1 & R2" },
-      { name: "Durable Objects" },
+      { name: "Cloudflare Workers & D1" },
+      { name: "Durable Objects & R2" },
       { name: "Drizzle ORM" },
-      { name: "Meta WhatsApp Cloud API" },
       { name: "Better Auth" },
-      { name: "Tailwind CSS v4" },
+      { name: "Meta WhatsApp Cloud API" },
+      { name: "Google Gemini AI" },
       { name: "Stripe Billing" },
     ],
     demoUrl: "https://cadenty.app/",
-    features: [
-      "1-click client approvals via Official WhatsApp (Meta Cloud API) without client login, with audit trail and completion lock",
-      "6 synchronized views on a single source of truth: List, Kanban (with WIP limits), Calendar, Gantt Timeline with dependencies, Dashboard, and Files",
-      "Public shareable briefing forms per project that convert submissions directly into the target Kanban column",
-      "Day-1 adoption with pre-configured workspace across 5 fixed areas (Home, My Tasks, Inbox, Projects, Teams)",
-      "Rule-based automations by stage, deadline, or approval plus opt-in AI assistant under human review (zero training on customer data)",
-      "Fixed BRL team pricing (with NF-e), clients and read-only viewers always free, and per-seat extra member add-ons",
-      "Time tracking, custom fields per project, status bulletins, and granular team privacy controls",
-      "Full data portability with validated CSV import, CSV/JSON export, REST API, and outbound webhooks (n8n, Make, Zapier)",
-    ],
-    results: [
-      { label: "Synchronized Views", value: "6 Modes" },
-      { label: "Client Approval", value: "1-Click WhatsApp" },
-      { label: "Clients & Viewers", value: "Free (Unlimited)" },
-      { label: "Infrastructure", value: "Cloudflare Edge" },
-    ],
-    highlights: [
-      {
-        title: "Login-Free WhatsApp Approvals",
-        description:
-          "Send deliverables via Official Meta Cloud API and record formal acceptance with timestamp, version, and completion lock directly on the task.",
-        icon: "zap",
+    caseStudy: {
+      context: {
+        problem:
+          "Agencies and service squads lose operational context across spreadsheets, disconnected Kanban boards, and informal chat sign-offs — while global tools charge per seat in USD, including external client guests.",
+        audience:
+          "Brazilian digital agencies, consultancies, studios, and product/ops teams (3–25+ active members) collaborating with external stakeholders whose viewer seats remain excluded from paid quotas.",
       },
-      {
-        title: "6 Always-Synced Project Views",
-        description:
-          "List, Kanban, Calendar, Gantt Timeline, Metrics Dashboard, and Files sharing the exact same state in real time.",
-        icon: "layers",
+      scope: [
+        {
+          label: "Persistence",
+          value: "44 D1 + 2 DO tables",
+          detail: "31 SQL migrations via Drizzle ORM",
+        },
+        {
+          label: "App Surface",
+          value: "39 routes · 23 actions",
+          detail: "28 Zod schemas and 8 API routes",
+        },
+        {
+          label: "Governance & Flow",
+          value: "5 areas · 6+1 views · 18 RBAC",
+          detail: "Full audit_log trail",
+        },
+        {
+          label: "Test Suite",
+          value: "112 Vitest + 47 E2E",
+          detail: "Includes executable SQL query budgets",
+        },
+      ],
+      capabilities: [
+        {
+          title: "5 Fixed Pillars & Synchronized Views",
+          summary: "Opinionated structure built for day-one adoption without setup bloat.",
+          items: [
+            "5 fixed operational pillars (Home, My Tasks, Inbox, Projects, Teams) plus a dedicated workspace governance console.",
+            "6 synchronized task views on one state graph: List, Kanban with WIP limits, Calendar, Gantt (14d/30d/90d zoom & conflict detection), Dashboard, and Files, plus a project Activity tab.",
+            "Server-side DAG validation (DFS with visited + inStack) rejecting direct and transitive dependency cycles before insert.",
+          ],
+        },
+        {
+          title: "Formal Approvals, Briefing Forms & Rules",
+          summary: "Structured delivery gates from client intake to verified completion.",
+          items: [
+            "Formal task approvals (pending, approved, rejected, changes_requested) with a completion hard-lock in both task updates and Kanban moves.",
+            "Public shareable briefing forms (/f/$workspaceSlug/$formSlug) bound to custom field schemas with 20 req/60s rate limiting.",
+            "Rule engine with 6 triggers, 5 operators, and 7 actions enforcing max cascade depth <= 3, single-UPDATE coalescing, and SHA-256 idempotency.",
+          ],
+        },
+        {
+          title: "Integrations & Opt-In AI Assistant",
+          summary: "Event-driven integrations with explicit data governance.",
+          items: [
+            "Meta WhatsApp Cloud API (Graph v20.0) outbound task/approval notifications and HMAC-SHA256 verified webhook status tracking.",
+            "GitHub App webhook parsing CAD-123 / task-<id> references in branches and PRs to advance stages and close tasks on merge.",
+            "Opt-in Gemini 2.0 Flash assistant (off by default, audit-logged consent, zero_retention, monthly token cap) returning reviewable suggestions only.",
+          ],
+        },
+        {
+          title: "Granular RBAC, Portability & BRL Billing",
+          summary: "Multi-tenant security controls and predictable local-currency pricing.",
+          items: [
+            "3-tier RBAC (Workspace with 18 atomic permissions, Team, Project) with team inheritance, strict security headers, and audit_log.",
+            "Column-inferred CSV import with pre-commit preview alongside full CSV and JSON project exports.",
+            "Stripe BRL billing (Free, Essential R$ 149/mo, Pro R$ 249/mo, Enterprise) with 24h grace period and non-destructive downgrades.",
+          ],
+        },
+      ],
+      architecture: {
+        summary:
+          "TanStack Start and React 19 (React Compiler) deployed on Cloudflare Workers with Smart Placement. Core dashboard routes use ssr: 'data-only' to dehydrate session and collections in one Worker pass, while child routes navigate client-first via intent prefetching and a hibernatable RealtimeDurableObject.",
+        decisions: [
+          {
+            title: "Atomic Kanban-Status Sync & O(1) Positioning",
+            problem:
+              "Moving tasks across Kanban columns must keep canonical task status and completion timestamps consistent without rewriting row positions.",
+            solution:
+              "A partial unique index (project_section_project_mapped_status_unique) keeps section transitions atomically coupled to task.status, paired with float midpoint fractional indexing.",
+          },
+          {
+            title: "Hibernatable WebSocket ACLs & Zero-Echo Sync",
+            problem:
+              "Restricted project events cannot leak across workspace members, and hitting D1 on every broadcast or route switch hurts latency.",
+            solution:
+              "RealtimeDurableObject restores member identity and role via serializeAttachment across DO hibernation for zero-DB-read ACL filtering, backed by a HotEventRing (50 events/channel) and tab clientId self-echo suppression.",
+          },
+          {
+            title: "Executable SQL Query Budgets",
+            problem:
+              "Silent N+1 queries degrade latency unpredictably on distributed edge SQLite under multi-tenant load.",
+            solution:
+              "Automated tests in backend-perf.test.ts wrap better-sqlite3.prepare to enforce strict statement ceilings on hot paths (getSession <= 2 then +0 cached, switchActiveWorkspace <= 2, createWorkspace <= 4).",
+          },
+          {
+            title: "D1 Batch Limits & Dual-Runtime Packaging",
+            problem:
+              "Production D1 caps queries at 100 bind parameters and breaks on empty .get() results inside batches, while browser-only libraries break SSR builds.",
+            solution:
+              "Implemented chunkIds(90), chunkRows, executeBatch() with an empty-.get() batch patch, and Vite SSR stubs isolating client-only dependencies from Worker bundles.",
+          },
+        ],
       },
-      {
-        title: "Direct Rules & Human-Reviewed AI",
-        description:
-          "Stage and deadline automations paired with an opt-in AI assistant that summarizes projects and suggests subtasks only after confirmation.",
-        icon: "users",
-      },
-    ],
-    challenges: [
-      "Bidirectional Official WhatsApp (Meta Cloud API / WABA) integration for 1-click approvals with audit trail",
-      "Real-time synchronization across 6 project views (including Gantt with anti-cycle dependency checks) on Cloudflare D1",
-      "Multi-tenant architecture with strict workspace isolation, granular RBAC, and LGPD compliance",
-      "Automation engine, public briefing forms, and full CSV/JSON/Webhook portability",
-    ],
+      techGroups: [
+        {
+          category: "Frontend & State",
+          items: ["TanStack Start, Router, Query & Table", "React 19 (Compiler)", "Tailwind CSS v4", "Base UI + shadcn/ui", "TipTap & dnd-kit", "Recharts"],
+        },
+        {
+          category: "Cloudflare Edge & Data",
+          items: ["Cloudflare Workers", "Cloudflare D1", "Cloudflare R2", "Drizzle ORM", "RealtimeDurableObject", "Edge Cache (caches.default)"],
+        },
+        {
+          category: "Auth, Integrations & Billing",
+          items: ["Better Auth", "Meta WhatsApp Cloud API", "GitHub App Webhooks", "Gemini 2.0 Flash (Opt-in)", "Stripe Billing (BRL)"],
+        },
+        {
+          category: "Quality & Tooling",
+          items: ["Vite 8", "Vitest (112 specs + SQL budgets)", "Playwright (47 E2E)", "Zod"],
+        },
+      ],
+    },
     year: 2026,
-    category: "SaaS / Project Management & Approvals",
+    category: "B2B SaaS / Project & Operations Management",
   },
 ];
 

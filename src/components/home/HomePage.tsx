@@ -179,8 +179,12 @@ export default function Home({ lang = "pt" }: HomePageProps) {
             <Button
               variant="outline"
               className="flex-1 sm:flex-initial"
-              onClick={() => handleOpenDetails(project)}
-              aria-label={`${t.cards.details} - ${project.title}`}
+              render={
+                <a
+                  href={lang === "en" ? `/en/projects/${project.id}` : `/projetos/${project.id}`}
+                  aria-label={`${t.cards.details} - ${project.title}`}
+                />
+              }
             >
               <Eye className="size-4" /> {t.cards.details}
             </Button>

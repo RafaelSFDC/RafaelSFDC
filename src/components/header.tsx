@@ -6,18 +6,21 @@ import { cn } from "@/lib/utils";
 
 interface HeaderProps {
   lang?: Locale;
+  isSubpage?: boolean;
+  alternateUrl?: string;
 }
 
-export const HeroHeader = ({ lang = "pt" }: HeaderProps) => {
+export const HeroHeader = ({ lang = "pt", isSubpage = false, alternateUrl }: HeaderProps) => {
   const [menuState, setMenuState] = useState(false);
   const t = translations[lang];
+  const hashPrefix = isSubpage ? (lang === "en" ? "/en/" : "/") : "";
 
   const NAV_ITEMS = [
-    { name: t.nav.products, href: "#projetos" },
-    { name: t.nav.works, href: "#trabalhos" },
-    { name: t.nav.opensource, href: "#opensource" },
-    { name: t.nav.skills, href: "#habilidades" },
-    { name: t.nav.about, href: "#sobre" },
+    { name: t.nav.products, href: `${hashPrefix}#projetos` },
+    { name: t.nav.works, href: `${hashPrefix}#trabalhos` },
+    { name: t.nav.opensource, href: `${hashPrefix}#opensource` },
+    { name: t.nav.skills, href: `${hashPrefix}#habilidades` },
+    { name: t.nav.about, href: `${hashPrefix}#sobre` },
   ];
 
   useEffect(() => {
@@ -47,6 +50,10 @@ export const HeroHeader = ({ lang = "pt" }: HeaderProps) => {
 
   const handleSwitchLanguage = (targetLang: Locale) => {
     if (targetLang === lang) return;
+    if (alternateUrl) {
+      window.location.href = alternateUrl;
+      return;
+    }
     const currentHash = window.location.hash || "";
     if (targetLang === "en") {
       window.location.href = `/en${currentHash}`;
@@ -187,7 +194,7 @@ export const HeroHeader = ({ lang = "pt" }: HeaderProps) => {
               {/* Action CTA Button */}
               <div className="flex w-full flex-col sm:flex-row sm:gap-2 sm:space-y-0 md:w-fit">
                 <Button
-                  render={<a href="#contato" onClick={() => setMenuState(false)} />}
+                  render={<a href={`${hashPrefix}#contato`} onClick={() => setMenuState(false)} />}
                   className="w-full sm:w-auto"
                 >
                   <span>{t.nav.contact}</span>

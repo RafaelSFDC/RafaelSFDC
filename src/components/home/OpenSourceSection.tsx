@@ -8,7 +8,7 @@ import {
   type EdgekitModuleId,
   EDGEKIT_MODULE_COLORS,
 } from "@/components/ui/edgekit-logo"
-import { ExternalLink, CheckCircle2, ArrowRight, ShieldCheck, Zap, Lock } from "lucide-react"
+import { ExternalLink, CheckCircle2, ArrowRight, ShieldCheck, Zap, Lock, Eye } from "lucide-react"
 import { FaGithub } from "react-icons/fa"
 import {
   SiCloudflare,
@@ -130,6 +130,15 @@ export function OpenSourceSection({ lang = "pt" }: OpenSourceSectionProps) {
               </p>
             </div>
           </div>
+          <Button
+            variant="outline"
+            className="shrink-0 self-start lg:self-center"
+            render={
+              <a href={lang === "en" ? "/en/projects/edgekit" : "/projetos/edgekit"} />
+            }
+          >
+            <Eye className="size-4" /> {translations[lang].cards.details}
+          </Button>
         </div>
 
         {/* Seletor de Módulos */}

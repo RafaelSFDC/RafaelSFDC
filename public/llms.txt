@@ -21,8 +21,8 @@
 - DevOps, Qualidade & SEO: Core Web Vitals, SEO Técnico, Otimização de Performance, Docker, Git / GitHub CI/CD, Metodologias Ágeis (Scrum), UI/UX Design (Figma).
 
 ## Principais Produtos SaaS & Projetos
-- [Kataly](https://kataly.com.br): Plataforma SaaS all-in-one multi-workspace para negócios digitais com 4 verticais, WhatsApp Cloud API oficial com IA, workflows em nós e Cloudflare Edge. [Código](https://github.com/RafaelSFDC/kataly)
-- [Cadenty](https://cadenty.app/): Plataforma SaaS de gestão de projetos com 6 visões sincronizadas (Lista, Kanban, Calendário, Cronograma Gantt, Painel e Arquivos), aprovações em 1 clique pelo WhatsApp Oficial da Meta, formulários públicos de briefing, automações com IA sob revisão humana e preço fixo em Reais por equipe.
+- [Kataly](https://kataly.com.br): Plataforma SaaS multi-tenant para e-commerce e vendas no WhatsApp sobre Cloudflare Edge (Workers, D1, R2 e Durable Objects), com Puck CMS, CRM, checkout split (Mercado Pago), 14 automações pré-configuradas e agentes Gemini. [Código](https://github.com/RafaelSFDC/kataly)
+- [Cadenty](https://cadenty.app/): Plataforma SaaS B2B de gestão de projetos com 5 pilares operacionais, 6 visões sincronizadas (Lista, Kanban, Calendário, Gantt anti-ciclo, Painel e Arquivos), aprovações formais com trava de conclusão, alertas via Meta WhatsApp Cloud API, formulários públicos de briefing, regras de automação, IA opt-in sob revisão humana e planos em Reais via Stripe.
 - [Reroll](https://reroll.rafaelsfcarvalho.workers.dev/): Plataforma completa de catálogo e comunidade social para animes, mangás, games, séries e livros com chat em tempo real via Cloudflare Durable Objects e WebRTC. [Código](https://github.com/RafaelSFDC/Reroll)
 
 ## Open-Source — Edgekit
@@ -35,6 +35,9 @@ Suíte modular de Backend-as-a-Service (BaaS) serverless na Cloudflare Edge com 
 
 ## Links do Site & Documentação
 - [Início](https://rafaelsfcarvalho.com/): Página inicial do portfólio com visão geral de projetos e habilidades
+- [Kataly — Detalhes & Arquitetura](https://rafaelsfcarvalho.com/projetos/kataly): Estudo de caso com contexto, capacidades de e-commerce/WhatsApp, decisões de engenharia e stack da plataforma Kataly
+- [Cadenty — Detalhes & Arquitetura](https://rafaelsfcarvalho.com/projetos/cadenty): Estudo de caso com visões sincronizadas, aprovações formais, decisões de arquitetura e stack da plataforma Cadenty
+- [Edgekit — Ecossistema Open-Source](https://rafaelsfcarvalho.com/projetos/edgekit): Página dedicada com todos os 5 módulos do Edgekit na Cloudflare Edge
 - [Produtos](https://rafaelsfcarvalho.com/#projetos): Seção com os principais sistemas e plataformas em produção
 - [Trabalhos & Clientes](https://rafaelsfcarvalho.com/#trabalhos): Projetos corporativos e sites desenvolvidos para clientes
 - [Edgekit & Open-Source](https://rafaelsfcarvalho.com/#opensource): Suíte modular de Backend-as-a-Service serverless na Cloudflare

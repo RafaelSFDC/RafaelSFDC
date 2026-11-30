@@ -50,6 +50,7 @@
         "zod": "^3.25.76"
     },
     "devDependencies": {
+        "@playform/compress": "^0.2.6",
         "@types/node": "^24.13.4",
         "@types/react": "^19.3.0",
         "@types/react-dom": "^19.3.0",
