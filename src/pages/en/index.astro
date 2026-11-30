@@ -5,6 +5,6 @@ import { getOptimizedImageMap } from '../../lib/optimized-images';
 
 const imageMap = await getOptimizedImageMap();
 ---
-<Layout lang="en" canonical="/en">
+<Layout lang="en" canonical="/en" isProfilePage>
   <HomePage client:load lang="en" imageMap={imageMap} />
 </Layout>

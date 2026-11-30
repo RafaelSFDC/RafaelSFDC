@@ -33,6 +33,10 @@ export const projectsPt: ProjectDetails[] = [
     ],
     demoUrl: "https://kataly.com.br",
     caseStudy: {
+      executiveSummary:
+        "Kataly é uma plataforma SaaS multi-tenant de e-commerce e vendas via WhatsApp arquitetada ponta a ponta sobre Cloudflare Workers, D1 (SQLite distribuído), R2 e Durable Objects, com frontend em TanStack Start e React 19. O sistema resolve a fragmentação entre vitrine, CRM, atendimento, checkout split (Mercado Pago), frete (SuperFrete) e ERP (Bling) para lojistas PME — suportando até 50 workspaces por conta e 20 membros por workspace. Em produção, resolve workspace, RBAC (29 permissões) e plano em 1 SQL JOIN memoizado por requisição, isola rajadas do WhatsApp em Actors Durable Objects com debounce de 1500 ms e mantém 53 tabelas D1, 90 rotas, 250 testes Vitest e 50 specs Playwright E2E.",
+      role: "Autor & Engenheiro Full-Stack (0→1)",
+      operationStatus: "Em produção · Arquitetura v1 entregue e autônoma",
       context: {
         problem:
           "Lojistas PME costumam operar com ferramentas desconectadas entre vitrine, CRM, atendimento no WhatsApp, checkout, frete e ERP — gerando estoque dessincronizado, perda de contexto no atendimento e custo operacional alto.",
@@ -107,6 +111,8 @@ export const projectsPt: ProjectDetails[] = [
             title: "Limite de 100 binds no D1 e bug de batch no Drizzle",
             problem:
               "O SQLite local aceita 999+ parâmetros por query, mas o D1 em produção falha acima de 100 binds e o drizzle-orm@0.45.4 quebrava quando .get() dentro de db.batch() retornava 0 linhas.",
+            discarded:
+              "Migrar toda a persistência para PostgreSQL externo gerenciado com pooler TCP, o que adicionaria latência de rede entre a borda e a região do banco e custo fixo mensal em idle.",
             solution:
               "Implementação de chunkIds(90), chunkRows e executeBatch() para fatiamento seguro, além de patch em D1PreparedQuery.prototype.mapGetResult no bootstrap do banco.",
           },
@@ -114,6 +120,8 @@ export const projectsPt: ProjectDetails[] = [
             title: "Rajadas no WhatsApp e orçamento de latência da IA",
             problem:
               "Clientes enviam múltiplas mensagens seguidas e Workers impõem janelas rígidas de execução para chamadas externas de LLM.",
+            discarded:
+              "Processar cada webhook de forma síncrona e stateless no Worker ou expor todas as 26 skills em uma única chamada irrestrita ao modelo.",
             solution:
               "WhatsAppConversationDurableObject serializa cada conversa como Actor com debounce de 1500 ms, inflight_buffer contra falhas e DLQ; roteadores determinísticos limitam ferramentas a ≤10 por turno sob timeout de 18s com fallback.",
           },
@@ -121,6 +129,8 @@ export const projectsPt: ProjectDetails[] = [
             title: "Tamanho de bundle no Worker e cache de storefronts",
             problem:
               "O runtime completo do @puckeditor/core, SDKs de pagamento e bibliotecas PDF inflam o bundle SSR e penalizam páginas públicas.",
+            discarded:
+              "Compartilhar o mesmo bundle editor+runtime entre o painel administrativo e as vitrines públicas dos lojistas.",
             solution:
               "Vitrines públicas usam StorefrontPuckRender (zero @puckeditor/core) atrás de cache em 2 camadas (Map em memória de 500 entradas + caches.default por build ID com purge seletivo), enquanto o Vite faz stub de libs browser-only no SSR.",
           },
@@ -128,6 +138,8 @@ export const projectsPt: ProjectDetails[] = [
             title: "Substituição de grafos livres por automações determinísticas",
             problem:
               "Editores livres em nós aumentavam atrito de configuração e modelos separados de pedidos/vendas geravam divergência de estado.",
+            discarded:
+              "Manter construtor livre em grafo de nós (estilo canvas arbitrário) e tabelas separadas para pedidos de storefront e vendas internas.",
             solution:
               "Substituição por 14 automações orientadas a eventos com travas de cancelamento por mudança de status e unificação completa em sales + orderItems.",
           },
@@ -180,6 +192,10 @@ export const projectsPt: ProjectDetails[] = [
     ],
     demoUrl: "https://cadenty.app/",
     caseStudy: {
+      executiveSummary:
+        "Cadenty é uma plataforma SaaS B2B de gestão de projetos e aprovações formais construída sobre Cloudflare Workers, D1, R2 e Durable Objects com TanStack Start e React 19. Projetada para agências e squads de entrega (3 a 25+ membros), unifica 5 pilares operacionais e 6 visões sincronizadas (incluindo Gantt com detecção anti-ciclo por DFS), travas de aprovação formal, alertas via Meta WhatsApp Cloud API, sync com GitHub PRs e assistente Gemini opt-in sem retenção. A arquitetura opera com 44 tabelas D1, 18 permissões RBAC, WebSockets hibernáveis com ACL sem leitura de banco e suíte com 112 testes Vitest (incluindo orçamentos executáveis de queries SQL) + 47 specs Playwright.",
+      role: "Autor & Engenheiro Full-Stack (0→1)",
+      operationStatus: "Demo pública ativa · Arquitetura v1 concluída",
       context: {
         problem:
           "Agências e equipes de serviço perdem histórico entre planilhas, quadros Kanban desconectados e aprovações informais em mensageiros — enquanto ferramentas globais cobram em dólar por assento, inclusive para clientes convidados.",
@@ -254,6 +270,8 @@ export const projectsPt: ProjectDetails[] = [
             title: "Sincronia atômica de Kanban e posicionamento O(1)",
             problem:
               "Mover cards entre colunas do Kanban precisa atualizar o status canônico da tarefa sem race conditions nem reordenação em massa da tabela.",
+            discarded:
+              "Persistir ordem por índice inteiro sequencial (exigindo UPDATE em lote de todas as linhas da coluna a cada drag-and-drop).",
             solution:
               "Índice único parcial (project_section_project_mapped_status_unique) mantém coluna e task.status sincronizados em uma única operação, aliado a posicionamento fracionário por ponto médio.",
           },
@@ -261,6 +279,8 @@ export const projectsPt: ProjectDetails[] = [
             title: "ACLs em WebSocket hibernável e navegação instantânea",
             problem:
               "Projetos restritos não podem vazar eventos em broadcast, e consultar o banco a cada evento ou transição de rota penaliza a latência.",
+            discarded:
+              "Consultar o D1 a cada broadcast de WebSocket para validar permissão do membro conectado.",
             solution:
               "RealtimeDurableObject persiste identidade e papel via serializeAttachment durante a hibernação para filtrar eventos sem ler o D1, mantendo HotEventRing (50 eventos/canal) e supressão de eco por clientId da aba.",
           },
@@ -268,6 +288,8 @@ export const projectsPt: ProjectDetails[] = [
             title: "Orçamentos executáveis de queries SQL",
             problem:
               "Regressões silenciosas de N+1 degradam rapidamente endpoints multi-tenant em SQLite distribuído.",
+            discarded:
+              "Confiar apenas em revisão manual de código e logs reativos em produção para identificar N+1.",
             solution:
               "Suíte backend-perf.test.ts intercepta better-sqlite3.prepare para validar tetos estritos de statements nos caminhos críticos (getSession <= 2 e +0 em cache, switchActiveWorkspace <= 2, createWorkspace <= 4).",
           },
@@ -275,6 +297,8 @@ export const projectsPt: ProjectDetails[] = [
             title: "Peculiaridades do D1 e empacotamento dual-runtime",
             problem:
               "O D1 em produção limita binds a 100 parâmetros e falhava em .get() vazio dentro de batches, enquanto libs de PDF/diagramas quebram o build SSR.",
+            discarded:
+              "Decompor o sistema em múltiplos serviços Node separados apenas para acomodar bibliotecas de cliente no build.",
             solution:
               "Helpers chunkIds(90), chunkRows, executeBatch() com patch para .get() vazio e aliases no Vite para isolar dependências exclusivamente browser do runtime Workers.",
           },
@@ -336,6 +360,10 @@ export const projectsEn: ProjectDetails[] = [
     ],
     demoUrl: "https://kataly.com.br",
     caseStudy: {
+      executiveSummary:
+        "Kataly is a multi-tenant e-commerce and WhatsApp commerce SaaS architected end-to-end on Cloudflare Workers, D1 (distributed SQLite), R2, and Durable Objects with a TanStack Start and React 19 frontend. Built for SMB retail merchants (up to 50 workspaces per account and 20 members per workspace), it unifies a Puck CMS storefront builder, order fulfillment, CRM, Mercado Pago split checkout, SuperFrete shipping, Bling ERP sync, and 3 Gemini AI agents. In production, active workspace, 29 RBAC capabilities, and plan resolve in 1 memoized SQL JOIN per request, WhatsApp message bursts serialize inside per-conversation Durable Objects with a 1500 ms debounce, and the codebase is verified by 53 D1 tables, 90 routes, 250 Vitest specs, and 50 Playwright E2E tests.",
+      role: "Creator & Full-Stack Engineer (0→1)",
+      operationStatus: "In production · v1 architecture shipped",
       context: {
         problem:
           "SMB retail merchants typically stitch together disconnected storefront, CRM, WhatsApp support, checkout split, shipping, and ERP tools — causing inventory drift, lost sales context, and high operational overhead.",
@@ -410,6 +438,8 @@ export const projectsEn: ProjectDetails[] = [
             title: "D1 100-Bind Parameter Limit & Drizzle Batch Bug",
             problem:
               "Local SQLite permits 999+ bind variables while production Cloudflare D1 fails above 100, and drizzle-orm@0.45.4 crashed when .get() inside db.batch() returned zero rows.",
+            discarded:
+              "Migrating persistence to an external managed Postgres cluster over TCP, which would introduce cross-region edge-to-DB hop latency and fixed idle hosting costs.",
             solution:
               "Built chunkIds(90), chunkRows, and executeBatch() helpers for safe chunking, and patched D1PreparedQuery.prototype.mapGetResult during database initialization.",
           },
@@ -417,6 +447,8 @@ export const projectsEn: ProjectDetails[] = [
             title: "WhatsApp Message Bursts & AI Latency Budget",
             problem:
               "Customers send rapid multi-message bursts while Workers enforce tight execution and upstream LLM timeout limits.",
+            discarded:
+              "Handling every webhook statelessly in the main Worker or exposing all 26 tools to an unrestricted single-turn LLM prompt.",
             solution:
               "WhatsAppConversationDurableObject acts as a per-conversation Actor with a 1500 ms alarm debounce, crash-safe inflight_buffer, and DLQ; deterministic tool routers cap calls at <=10 tools/turn under an 18s timeout with transient fallback.",
           },
@@ -424,6 +456,8 @@ export const projectsEn: ProjectDetails[] = [
             title: "Workers Bundle Budget & Storefront Edge Caching",
             problem:
               "Shipping the full @puckeditor/core runtime, payment SDKs, and PDF libraries in SSR inflates Worker bundles and slows public storefronts.",
+            discarded:
+              "Sharing one monolithic editor + admin bundle across public merchant storefronts.",
             solution:
               "Public storefronts render through a zero-editor-runtime StorefrontPuckRender behind a 2-tier cache (500-entry isolate Map + build-keyed caches.default with targeted purge), while Vite stubs browser-only libs in SSR.",
           },
@@ -431,6 +465,8 @@ export const projectsEn: ProjectDetails[] = [
             title: "Replacing Node Graphs & Split Order Entities",
             problem:
               "Freeform node workflow builders created merchant onboarding friction, and separate order/sale entities caused state drift.",
+            discarded:
+              "Keeping a freeform node-graph automation canvas and maintaining separate storefront order vs. internal sale tables.",
             solution:
               "Replaced the node canvas with 14 high-intent preset store automations and consolidated fulfillment onto sales + orderItems with synchronized query invalidation.",
           },
@@ -483,6 +519,10 @@ export const projectsEn: ProjectDetails[] = [
     ],
     demoUrl: "https://cadenty.app/",
     caseStudy: {
+      executiveSummary:
+        "Cadenty is a B2B SaaS platform for project operations and formal client approvals built on Cloudflare Workers, D1, R2, and Durable Objects with TanStack Start and React 19. Engineered for agencies and delivery squads (3–25+ members), it unifies 5 fixed operational pillars and 6 synchronized views (including a Gantt timeline with server-side DFS cycle detection), completion-locked approvals, Meta WhatsApp Cloud API alerts, GitHub PR-to-task sync, and an opt-in zero-retention Gemini assistant. The system runs across 44 D1 tables, 18 RBAC permissions, hibernatable WebSockets with zero-DB-read ACLs, and 112 Vitest specs (including executable SQL query budgets) plus 47 Playwright E2E tests.",
+      role: "Creator & Full-Stack Engineer (0→1)",
+      operationStatus: "Live public demo · v1 architecture shipped",
       context: {
         problem:
           "Agencies and service squads lose operational context across spreadsheets, disconnected Kanban boards, and informal chat sign-offs — while global tools charge per seat in USD, including external client guests.",
@@ -557,6 +597,8 @@ export const projectsEn: ProjectDetails[] = [
             title: "Atomic Kanban-Status Sync & O(1) Positioning",
             problem:
               "Moving tasks across Kanban columns must keep canonical task status and completion timestamps consistent without rewriting row positions.",
+            discarded:
+              "Storing dense sequential integer ranks that require multi-row UPDATE sweeps on every drag-and-drop reorder.",
             solution:
               "A partial unique index (project_section_project_mapped_status_unique) keeps section transitions atomically coupled to task.status, paired with float midpoint fractional indexing.",
           },
@@ -564,6 +606,8 @@ export const projectsEn: ProjectDetails[] = [
             title: "Hibernatable WebSocket ACLs & Zero-Echo Sync",
             problem:
               "Restricted project events cannot leak across workspace members, and hitting D1 on every broadcast or route switch hurts latency.",
+            discarded:
+              "Querying D1 on every WebSocket broadcast to re-verify each connected member's project permissions.",
             solution:
               "RealtimeDurableObject restores member identity and role via serializeAttachment across DO hibernation for zero-DB-read ACL filtering, backed by a HotEventRing (50 events/channel) and tab clientId self-echo suppression.",
           },
@@ -571,6 +615,8 @@ export const projectsEn: ProjectDetails[] = [
             title: "Executable SQL Query Budgets",
             problem:
               "Silent N+1 queries degrade latency unpredictably on distributed edge SQLite under multi-tenant load.",
+            discarded:
+              "Relying only on manual code review and reactive production logs to catch N+1 query regressions.",
             solution:
               "Automated tests in backend-perf.test.ts wrap better-sqlite3.prepare to enforce strict statement ceilings on hot paths (getSession <= 2 then +0 cached, switchActiveWorkspace <= 2, createWorkspace <= 4).",
           },
@@ -578,6 +624,8 @@ export const projectsEn: ProjectDetails[] = [
             title: "D1 Batch Limits & Dual-Runtime Packaging",
             problem:
               "Production D1 caps queries at 100 bind parameters and breaks on empty .get() results inside batches, while browser-only libraries break SSR builds.",
+            discarded:
+              "Splitting the application into separate Node microservices purely to isolate browser-only client dependencies.",
             solution:
               "Implemented chunkIds(90), chunkRows, executeBatch() with an empty-.get() batch patch, and Vite SSR stubs isolating client-only dependencies from Worker bundles.",
           },

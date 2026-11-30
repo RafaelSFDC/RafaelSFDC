@@ -166,7 +166,7 @@ function CaseStudySections({
 }) {
   return (
     <>
-      {/* Engineering Scope & Footprint */}
+      {/* Engineering Scope & Footprint (Semantic HTML Table) */}
       {caseStudy.scope && caseStudy.scope.length > 0 && (
         <section aria-labelledby="scope-heading" className="space-y-3">
           <h2
@@ -175,22 +175,37 @@ function CaseStudySections({
           >
             {tp.scopeTitle}
           </h2>
-          <div className="glass-card rounded-xl border border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
-            {caseStudy.scope.map((item) => (
-              <div key={item.label} className="p-5 space-y-1">
-                <div className="text-[11px] font-mono uppercase tracking-wider text-surface-tint">
-                  {item.label}
-                </div>
-                <div className="text-base sm:text-lg font-semibold text-white">
-                  {item.value}
-                </div>
-                {item.detail && (
-                  <div className="text-xs text-on-surface-variant leading-relaxed">
-                    {item.detail}
-                  </div>
-                )}
-              </div>
-            ))}
+          <div className="glass-card rounded-xl border border-white/10 overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead className="border-b border-white/10 bg-white/[0.02]">
+                <tr>
+                  <th className="px-5 py-3 text-[11px] font-mono uppercase tracking-wider text-surface-tint">
+                    {tp.scopeMetricCol}
+                  </th>
+                  <th className="px-5 py-3 text-[11px] font-mono uppercase tracking-wider text-surface-tint">
+                    {tp.scopeValueCol}
+                  </th>
+                  <th className="px-5 py-3 text-[11px] font-mono uppercase tracking-wider text-surface-tint">
+                    {tp.scopeDetailCol}
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/10 text-sm">
+                {caseStudy.scope.map((item) => (
+                  <tr key={item.label} className="hover:bg-white/[0.02] transition-colors">
+                    <td className="px-5 py-3.5 font-mono text-xs text-on-surface-variant whitespace-nowrap">
+                      {item.label}
+                    </td>
+                    <td className="px-5 py-3.5 font-semibold text-white whitespace-nowrap">
+                      {item.value}
+                    </td>
+                    <td className="px-5 py-3.5 text-on-surface-variant">
+                      {item.detail || "—"}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </section>
       )}
@@ -305,6 +320,15 @@ function CaseStudySections({
                   </span>
                   <p className="text-on-surface-variant">{decision.problem}</p>
                 </div>
+
+                {decision.discarded && (
+                  <div className="space-y-1 pt-3 border-t border-white/10">
+                    <span className="inline-block text-[11px] font-mono uppercase tracking-wider text-amber-300/90">
+                      {tp.decisionDiscardedLabel}
+                    </span>
+                    <p className="text-on-surface-variant">{decision.discarded}</p>
+                  </div>
+                )}
 
                 <div className="space-y-1 pt-3 border-t border-white/10">
                   <span className="inline-block text-[11px] font-mono uppercase tracking-wider text-surface-tint">
@@ -486,7 +510,7 @@ export default function ProjectDetailView({
   const t = translations[lang];
   const tp = t.projectPage;
   const homeUrl = lang === "en" ? "/en" : "/";
-  const projectsSectionUrl = lang === "en" ? "/en/#projetos" : "/#projetos";
+  const projectsSectionUrl = lang === "en" ? "/en#projetos" : "/#projetos";
   const projectBasePath = lang === "en" ? "/en/projects" : "/projetos";
   const galleryImages =
     project.images && project.images.length > 0 ? project.images : [project.image];
@@ -525,6 +549,12 @@ export default function ProjectDetailView({
                 {project.category}
               </Badge>
               <span className="text-xs font-mono text-on-surface-variant">{project.year}</span>
+              <time
+                dateTime="2026-11-30"
+                className="text-xs font-mono text-on-surface-variant"
+              >
+                · {lang === "en" ? "Updated 2026-11-30" : "Atualizado em 2026-11-30"}
+              </time>
             </div>
 
             <div className="space-y-4 max-w-4xl">
@@ -540,6 +570,27 @@ export default function ProjectDetailView({
                 {project.description}
               </p>
             </div>
+
+            {project.caseStudy && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-4xl">
+                <div className="rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-surface-tint">
+                    {tp.roleLabel}
+                  </div>
+                  <div className="text-sm font-medium text-white mt-0.5">
+                    {project.caseStudy.role}
+                  </div>
+                </div>
+                <div className="rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-surface-tint">
+                    {tp.statusLabel}
+                  </div>
+                  <div className="text-sm font-medium text-white mt-0.5">
+                    {project.caseStudy.operationStatus}
+                  </div>
+                </div>
+              </div>
+            )}
 
             <div className="flex flex-wrap gap-3 pt-2">
               {project.demoUrl && (
@@ -568,6 +619,24 @@ export default function ProjectDetailView({
               </Button>
             </div>
           </header>
+
+          {/* Answer-First Executive Architecture Summary */}
+          {project.caseStudy?.executiveSummary && (
+            <section
+              aria-labelledby="executive-summary-heading"
+              className="glass-card rounded-xl p-6 md:p-8 border border-white/10 border-l-2 border-l-surface-tint space-y-2.5"
+            >
+              <h2
+                id="executive-summary-heading"
+                className="text-xs font-mono uppercase tracking-wider text-surface-tint font-semibold"
+              >
+                {tp.executiveSummaryTitle}
+              </h2>
+              <p className="text-sm sm:text-base text-on-surface leading-relaxed">
+                {project.caseStudy.executiveSummary}
+              </p>
+            </section>
+          )}
 
           {/* Gallery */}
           <ProjectGallery
@@ -650,7 +719,7 @@ export default function ProjectDetailView({
         </div>
       </main>
 
-      <Footer />
+      <Footer lang={lang} />
     </div>
   );
 }

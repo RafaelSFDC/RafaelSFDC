@@ -2,16 +2,14 @@ import { Button } from "@/components/ui/button"
 import { Section } from "@/components/Section"
 import { SectionHeader } from "@/components/SectionHeader"
 import { useEffect, useRef, useState } from "react"
-import { SiteCard } from "@/components/site-card"
 import { getProjects } from "@/data/projects"
-import { getSites } from "@/data/sites"
 import Hero5 from "@/components/hero"
 import HeroHeader from "@/components/header"
+import Footer from "@/components/footer"
 import DownloadResume from "@/components/download-resume"
 import { translations, type Locale } from "@/i18n/translations"
 import {
   FolderKanban,
-  Briefcase,
   Code2,
   User,
   ExternalLink,
@@ -24,6 +22,11 @@ import {
   TestTube2,
   Activity,
   CreditCard,
+  ArrowRight,
+  Copy,
+  Check,
+  Briefcase,
+  Terminal,
 } from "lucide-react"
 import {
   SiReact,
@@ -48,7 +51,6 @@ import {
   SiWhatsapp,
 } from "react-icons/si"
 import { FaGithub, FaLinkedinIn } from "react-icons/fa"
-import { ProjectLandingModal } from "@/components/project-landing-modal"
 import { OpenSourceSection } from "@/components/home/OpenSourceSection"
 import type { ProjectDetails } from "@/types/project"
 import type { OptimizedImageMap } from "@/lib/optimized-images"
@@ -111,17 +113,22 @@ interface HomePageProps {
 
 export default function Home({ lang = "pt", imageMap }: HomePageProps) {
   const revealRefs = useRef<(HTMLElement | null)[]>([])
-  const [detailsProject, setDetailsProject] = useState<ProjectDetails | null>(null)
-  const [isDetailsOpen, setIsDetailsOpen] = useState(false)
+  const [copiedEmail, setCopiedEmail] = useState(false)
 
   const t = translations[lang]
   const projects = getProjects(lang)
-  const sites = getSites(lang)
   const skillCategories = getSkillCategories(lang)
+  const advisoryHref = lang === "en" ? "/en/advisory" : "/consultoria"
+  const archiveHref = lang === "en" ? "/en/archive" : "/arquivo"
 
-  const handleOpenDetails = (project: ProjectDetails) => {
-    setDetailsProject(project)
-    setIsDetailsOpen(true)
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("rafaelsfcarvalho@outlook.com")
+      setCopiedEmail(true)
+      setTimeout(() => setCopiedEmail(false), 2000)
+    } catch {
+      window.location.href = "mailto:rafaelsfcarvalho@outlook.com"
+    }
   }
 
   useEffect(() => {
@@ -151,6 +158,7 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
 
   const FeaturedCard = ({ project }: { project: ProjectDetails }) => {
     const opt = project.image ? imageMap?.[project.image] : undefined
+
     return (
       <div className="glass-card rounded-lg overflow-hidden group">
         <div className="grid grid-cols-1 lg:grid-cols-2">
@@ -168,11 +176,24 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
             />
             <div className="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors duration-500" />
           </div>
-          <div className="p-8 md:p-12 flex flex-col justify-center">
-            <h3 className="font-headline-md text-headline-md mb-4">{project.title}</h3>
+          <div className="p-8 md:p-10 flex flex-col justify-center">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-surface-tint mb-3">
+              <span>{project.category}</span>
+              <span className="text-white/25" aria-hidden="true">·</span>
+              <span className="text-on-surface-variant">{project.year}</span>
+              {project.caseStudy && (
+                <>
+                  <span className="text-white/25" aria-hidden="true">·</span>
+                  <span className="text-on-surface-variant">{project.caseStudy.role}</span>
+                </>
+              )}
+            </div>
+
+            <h3 className="font-headline-md text-headline-md mb-3">{project.title}</h3>
             <p className="text-on-surface-variant mb-8 leading-relaxed">
               {project.description}
             </p>
+
             <div className="flex gap-3 sm:gap-4 mt-auto">
               {project.demoUrl && (
                 <Button
@@ -218,7 +239,7 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
 
         <Hero5 lang={lang} />
 
-        {/* Projetos / Produtos */}
+        {/* Sistemas em Destaque (SaaS) */}
         <Section id="projetos">
           <SectionHeader
             icon={FolderKanban}
@@ -231,29 +252,22 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
               <FeaturedCard key={project.id} project={project} />
             ))}
           </div>
-        </Section>
 
-        {/* Trabalhos */}
-        <Section id="trabalhos">
-          <SectionHeader
-            icon={Briefcase}
-            title={t.sections.works.title}
-            description={t.sections.works.description}
-          />
-
-          <div
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter"
-            ref={addToRefs}
-          >
-            {sites.map((site) => (
-              <SiteCard
-                key={site.id}
-                project={site}
-                lang={lang}
-                optimizedImage={site.image ? imageMap?.[site.image] : undefined}
-                onOpenDetails={() => handleOpenDetails(site)}
-              />
-            ))}
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/10 text-sm">
+            <a
+              href={advisoryHref}
+              className="inline-flex items-center gap-2 text-on-surface-variant hover:text-surface-tint transition-colors"
+            >
+              <Briefcase className="size-4 text-surface-tint" aria-hidden="true" />
+              <span>{t.sections.products.archiveLink}</span>
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </a>
+            <a
+              href={archiveHref}
+              className="text-xs font-mono uppercase tracking-wider text-on-surface-variant hover:text-foreground transition-colors"
+            >
+              {t.footer.archive} →
+            </a>
           </div>
         </Section>
 
@@ -309,7 +323,7 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
           />
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-stack-lg">
-            <div className="glass-card p-10 rounded-lg">
+            <div className="glass-card p-8 md:p-10 rounded-lg">
               <h3 className="font-headline-md text-headline-md mb-6">
                 {t.sections.about.whoIAmTitle}
               </h3>
@@ -321,7 +335,7 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
               </p>
             </div>
 
-            <div className="glass-card p-10 rounded-lg">
+            <div className="glass-card p-8 md:p-10 rounded-lg">
               <h3 className="font-headline-md text-headline-md mb-6">
                 {t.sections.about.expertiseTitle}
               </h3>
@@ -341,93 +355,135 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
           </div>
         </Section>
 
-        {/* Contato */}
+        {/* Contato — Trilha Dual */}
         <Section id="contato">
-          <div className="glass-card p-6 sm:p-12 md:p-20 rounded-lg text-center relative overflow-hidden">
-            <h2 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-6 sm:mb-8">
-              {t.sections.contact.title}
-            </h2>
-            <p className="text-on-surface-variant max-w-xl mx-auto mb-12">
-              {t.sections.contact.subtitle}
-            </p>
-
-            <div className="flex flex-col md:flex-row justify-center items-center gap-12">
-              <a
-                href="mailto:rafaelsfcarvalho@outlook.com"
-                className="flex flex-col items-center group"
-              >
-                <div className="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-4 group-hover:border-surface-tint/50 transition-colors">
-                  <Mail className="size-8 text-surface-tint" aria-hidden="true" />
-                </div>
-                <span className="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">
-                  {t.sections.contact.emailLabel}
-                </span>
-                <span className="font-headline-md text-2xl md:text-headline-md break-all group-hover:text-surface-tint transition-colors">
-                  rafaelsfcarvalho@outlook.com
-                </span>
-              </a>
-
-              <a
-                href="https://api.whatsapp.com/send?phone=5521979674045&text=Ol%C3%A1%20Rafael!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-col items-center group"
-                aria-label={t.sections.contact.whatsappAria}
-              >
-                <div className="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-4 group-hover:border-surface-tint/50 transition-colors">
-                  <SiWhatsapp className="size-8 text-surface-tint" aria-hidden="true" />
-                </div>
-                <span className="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">
-                  {t.sections.contact.whatsappLabel}
-                </span>
-                <span className="font-headline-md text-headline-md group-hover:text-surface-tint transition-colors">
-                  +55 (21) 97967-4045
-                </span>
-              </a>
+          <div className="space-y-8">
+            <div className="text-center max-w-2xl mx-auto space-y-3">
+              <h2 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg">
+                {t.sections.contact.title}
+              </h2>
+              <p className="text-on-surface-variant">
+                {t.sections.contact.subtitle}
+              </p>
             </div>
 
-            <div className="mt-16 flex flex-wrap justify-center items-center gap-4">
-              <Button
-                render={
-                  <a
-                    href="https://github.com/RafaelSFDC"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="GitHub de Rafael SFDC"
-                  />
-                }
-                variant="outline"
-                size="lg"
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+              {/* Trilha A: Hiring / Full-Time */}
+              <div className="glass-card p-6 sm:p-8 rounded-xl border border-white/10 flex flex-col justify-between gap-6">
+                <div className="space-y-3">
+                  <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-surface-tint">
+                    <Terminal className="size-4" aria-hidden="true" />
+                    <span>{t.sections.contact.hiringTitle}</span>
+                  </div>
+                  <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
+                    {t.sections.contact.hiringDescription}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <DownloadResume lang={lang} />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="lg"
+                    onClick={handleCopyEmail}
+                  >
+                    {copiedEmail ? (
+                      <>
+                        <Check className="size-4 text-emerald-400" aria-hidden="true" />
+                        <span>{t.sections.contact.emailCopied}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="size-4" aria-hidden="true" />
+                        <span>{t.sections.contact.copyEmail}</span>
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </div>
+
+              {/* Trilha B: Consulting / Advisory */}
+              <div className="glass-card p-6 sm:p-8 rounded-xl border border-white/10 flex flex-col justify-between gap-6">
+                <div className="space-y-3">
+                  <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-surface-tint">
+                    <Briefcase className="size-4" aria-hidden="true" />
+                    <span>{t.sections.contact.advisoryTitle}</span>
+                  </div>
+                  <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
+                    {t.sections.contact.advisoryDescription}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button render={<a href={advisoryHref} />} size="lg">
+                    {t.sections.contact.advisoryCta}
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </Button>
+                  <Button
+                    render={
+                      <a
+                        href="https://api.whatsapp.com/send?phone=5521979674045&text=Ol%C3%A1%20Rafael!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={t.sections.contact.whatsappAria}
+                      />
+                    }
+                    variant="outline"
+                    size="lg"
+                  >
+                    <SiWhatsapp className="size-4" aria-hidden="true" />
+                    <span>{t.sections.contact.whatsappLabel}</span>
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            <div className="glass-card px-6 py-5 rounded-xl border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <a
+                href="mailto:rafaelsfcarvalho@outlook.com"
+                className="inline-flex items-center gap-3 text-sm sm:text-base hover:text-surface-tint transition-colors"
               >
-                <FaGithub className="size-5" aria-hidden="true" />
-              </Button>
-              <Button
-                render={
-                  <a
-                    href="https://www.linkedin.com/in/rafael-silva-ferreira-de-carvalho"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="LinkedIn de Rafael SFDC"
-                  />
-                }
-                variant="outline"
-                size="lg"
-              >
-                <FaLinkedinIn className="size-5" aria-hidden="true" />
-              </Button>
-              <DownloadResume lang={lang} />
+                <Mail className="size-4 text-surface-tint shrink-0" aria-hidden="true" />
+                <span className="font-mono">rafaelsfcarvalho@outlook.com</span>
+              </a>
+
+              <div className="flex items-center gap-3">
+                <Button
+                  render={
+                    <a
+                      href="https://github.com/RafaelSFDC"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="GitHub de Rafael SFDC"
+                    />
+                  }
+                  variant="ghost"
+                  size="sm"
+                >
+                  <FaGithub className="size-4" aria-hidden="true" /> GitHub
+                </Button>
+                <Button
+                  render={
+                    <a
+                      href="https://www.linkedin.com/in/rafael-silva-ferreira-de-carvalho"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="LinkedIn de Rafael SFDC"
+                    />
+                  }
+                  variant="ghost"
+                  size="sm"
+                >
+                  <FaLinkedinIn className="size-4" aria-hidden="true" /> LinkedIn
+                </Button>
+              </div>
             </div>
           </div>
         </Section>
       </main>
 
-      {detailsProject && (
-        <ProjectLandingModal
-          project={detailsProject}
-          open={isDetailsOpen}
-          onOpenChange={setIsDetailsOpen}
-        />
-      )}
+      <Footer lang={lang} />
     </div>
   )
 }

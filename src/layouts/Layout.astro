@@ -1,6 +1,7 @@
 ---
 import '../styles/globals.css';
 import { translations, type Locale } from '../i18n/translations';
+import { buildBaseGraph, getSiteUrl, serializeJsonLd } from '../lib/seo';
 
 export interface Props {
   title?: string;
@@ -9,6 +10,7 @@ export interface Props {
   ogImage?: string;
   ogType?: string;
   noindex?: boolean;
+  isProfilePage?: boolean;
   lang?: Locale;
   alternateUrls?: {
     pt: string;
@@ -26,10 +28,11 @@ const {
   ogImage = '/og-image.png',
   ogType = 'website',
   noindex = false,
+  isProfilePage = false,
   alternateUrls,
 } = Astro.props;
 
-const SITE_URL = import.meta.env.PUBLIC_APP_URL || 'https://rafaelsfcarvalho.com';
+const SITE_URL = getSiteUrl(import.meta.env.PUBLIC_APP_URL);
 const SITE_NAME = 'Rafael SFDC';
 const canonicalURL = new URL(canonical, SITE_URL).toString();
 const ogImageURL = ogImage.startsWith('http') ? ogImage : new URL(ogImage, SITE_URL).toString();
@@ -39,6 +42,14 @@ const enURL = new URL(alternateUrls?.en || '/en', SITE_URL).toString();
 const jobTitle = translations[lang]?.meta.jobTitle || 'Full-Stack Developer';
 const htmlLang = lang === 'pt' ? 'pt-BR' : 'en';
 const ogLocale = lang === 'pt' ? 'pt_BR' : 'en_US';
+const baseGraph = buildBaseGraph({
+  siteUrl: SITE_URL,
+  canonicalUrl: canonicalURL,
+  title,
+  htmlLang,
+  jobTitle,
+  isProfilePage,
+});
 ---
 
 <!doctype html>
@@ -47,6 +58,7 @@ const ogLocale = lang === 'pt' ? 'pt_BR' : 'en_US';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
+    <meta name="title" content={title} />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
     <link rel="alternate" hreflang="pt-BR" href={ptURL} />
@@ -82,38 +94,7 @@ const ogLocale = lang === 'pt' ? 'pt_BR' : 'en_US';
         rel="stylesheet"
       />
     </noscript>
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      name: SITE_NAME,
-      url: SITE_URL,
-      inLanguage: htmlLang,
-    })} />
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "@id": `${SITE_URL}/#person`,
-      name: "Rafael SFDC",
-      alternateName: "Rafael Silva Ferreira de Carvalho",
-      jobTitle: jobTitle,
-      url: SITE_URL,
-      email: "mailto:rafaelsfcarvalho@outlook.com",
-      sameAs: [
-        "https://github.com/RafaelSFDC",
-        "https://www.linkedin.com/in/rafael-silva-ferreira-de-carvalho",
-      ],
-      knowsAbout: [
-        "Full-Stack Development",
-        "TanStack Start",
-        "React",
-        "TypeScript",
-        "Cloudflare Workers",
-        "Tauri",
-        "Rust",
-        "Technical SEO",
-        "Multi-Tenant SaaS",
-      ],
-    })} />
+    <script type="application/ld+json" set:html={serializeJsonLd(baseGraph)} />
     <script is:inline>
       try {
         const t = localStorage.getItem('theme') || 'dark';

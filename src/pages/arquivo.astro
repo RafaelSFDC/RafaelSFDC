@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ArchiveView from '../components/archive/ArchiveView.tsx';
+
+const alternateUrls = {
+  pt: '/arquivo',
+  en: '/en/archive',
+};
+---
+
+<Layout
+  lang="pt"
+  title="Arquivo de Projetos & Sistemas | Rafael SFDC"
+  description="Índice cronológico de plataformas SaaS, módulos open-source na Cloudflare Edge, sistemas white-label e entregas comerciais para clientes."
+  canonical="/arquivo"
+  alternateUrls={alternateUrls}
+>
+  <ArchiveView client:load lang="pt" alternateUrl={alternateUrls.en} />
+</Layout>

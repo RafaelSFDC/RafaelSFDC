@@ -5,6 +5,7 @@ import EdgekitDetailView from '../../components/project/EdgekitDetailView.tsx';
 import { getProjects } from '../../data/projects';
 import { getEdgekitModules } from '../../data/opensource';
 import { translations } from '../../i18n/translations';
+import { buildProjectPageGraph, getSiteUrl, serializeJsonLd } from '../../lib/seo';
 
 export function getStaticPaths() {
   const projects = getProjects('pt');
@@ -25,7 +26,7 @@ export function getStaticPaths() {
 const { slug } = Astro.params;
 const { kind, project } = Astro.props;
 const lang = 'pt' as const;
-const SITE_URL = import.meta.env.PUBLIC_APP_URL || 'https://rafaelsfcarvalho.com';
+const SITE_URL = getSiteUrl(import.meta.env.PUBLIC_APP_URL);
 
 const allProjects = getProjects(lang);
 const edgekitModules = getEdgekitModules(lang);
@@ -46,74 +47,36 @@ const pageDescription =
     ? translations.pt.sections.opensource.bannerSubtitle + ' ' + translations.pt.sections.opensource.descriptionSuffix
     : project!.description;
 
-const ogImage = kind === 'edgekit' ? '/og-image.png' : project!.image || '/og-image.png';
+const ogImage = '/og-image.png';
+const projectImageUrl = new URL(
+  kind === 'edgekit' ? '/og-image.png' : project!.image || '/og-image.png',
+  SITE_URL
+).toString();
 
 const otherProjects =
   kind === 'edgekit'
     ? allProjects
     : allProjects.filter((p) => p.id !== project!.id);
 
-const breadcrumbJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    {
-      '@type': 'ListItem',
-      position: 1,
-      name: 'Início',
-      item: new URL('/', SITE_URL).toString(),
-    },
-    {
-      '@type': 'ListItem',
-      position: 2,
-      name: kind === 'edgekit' ? 'Open-Source' : 'Projetos',
-      item: new URL(kind === 'edgekit' ? '/#opensource' : '/#projetos', SITE_URL).toString(),
-    },
-    {
-      '@type': 'ListItem',
-      position: 3,
-      name: kind === 'edgekit' ? 'Edgekit' : project!.title,
-      item: new URL(canonical, SITE_URL).toString(),
-    },
-  ],
-};
+const datePublished = '2026-11-29';
+const dateModified = '2026-11-30';
 
-const featureList =
-  kind === 'project'
-    ? project!.caseStudy
-      ? project!.caseStudy.capabilities.flatMap((c) => c.items)
-      : project!.features
-    : undefined;
-
-const softwareJsonLd =
-  kind === 'edgekit'
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        name: 'Edgekit',
-        applicationCategory: 'DeveloperApplication',
-        operatingSystem: 'Cloudflare Workers / Edge',
-        inLanguage: 'pt-BR',
-        description: pageDescription,
-        url: new URL(canonical, SITE_URL).toString(),
-        author: { '@id': `${SITE_URL}/#person` },
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
-      }
-    : {
-        '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        name: project!.title,
-        applicationCategory: project!.category,
-        operatingSystem: 'Web',
-        inLanguage: 'pt-BR',
-        description: project!.longDescription || project!.description,
-        url: project!.demoUrl || new URL(canonical, SITE_URL).toString(),
-        mainEntityOfPage: new URL(canonical, SITE_URL).toString(),
-        image: new URL(ogImage, SITE_URL).toString(),
-        keywords: project!.technologies.map((t) => t.name).join(', '),
-        ...(featureList && featureList.length > 0 ? { featureList } : {}),
-        author: { '@id': `${SITE_URL}/#person` },
-      };
+const projectGraph = buildProjectPageGraph({
+  siteUrl: SITE_URL,
+  canonicalPath: canonical,
+  lang,
+  kind,
+  pageTitle,
+  pageDescription,
+  projectImageUrl,
+  project,
+  homePath: '/',
+  sectionPath: kind === 'edgekit' ? '/#opensource' : '/#projetos',
+  homeLabel: 'Início',
+  sectionLabel: kind === 'edgekit' ? 'Open-Source' : 'Projetos',
+  datePublished,
+  dateModified,
+});
 ---
 
 <Layout
@@ -122,11 +85,11 @@ const softwareJsonLd =
   description={pageDescription}
   canonical={canonical}
   ogImage={ogImage}
+  ogType="article"
   alternateUrls={alternateUrls}
 >
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c')} />
-    <script type="application/ld+json" set:html={JSON.stringify(softwareJsonLd).replace(/</g, '\\u003c')} />
+    <script type="application/ld+json" set:html={serializeJsonLd(projectGraph)} />
   </Fragment>
 
   {kind === 'edgekit' ? (

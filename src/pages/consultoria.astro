@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AdvisoryView from '../components/advisory/AdvisoryView.tsx';
+import { getOptimizedImageMap } from '../lib/optimized-images';
+
+const imageMap = await getOptimizedImageMap();
+const alternateUrls = {
+  pt: '/consultoria',
+  en: '/en/advisory',
+};
+---
+
+<Layout
+  lang="pt"
+  title="Consultoria & Auditorias Cloudflare Edge, Performance e SaaS | Rafael SFDC"
+  description="Diagnóstico técnico de 90 min, auditoria de Core Web Vitals e SEO técnico e sprints de implementação em Cloudflare Edge, TanStack Start e React 19."
+  canonical="/consultoria"
+  alternateUrls={alternateUrls}
+>
+  <AdvisoryView client:load lang="pt" alternateUrl={alternateUrls.en} imageMap={imageMap} />
+</Layout>

@@ -30,7 +30,7 @@ export default function EdgekitDetailView({
   const tp = t.projectPage;
   const to = t.sections.opensource;
   const homeUrl = lang === "en" ? "/en" : "/";
-  const opensourceSectionUrl = lang === "en" ? "/en/#opensource" : "/#opensource";
+  const opensourceSectionUrl = lang === "en" ? "/en#opensource" : "/#opensource";
   const projectBasePath = lang === "en" ? "/en/projects" : "/projetos";
 
   return (
@@ -69,6 +69,12 @@ export default function EdgekitDetailView({
               >
                 Open-Source & Cloudflare Edge
               </Badge>
+              <time
+                dateTime="2026-11-30"
+                className="text-xs font-mono text-on-surface-variant"
+              >
+                {lang === "en" ? "Updated 2026-11-30" : "Atualizado em 2026-11-30"}
+              </time>
             </div>
 
             <div className="space-y-4 max-w-4xl">
@@ -103,6 +109,76 @@ export default function EdgekitDetailView({
               </Button>
             </div>
           </header>
+
+          {/* Answer-First Executive Architecture Summary */}
+          <section
+            aria-labelledby="edgekit-summary-heading"
+            className="glass-card rounded-xl p-6 md:p-8 border border-white/10 border-l-2 border-l-surface-tint space-y-2.5"
+          >
+            <h2
+              id="edgekit-summary-heading"
+              className="text-xs font-mono uppercase tracking-wider text-surface-tint font-semibold"
+            >
+              {tp.executiveSummaryTitle}
+            </h2>
+            <p className="text-sm sm:text-base text-on-surface leading-relaxed">
+              {lang === "en"
+                ? "Edgekit is a modular 5-package open-source Backend-as-a-Service (BaaS) suite engineered by Rafael SFDC on Cloudflare Workers, D1 SQLite, R2 Object Storage, and Durable Objects. Instead of forcing a monolithic server or per-seat SaaS lock-in, each package runs independently with zero idle compute cost: Edgekit Platform (D1 + Drizzle REST Data API & Admin Studio), Edgekit Auth (Better Auth + WebAuthn Passkeys + JWKS), Edgekit Storage (R2 zero-egress + HMAC-SHA256 URLs), Edgekit Queue (Durable Object alarms + DLQ + Upstash Redis REST compatibility), and Edgekit Events (WebSocket Hibernation compatible with pusher-js and Laravel Echo)."
+                : "Edgekit é uma suíte modular open-source de 5 pacotes de Backend-as-a-Service (BaaS) projetada por Rafael SFDC sobre Cloudflare Workers, D1 SQLite, R2 Object Storage e Durable Objects. Em vez de impor um servidor monolítico ou lock-in de SaaS proprietário, cada pacote opera de forma independente com custo zero em idle: Edgekit Platform (D1 + Drizzle REST Data API e Admin Studio), Edgekit Auth (Better Auth + Passkeys WebAuthn + JWKS), Edgekit Storage (R2 zero-egress + URLs assinadas HMAC-SHA256), Edgekit Queue (alarmes de Durable Objects + DLQ + compatibilidade Upstash Redis REST) e Edgekit Events (WebSocket Hibernation compatível com pusher-js e Laravel Echo)."}
+            </p>
+          </section>
+
+          {/* Semantic Module Comparison Table */}
+          <section aria-labelledby="edgekit-matrix-heading" className="space-y-4">
+            <h2 id="edgekit-matrix-heading" className="font-headline-md text-2xl font-bold text-white">
+              {lang === "en" ? "Module Matrix & Protocol Compatibility" : "Matriz de Módulos & Compatibilidade"}
+            </h2>
+            <div className="glass-card rounded-xl border border-white/10 overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead className="border-b border-white/10 bg-white/[0.02]">
+                  <tr>
+                    <th className="px-5 py-3 text-[11px] font-mono uppercase tracking-wider text-surface-tint">
+                      {lang === "en" ? "Module" : "Módulo"}
+                    </th>
+                    <th className="px-5 py-3 text-[11px] font-mono uppercase tracking-wider text-surface-tint">
+                      {lang === "en" ? "Responsibility" : "Responsabilidade"}
+                    </th>
+                    <th className="px-5 py-3 text-[11px] font-mono uppercase tracking-wider text-surface-tint">
+                      {lang === "en" ? "Core Stack" : "Stack Principal"}
+                    </th>
+                    <th className="px-5 py-3 text-[11px] font-mono uppercase tracking-wider text-surface-tint">
+                      {lang === "en" ? "Repository" : "Repositório"}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/10 text-sm">
+                  {modules.map((mod) => (
+                    <tr key={mod.id} className="hover:bg-white/[0.02] transition-colors">
+                      <td className="px-5 py-3.5 font-semibold text-white whitespace-nowrap">
+                        <a href={`#${mod.id}`} className="hover:text-surface-tint transition-colors">
+                          {mod.name}
+                        </a>
+                      </td>
+                      <td className="px-5 py-3.5 text-on-surface-variant">{mod.tagline}</td>
+                      <td className="px-5 py-3.5 font-mono text-xs text-on-surface">
+                        {mod.technologies.slice(0, 3).join(" · ")}
+                      </td>
+                      <td className="px-5 py-3.5 whitespace-nowrap">
+                        <a
+                          href={mod.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs font-mono text-surface-tint hover:underline"
+                        >
+                          GitHub ↗
+                        </a>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
 
           {/* Modules Full List (all rendered in static HTML for SEO) */}
           <section className="space-y-6">
@@ -250,7 +326,7 @@ export default function EdgekitDetailView({
         </div>
       </main>
 
-      <Footer />
+      <Footer lang={lang} />
     </div>
   );
 }

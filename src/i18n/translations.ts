@@ -4,8 +4,7 @@ export interface Translations {
   nav: {
     products: string;
     opensource: string;
-    works: string;
-    skills: string;
+    advisory: string;
     about: string;
     contact: string;
     menuOpen: string;
@@ -13,16 +12,21 @@ export interface Translations {
     navigation: string;
   };
   hero: {
+    status: string;
     headlinePrefix: string;
     headlineSuffix: string;
     bio: string;
-    ctaContact: string;
     ctaProjects: string;
+    ctaResume: string;
+    ctaAdvisory: string;
+    copyEmail: string;
+    emailCopied: string;
   };
   sections: {
     products: {
       title: string;
       description: string;
+      archiveLink: string;
     };
     opensource: {
       title: string;
@@ -59,6 +63,13 @@ export interface Translations {
     contact: {
       title: string;
       subtitle: string;
+      hiringTitle: string;
+      hiringDescription: string;
+      advisoryTitle: string;
+      advisoryDescription: string;
+      advisoryCta: string;
+      copyEmail: string;
+      emailCopied: string;
       emailLabel: string;
       whatsappLabel: string;
       whatsappAria: string;
@@ -77,6 +88,8 @@ export interface Translations {
   };
   footer: {
     copyright: string;
+    advisory: string;
+    archive: string;
   };
   meta: {
     title: string;
@@ -90,13 +103,20 @@ export interface Translations {
     backToPortfolio: string;
     visitSite: string;
     talkAboutProject: string;
+    executiveSummaryTitle: string;
+    roleLabel: string;
+    statusLabel: string;
     aboutTitle: string;
     contextTitle: string;
     problemLabel: string;
     audienceLabel: string;
     scopeTitle: string;
+    scopeMetricCol: string;
+    scopeValueCol: string;
+    scopeDetailCol: string;
     architectureTitle: string;
     decisionProblemLabel: string;
+    decisionDiscardedLabel: string;
     decisionSolutionLabel: string;
     capabilitiesTitle: string;
     galleryTitle: string;
@@ -115,10 +135,9 @@ export interface Translations {
 export const translations: Record<Locale, Translations> = {
   pt: {
     nav: {
-      products: "Produtos",
+      products: "Projetos",
       opensource: "Open-Source",
-      works: "Trabalhos",
-      skills: "Habilidades",
+      advisory: "Consultoria",
       about: "Sobre",
       contact: "Contato",
       menuOpen: "Abrir Menu",
@@ -126,71 +145,97 @@ export const translations: Record<Locale, Translations> = {
       navigation: "Navegação",
     },
     hero: {
-      headlinePrefix: "SaaS, sistemas e sites que carregam rápido e convertem",
-      headlineSuffix: "_",
-      bio: "Sou Rafael, desenvolvedor full-stack há 6+ anos. Construo SaaS multi-tenant, arquiteturas Edge na Cloudflare, apps desktop (Tauri/Rust) e sites de alta conversão — do MVP à escala.",
-      ctaContact: "Entre em contato",
-      ctaProjects: "Ver meus projetos",
+      status: "Disponível para vagas Full-Stack remotas e auditorias SaaS · Brasil (UTC-3)",
+      headlinePrefix: "Engenheiro Full-Stack para aplicações Edge e de alta performance",
+      headlineSuffix: "",
+      bio: "Há 6+ anos projetando SaaS multi-tenant na Cloudflare Edge, apps desktop (Tauri/Rust) e arquiteturas web com foco em Core Web Vitals e SEO técnico.",
+      ctaProjects: "Ver Projetos",
+      ctaResume: "Baixar Currículo (PDF)",
+      ctaAdvisory: "Consultoria & Auditorias",
+      copyEmail: "Copiar E-mail",
+      emailCopied: "E-mail copiado!",
     },
     sections: {
       products: {
-        title: "Produtos",
-        description: "Produtos digitais e plataformas SaaS de alta performance desenvolvidos do MVP à escala.",
+        title: "Sistemas em Destaque",
+        description:
+          "Plataformas SaaS multi-tenant projetadas ponta a ponta em produção — arquitetura de dados, isolamento por tenant, filas na borda e automação.",
+        archiveLink: "Ver entregas de clientes e arquivo completo",
       },
       opensource: {
-        title: "Open-Source & Developer Tools",
-        descriptionIntro: "Além de construir produtos comerciais, criei o ",
+        title: "Open-Source — Ecossistema Edgekit",
+        descriptionIntro: "Além de produtos comerciais, projetei o ",
         descriptionEdgekit: "Edgekit",
-        descriptionSuffix: " — uma suíte open-source modular de Backend-as-a-Service (BaaS) e infraestrutura serverless executada na borda global da Cloudflare com custo zero em idle.",
-        bannerTitle: "Edgekit — A Nuvem Serverless na Borda",
-        bannerSubtitle: "5 módulos desacoplados para substituir Firebase, Supabase, Auth0, S3, QStash e Pusher sem servidores dedicados ou custos fixos.",
+        descriptionSuffix:
+          " — uma suíte modular de 5 pacotes open-source de Backend-as-a-Service (BaaS) na borda global da Cloudflare com custo zero em idle.",
+        bannerTitle: "Edgekit — BaaS Modular na Cloudflare Edge",
+        bannerSubtitle:
+          "5 módulos desacoplados (Platform, Auth, Storage, Queue e Events) com D1 SQLite, WebAuthn/Passkeys, R2 zero-egress e WebSocket Hibernation.",
         viewGithub: "Repositório no GitHub",
-        highlightsTitle: "Recursos & Diferenciais",
+        highlightsTitle: "Recursos & Protocolos",
         techTitle: "Tecnologias & Arquitetura",
       },
       works: {
-        title: "Trabalhos & Clientes",
-        description: "Aplicações web completas, landing pages de alta conversão e sistemas sob medida para empresas e clientes.",
+        title: "Entregas de Clientes",
+        description:
+          "Sistemas web, catálogos comerciais e portais institucionais entregues com foco em aquisição orgânica e geração de leads.",
         badgeClient: "Cliente",
       },
       skills: {
-        title: "Habilidades Técnicas",
-        description: "Stack completa de ferramentas modernas, frameworks e infraestrutura que utilizo no dia a dia.",
+        title: "Domínios de Engenharia",
+        description:
+          "Stack de produção organizada por responsabilidade arquitetural: frontend, borda distribuída, bancos e qualidade automatizada.",
       },
       about: {
-        title: "Sobre Mim",
-        description: "Conheça mais sobre minha trajetória de 6+ anos desenvolvendo SaaS, arquiteturas Edge e aplicações sob medida.",
-        whoIAmTitle: "Quem sou eu",
-        whoIAmP1: "Meu nome é Rafael e sou Desenvolvedor Full-Stack com 6+ anos de experiência. Comecei pelo Front-End, criando interfaces rápidas, acessíveis e orientadas à conversão.",
-        whoIAmP2: "Hoje atuo ponta a ponta: de plataformas SaaS multi-tenant com TanStack Start e React 19 a infraestrutura serverless na borda da Cloudflare (Workers, D1, R2 e Durable Objects), ferramentas open-source e aplicações desktop nativas em Tauri e Rust.",
-        expertiseTitle: "Expertise & Foco",
+        title: "Trajetória & Operação",
+        description:
+          "Atuação ponta a ponta como Engenheiro Full-Stack com foco em sistemas multi-tenant, Cloudflare Edge e performance web.",
+        whoIAmTitle: "Atuação & Ownership",
+        whoIAmP1:
+          "Trabalho há 6+ anos construindo software web, começando por interfaces acessíveis e SEO técnico e evoluindo para arquitetura completa de dados, autenticação, billing e infraestrutura distribuída.",
+        whoIAmP2:
+          "Baseado no Rio de Janeiro (UTC-3), atuo em sobreposição diária com fusos da América do Norte (EST/PST) e Europa, pronto para contratos remotos B2B/EOR ou auditorias técnicas de escopo fechado.",
+        expertiseTitle: "Pilares Técnicos",
         items: [
           {
-            title: "SaaS Multi-Tenant & White-Label",
-            description: "Ecossistemas completos com dashboards, billing (Stripe/PIX), automação de workflows e integração oficial com WhatsApp e IA.",
+            title: "SaaS Multi-Tenant & Ownership 0→1",
+            description:
+              "Modelagem relacional, isolamento estrito por workspace, RBAC granular, billing (Stripe/Mercado Pago Split/PIX) e suítes Vitest + Playwright.",
           },
           {
-            title: "Arquitetura Edge & Open-Source",
-            description: "Sistemas distribuídos na borda global da Cloudflare com custo mínimo em idle, BaaS modular (Edgekit) e orquestração serverless (Flowkit).",
+            title: "Cloudflare Edge & BaaS Open-Source",
+            description:
+              "Workers, D1 SQLite, R2 e Durable Objects com orçamentos explícitos de SQL, WebSocket Hibernation e módulos desacoplados no Edgekit.",
           },
           {
-            title: "Apps Desktop & Performance Web",
-            description: "Aplicações nativas em Tauri 2 + Rust e sites com SEO técnico avançado, carregamento instantâneo e foco em conversão.",
+            title: "Performance Web, SEO Técnico & Tauri/Rust",
+            description:
+              "Otimização de Core Web Vitals (LCP, INP, CLS), renderização estática/híbrida e aplicações desktop nativas em Tauri 2 + Rust.",
           },
         ],
       },
       contact: {
-        title: "Vamos Conversar?",
-        subtitle: "Conte com quem já entregou 30+ projetos: SaaS, sistemas e sites que performam. Chama no email, no WhatsApp ou no LinkedIn.",
-        emailLabel: "Email",
+        title: "Próximo Passo",
+        subtitle:
+          "Escolha a trilha adequada ao seu contexto ou fale diretamente por e-mail e WhatsApp.",
+        hiringTitle: "Times de Produto & Vagas Remotas",
+        hiringDescription:
+          "Buscando um engenheiro Full-Stack com autonomia da modelagem D1/SQL até a borda e o frontend? Contrato B2B/PJ ou EOR (UTC-3).",
+        advisoryTitle: "Consultoria & Auditorias SaaS",
+        advisoryDescription:
+          "Precisa destravar Core Web Vitals, gargalos na Cloudflare Edge ou arquitetura de SEO técnico? Diagnósticos de 90 min e sprints fechados.",
+        advisoryCta: "Ver Formatos de Consultoria",
+        copyEmail: "Copiar e-mail",
+        emailCopied: "Copiado!",
+        emailLabel: "Email Direto",
         whatsappLabel: "WhatsApp",
         whatsappAria: "Conversar com Rafael pelo WhatsApp",
       },
     },
     cards: {
-      visitSite: "Visitar Site",
-      details: "Detalhes",
-      landingPage: "Landing Page",
+      visitSite: "Acessar site",
+      details: "Ver Detalhes",
+      landingPage: "Site",
       openSource: "Open-Source",
     },
     resume: {
@@ -199,47 +244,57 @@ export const translations: Record<Locale, Translations> = {
       downloadPath: "/Curriculo_Rafael_Carvalho.pdf",
     },
     footer: {
-      copyright: "© 2026 Rafael SFDC. Todos os direitos reservados.",
+      copyright: "© 2026 Rafael SFDC. Construído em Astro SSG na Cloudflare Edge.",
+      advisory: "Consultoria",
+      archive: "Arquivo",
     },
     meta: {
-      title: "Rafael SFDC | Desenvolvedor Full-Stack, TanStack, Cloudflare Edge & Tauri",
-      description: "Portfólio de Rafael SFDC, desenvolvedor full-stack especializado em TanStack Start, React 19, Cloudflare Edge, Tauri/Rust, SEO técnico e SaaS multi-tenant.",
-      jobTitle: "Desenvolvedor Full-Stack",
+      title: "Rafael SFDC | Engenheiro Full-Stack, Cloudflare Edge, SaaS & Tauri",
+      description:
+        "Engenheiro Full-Stack especializado em TanStack Start, React 19, TypeScript, Cloudflare Edge (Workers, D1, R2, Durable Objects), Tauri/Rust e SEO técnico.",
+      jobTitle: "Full-Stack & Edge Systems Engineer",
     },
     projectPage: {
       homeBreadcrumb: "Início",
       projectsBreadcrumb: "Projetos",
       opensourceBreadcrumb: "Open-Source",
       backToPortfolio: "Voltar ao Portfólio",
-      visitSite: "Visitar Site",
-      talkAboutProject: "Falar sobre este projeto",
+      visitSite: "Acessar site",
+      talkAboutProject: "Falar sobre arquitetura similar",
+      executiveSummaryTitle: "Resumo Arquitetural Executivo",
+      roleLabel: "Papel & Autoria",
+      statusLabel: "Status Operacional",
       aboutTitle: "Sobre o Projeto",
-      contextTitle: "Contexto & Problema",
+      contextTitle: "Contexto & Restrições",
       problemLabel: "Problema Resolvido",
-      audienceLabel: "Público-Alvo",
-      scopeTitle: "Escopo & Superfície de Engenharia",
-      architectureTitle: "Arquitetura & Decisões de Engenharia",
+      audienceLabel: "Público & Escala",
+      scopeTitle: "Escopo & Métricas Verificáveis",
+      scopeMetricCol: "Dimensão",
+      scopeValueCol: "Métrica / Volume",
+      scopeDetailCol: "Evidência / Detalhe",
+      architectureTitle: "Arquitetura & Trade-offs de Engenharia",
       decisionProblemLabel: "Restrição",
-      decisionSolutionLabel: "Solução",
-      capabilitiesTitle: "Capacidades do Produto",
+      decisionDiscardedLabel: "Alternativa Descartada",
+      decisionSolutionLabel: "Decisão & Solução",
+      capabilitiesTitle: "Capacidades do Sistema",
       galleryTitle: "Interface do Produto",
-      highlightsTitle: "Destaques & Diferenciais",
+      highlightsTitle: "Destaques & Protocolos",
       featuresTitle: "Principais Funcionalidades",
       challengesTitle: "Desafios Técnicos & Arquitetura",
       techStackTitle: "Stack Tecnológica",
       modulesTitle: "Módulos do Ecossistema Edgekit",
       viewRepository: "Ver Repositório no GitHub",
       otherProjectsTitle: "Explore Outros Projetos",
-      ctaTitle: "Quer construir algo parecido?",
-      ctaDescription: "Desenvolvo plataformas SaaS multi-tenant, arquiteturas Edge na Cloudflare e sistemas sob medida do MVP à escala.",
+      ctaTitle: "Precisa dessa arquitetura no seu produto?",
+      ctaDescription:
+        "Projeto plataformas SaaS multi-tenant, backends na Cloudflare Edge e otimizações de performance do zero à produção.",
     },
   },
   en: {
     nav: {
-      products: "Products",
+      products: "Projects",
       opensource: "Open-Source",
-      works: "Projects",
-      skills: "Skills",
+      advisory: "Advisory",
       about: "About",
       contact: "Contact",
       menuOpen: "Open Menu",
@@ -247,71 +302,97 @@ export const translations: Record<Locale, Translations> = {
       navigation: "Navigation",
     },
     hero: {
-      headlinePrefix: "High-performance SaaS, systems & web apps built to convert",
-      headlineSuffix: "_",
-      bio: "I'm Rafael, a Full-Stack Developer with 6+ years of experience. I build multi-tenant SaaS, Cloudflare Edge architectures, native desktop apps (Tauri/Rust), and high-conversion web apps — from MVP to scale.",
-      ctaContact: "Get in touch",
-      ctaProjects: "Explore my work",
+      status: "Open to remote Full-Stack roles (US/EU) & select SaaS audits · Brazil (UTC-3)",
+      headlinePrefix: "Full-Stack Engineer building Edge and high-performance apps",
+      headlineSuffix: "",
+      bio: "6+ years shipping web and desktop (Tauri/Rust) products on Cloudflare Edge — owning SQL schema, Core Web Vitals, and technical SEO. Daily overlap with US time zones.",
+      ctaProjects: "Read Case Studies",
+      ctaResume: "Download ATS Resume",
+      ctaAdvisory: "Advisory & Audits",
+      copyEmail: "Copy Email",
+      emailCopied: "Email copied!",
     },
     sections: {
       products: {
-        title: "Products",
-        description: "High-performance digital products and full-featured SaaS platforms built from zero to scale.",
+        title: "Featured Systems",
+        description:
+          "Production multi-tenant SaaS platforms architected end-to-end — from schema isolation and Durable Object coordination to billing and edge caching.",
+        archiveLink: "View client work & full project archive",
       },
       opensource: {
-        title: "Open-Source & Developer Tools",
-        descriptionIntro: "Beyond building commercial products, I created ",
+        title: "Open-Source — Edgekit Ecosystem",
+        descriptionIntro: "Beyond commercial SaaS, I engineered ",
         descriptionEdgekit: "Edgekit",
-        descriptionSuffix: " — a modular open-source Backend-as-a-Service (BaaS) suite engineered for Cloudflare's global edge with zero idle compute cost.",
-        bannerTitle: "Edgekit — Serverless Cloud on the Edge",
-        bannerSubtitle: "5 decoupled modules replacing Firebase, Supabase, Auth0, S3, QStash, and Pusher with zero dedicated servers or fixed costs.",
+        descriptionSuffix:
+          " — a modular 5-package open-source Backend-as-a-Service (BaaS) suite running on Cloudflare's global edge with zero idle compute cost.",
+        bannerTitle: "Edgekit — Modular Serverless Cloud on the Edge",
+        bannerSubtitle:
+          "5 decoupled modules (Platform, Auth, Storage, Queue, Events) built with D1 SQLite, WebAuthn/Passkeys, zero-egress R2, and WebSocket Hibernation.",
         viewGithub: "GitHub Repository",
-        highlightsTitle: "Key Features & Architecture",
-        techTitle: "Tech Stack & Protocols",
+        highlightsTitle: "Key Features & Protocols",
+        techTitle: "Tech Stack & Architecture",
       },
       works: {
-        title: "Client Projects & Systems",
-        description: "Full-stack web apps, high-conversion landing pages, and bespoke software solutions built for business impact.",
+        title: "Selected Client Work",
+        description:
+          "Commercial web portals, lead-generation catalogs, and corporate websites built for local SEO and conversion.",
         badgeClient: "Client",
       },
       skills: {
-        title: "Technical Skills",
-        description: "Modern full-stack technologies, frameworks, and edge infrastructure I use daily in production.",
+        title: "Engineering Domains",
+        description:
+          "Production stack grouped by architectural ownership: frontend systems, distributed edge, databases, and automated verification.",
       },
       about: {
-        title: "About Me",
-        description: "Get to know my journey over 6+ years designing, building, and deploying SaaS, edge systems, and native desktop tools.",
-        whoIAmTitle: "Who I Am",
-        whoIAmP1: "My name is Rafael, and I am a Full-Stack Developer with 6+ years of experience. My journey began in Front-End engineering, crafting fast, accessible, conversion-focused interfaces.",
-        whoIAmP2: "Today I architect end-to-end systems: multi-tenant SaaS with TanStack Start and React 19, serverless Cloudflare Edge backends (Workers, D1, R2, Durable Objects), open-source developer tools, and native desktop apps built with Tauri and Rust.",
-        expertiseTitle: "Core Expertise",
+        title: "Track Record & Operations",
+        description:
+          "End-to-end Full-Stack engineering focused on multi-tenant SaaS, Cloudflare Edge systems, and measurable web performance.",
+        whoIAmTitle: "Engineering Ownership",
+        whoIAmP1:
+          "Over the past 6+ years I have progressed from conversion-focused front-end and technical SEO into owning full production architectures — relational schemas, RBAC, billing webhooks, and globally distributed edge runtimes.",
+        whoIAmP2:
+          "Based in Rio de Janeiro, Brazil (UTC-3), with daily working-hours overlap across US Eastern (EST) and Pacific (PST) as well as European teams. Ready for B2B contractor or global payroll (EOR) engagements.",
+        expertiseTitle: "Core Pillars",
         items: [
           {
-            title: "Multi-Tenant SaaS & White-Label",
-            description: "Complex software ecosystems with real-time dashboards, billing (Stripe/PIX), workflow automation, and official WhatsApp + AI integrations.",
+            title: "Multi-Tenant SaaS (0→1 Ownership)",
+            description:
+              "Workspace isolation, 3-tier RBAC, Stripe & Mercado Pago split billing, deterministic automations, and Vitest + Playwright guardrails.",
           },
           {
-            title: "Edge Architectures & Open-Source",
-            description: "Globally distributed Cloudflare Edge systems with zero idle compute cost, modular BaaS (Edgekit), and serverless orchestration (Flowkit).",
+            title: "Cloudflare Edge & Open-Source BaaS",
+            description:
+              "Workers, D1 SQLite, R2, and hibernatable Durable Objects with executable SQL query budgets and modular Edgekit tooling.",
           },
           {
-            title: "Native Desktop & Web Performance",
-            description: "High-performance desktop apps with Tauri 2 + Rust and web platforms engineered for technical SEO, sub-second loads, and conversion.",
+            title: "Web Performance, Technical SEO & Tauri/Rust",
+            description:
+              "Core Web Vitals (LCP, INP, CLS), bilingual static/hybrid SSR architectures, and native desktop applications built with Tauri 2 + Rust.",
           },
         ],
       },
       contact: {
-        title: "Let's Talk",
-        subtitle: "Over 30+ delivered projects: SaaS platforms, custom software, and high-performance websites. Reach out via email, WhatsApp, or LinkedIn.",
-        emailLabel: "Email",
+        title: "Next Steps",
+        subtitle:
+          "Choose the track that fits your team, or reach out directly via email or WhatsApp.",
+        hiringTitle: "Product Teams & Remote Roles",
+        hiringDescription:
+          "Hiring a Full-Stack engineer to own architecture from SQL schema to edge runtime and React UI? Ready for B2B contractor / EOR (UTC-3).",
+        advisoryTitle: "SaaS Advisory & Audits",
+        advisoryDescription:
+          "Need to fix Core Web Vitals, Cloudflare Edge bottlenecks, or bilingual technical SEO? 90-minute diagnostics and fixed-scope implementation sprints.",
+        advisoryCta: "View Advisory Formats",
+        copyEmail: "Copy email",
+        emailCopied: "Copied!",
+        emailLabel: "Direct Email",
         whatsappLabel: "WhatsApp",
         whatsappAria: "Chat with Rafael on WhatsApp",
       },
     },
     cards: {
       visitSite: "Visit Live",
-      details: "Details",
-      landingPage: "Landing Page",
+      details: "Case Study",
+      landingPage: "Website",
       openSource: "Open-Source",
     },
     resume: {
@@ -320,39 +401,50 @@ export const translations: Record<Locale, Translations> = {
       downloadPath: "/Rafael_Carvalho_Resume_EN.pdf",
     },
     footer: {
-      copyright: "© 2026 Rafael SFDC. All rights reserved.",
+      copyright: "© 2026 Rafael SFDC. Static Astro SSG on Cloudflare Edge.",
+      advisory: "Advisory",
+      archive: "Archive",
     },
     meta: {
-      title: "Rafael SFDC | Full-Stack Developer, TanStack, Cloudflare Edge & Tauri",
-      description: "Portfolio of Rafael SFDC, full-stack engineer specialized in TanStack Start, React 19, Cloudflare Edge, Tauri/Rust, technical SEO, and multi-tenant SaaS.",
-      jobTitle: "Full-Stack Developer",
+      title: "Rafael SFDC | Full-Stack & Edge Systems Engineer (Cloudflare, React, Rust)",
+      description:
+        "Full-Stack & Edge Systems Engineer specializing in TanStack Start, React 19, TypeScript, Cloudflare Edge (Workers, D1, R2, Durable Objects), Tauri/Rust, and technical SEO.",
+      jobTitle: "Full-Stack & Edge Systems Engineer",
     },
     projectPage: {
       homeBreadcrumb: "Home",
       projectsBreadcrumb: "Projects",
       opensourceBreadcrumb: "Open-Source",
       backToPortfolio: "Back to Portfolio",
-      visitSite: "Visit Live Site",
-      talkAboutProject: "Discuss this project",
+      visitSite: "Visit Live",
+      talkAboutProject: "Discuss similar architecture",
+      executiveSummaryTitle: "Executive Architecture Summary",
+      roleLabel: "Role & Ownership",
+      statusLabel: "Operational Status",
       aboutTitle: "About the Project",
-      contextTitle: "Problem & Context",
+      contextTitle: "Context & Constraints",
       problemLabel: "Problem Solved",
-      audienceLabel: "Target Users",
-      scopeTitle: "Engineering Scope & Footprint",
-      architectureTitle: "Architecture & Engineering Decisions",
+      audienceLabel: "Audience & Scale",
+      scopeTitle: "Verified Engineering Footprint",
+      scopeMetricCol: "Dimension",
+      scopeValueCol: "Metric / Footprint",
+      scopeDetailCol: "Verification / Detail",
+      architectureTitle: "Architecture & Engineering Trade-offs",
       decisionProblemLabel: "Constraint",
-      decisionSolutionLabel: "Solution",
-      capabilitiesTitle: "Core Capabilities",
+      decisionDiscardedLabel: "Discarded Alternative",
+      decisionSolutionLabel: "Decision & Solution",
+      capabilitiesTitle: "System Capabilities",
       galleryTitle: "Product Interface",
-      highlightsTitle: "Key Highlights",
+      highlightsTitle: "Key Features & Protocols",
       featuresTitle: "Core Features",
       challengesTitle: "Technical Challenges & Architecture",
       techStackTitle: "Tech Stack",
       modulesTitle: "Edgekit Ecosystem Modules",
       viewRepository: "View on GitHub",
-      otherProjectsTitle: "Explore Other Projects",
-      ctaTitle: "Want to build something similar?",
-      ctaDescription: "I architect multi-tenant SaaS platforms, Cloudflare Edge backends, and custom software from MVP to scale.",
+      otherProjectsTitle: "Explore Other Case Studies",
+      ctaTitle: "Need a similar edge architecture?",
+      ctaDescription:
+        "I architect multi-tenant SaaS platforms, Cloudflare Edge backends, and high-speed web products from zero to production.",
     },
   },
 };

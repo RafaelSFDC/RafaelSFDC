@@ -41,6 +41,7 @@ export interface ProjectCapabilityGroup {
 export interface ProjectEngineeringDecision {
   title: string
   problem: string
+  discarded?: string
   solution: string
 }
 
@@ -56,6 +57,9 @@ export interface ProjectScopeItem {
 }
 
 export interface ProjectCaseStudy {
+  executiveSummary: string
+  role: string
+  operationStatus: string
   context: {
     problem: string
     audience: string

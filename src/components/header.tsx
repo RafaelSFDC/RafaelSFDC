@@ -13,14 +13,15 @@ interface HeaderProps {
 export const HeroHeader = ({ lang = "pt", isSubpage = false, alternateUrl }: HeaderProps) => {
   const [menuState, setMenuState] = useState(false);
   const t = translations[lang];
-  const hashPrefix = isSubpage ? (lang === "en" ? "/en/" : "/") : "";
+  const hashPrefix = isSubpage ? (lang === "en" ? "/en" : "/") : "";
+  const advisoryHref = lang === "en" ? "/en/advisory" : "/consultoria";
 
   const NAV_ITEMS = [
     { name: t.nav.products, href: `${hashPrefix}#projetos` },
-    { name: t.nav.works, href: `${hashPrefix}#trabalhos` },
     { name: t.nav.opensource, href: `${hashPrefix}#opensource` },
-    { name: t.nav.skills, href: `${hashPrefix}#habilidades` },
+    { name: t.nav.advisory, href: advisoryHref },
     { name: t.nav.about, href: `${hashPrefix}#sobre` },
+    { name: t.nav.contact, href: `${hashPrefix}#contato` },
   ];
 
   useEffect(() => {
@@ -48,19 +49,8 @@ export const HeroHeader = ({ lang = "pt", isSubpage = false, alternateUrl }: Hea
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  const handleSwitchLanguage = (targetLang: Locale) => {
-    if (targetLang === lang) return;
-    if (alternateUrl) {
-      window.location.href = alternateUrl;
-      return;
-    }
-    const currentHash = window.location.hash || "";
-    if (targetLang === "en") {
-      window.location.href = `/en${currentHash}`;
-    } else {
-      window.location.href = `/${currentHash}`;
-    }
-  };
+  const ptHref = lang === "pt" ? undefined : alternateUrl || "/";
+  const enHref = lang === "en" ? undefined : alternateUrl || "/en";
 
   const LanguageSwitcher = ({ className }: { className?: string }) => (
     <div
@@ -71,32 +61,40 @@ export const HeroHeader = ({ lang = "pt", isSubpage = false, alternateUrl }: Hea
         className
       )}
     >
-      <button
-        type="button"
-        onClick={() => handleSwitchLanguage("pt")}
-        className={cn(
-          "px-2.5 py-1 rounded-full transition-all duration-200 cursor-pointer",
-          lang === "pt"
-            ? "bg-surface-tint text-background font-bold shadow-sm"
-            : "text-muted-foreground hover:text-foreground"
-        )}
-        aria-pressed={lang === "pt"}
-      >
-        PT
-      </button>
-      <button
-        type="button"
-        onClick={() => handleSwitchLanguage("en")}
-        className={cn(
-          "px-2.5 py-1 rounded-full transition-all duration-200 cursor-pointer",
-          lang === "en"
-            ? "bg-surface-tint text-background font-bold shadow-sm"
-            : "text-muted-foreground hover:text-foreground"
-        )}
-        aria-pressed={lang === "en"}
-      >
-        EN
-      </button>
+      {ptHref ? (
+        <a
+          href={ptHref}
+          hrefLang="pt-BR"
+          lang="pt-BR"
+          className="px-2.5 py-1 rounded-full transition-all duration-200 text-muted-foreground hover:text-foreground"
+        >
+          PT
+        </a>
+      ) : (
+        <span
+          aria-current="page"
+          className="px-2.5 py-1 rounded-full bg-surface-tint text-background font-bold shadow-sm"
+        >
+          PT
+        </span>
+      )}
+      {enHref ? (
+        <a
+          href={enHref}
+          hrefLang="en"
+          lang="en"
+          className="px-2.5 py-1 rounded-full transition-all duration-200 text-muted-foreground hover:text-foreground"
+        >
+          EN
+        </a>
+      ) : (
+        <span
+          aria-current="page"
+          className="px-2.5 py-1 rounded-full bg-surface-tint text-background font-bold shadow-sm"
+        >
+          EN
+        </span>
+      )}
     </div>
   );
 
