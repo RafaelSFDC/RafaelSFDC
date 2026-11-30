@@ -119,7 +119,6 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
   const projects = getProjects(lang)
   const skillCategories = getSkillCategories(lang)
   const advisoryHref = lang === "en" ? "/en/advisory" : "/servicos"
-  const archiveHref = lang === "en" ? "/en/archive" : "/arquivo"
 
   const handleCopyEmail = async () => {
     try {
@@ -251,23 +250,6 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
             {projects.map((project) => (
               <FeaturedCard key={project.id} project={project} />
             ))}
-          </div>
-
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/10 text-sm">
-            <a
-              href={advisoryHref}
-              className="inline-flex items-center gap-2 text-on-surface-variant hover:text-surface-tint transition-colors"
-            >
-              <Briefcase className="size-4 text-surface-tint" aria-hidden="true" />
-              <span>{t.sections.products.archiveLink}</span>
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </a>
-            <a
-              href={archiveHref}
-              className="text-xs font-mono uppercase tracking-wider text-on-surface-variant hover:text-foreground transition-colors"
-            >
-              {t.footer.archive} →
-            </a>
           </div>
         </Section>
 

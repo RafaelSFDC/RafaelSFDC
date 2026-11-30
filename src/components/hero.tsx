@@ -1,6 +1,5 @@
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Check, Copy, Download, ExternalLink } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import { translations, type Locale } from "@/i18n/translations";
 
 interface HeroProps {
@@ -8,20 +7,8 @@ interface HeroProps {
 }
 
 const Hero5 = ({ lang = "pt" }: HeroProps) => {
-  const [copied, setCopied] = useState(false);
   const t = translations[lang].hero;
   const resume = translations[lang].resume;
-  const advisoryHref = lang === "en" ? "/en/advisory" : "/servicos";
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText("rafaelsfcarvalho@outlook.com");
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      window.location.href = "mailto:rafaelsfcarvalho@outlook.com";
-    }
-  };
 
   return (
     <section className="relative overflow-hidden pt-28 pb-8 md:pt-36 md:pb-12">
@@ -53,51 +40,6 @@ const Hero5 = ({ lang = "pt" }: HeroProps) => {
               <Download className="size-4" />
               {t.ctaResume}
             </Button>
-          </div>
-
-          <div className="mt-6 flex flex-wrap items-center justify-start gap-x-5 gap-y-2 text-xs sm:text-sm text-on-surface-variant">
-        <a
-          href={advisoryHref}
-          className="inline-flex items-center gap-1 hover:text-surface-tint transition-colors font-medium"
-        >
-          {t.ctaAdvisory} <ArrowRight className="size-3.5" aria-hidden="true" />
-        </a>
-        <span className="text-white/20" aria-hidden="true">·</span>
-        <a
-          href="https://github.com/RafaelSFDC"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
-        >
-          GitHub <ExternalLink className="size-3" aria-hidden="true" />
-        </a>
-        <span className="text-white/20" aria-hidden="true">·</span>
-        <a
-          href="https://www.linkedin.com/in/rafael-silva-ferreira-de-carvalho"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
-        >
-          LinkedIn <ExternalLink className="size-3" aria-hidden="true" />
-        </a>
-        <span className="text-white/20" aria-hidden="true">·</span>
-        <button
-          type="button"
-          onClick={handleCopyEmail}
-          className="inline-flex items-center gap-1.5 hover:text-surface-tint transition-colors cursor-pointer"
-        >
-          {copied ? (
-            <>
-              <Check className="size-3.5 text-emerald-400" aria-hidden="true" />
-              <span className="text-emerald-400">{t.emailCopied}</span>
-            </>
-          ) : (
-            <>
-              <Copy className="size-3.5" aria-hidden="true" />
-              <span>{t.copyEmail}</span>
-            </>
-          )}
-        </button>
           </div>
         </div>
       </div>

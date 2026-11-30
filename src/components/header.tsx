@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { X, ArrowRight, Globe } from "lucide-react";
+import { X, ArrowRight } from "lucide-react";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { translations, type Locale } from "@/i18n/translations";
 import { cn } from "@/lib/utils";
 
@@ -185,6 +186,30 @@ export const HeroHeader = ({ lang = "pt", isSubpage = false, alternateUrl }: Hea
                     {item.name}
                   </a>
                 ))}
+              </div>
+
+              {/* Social Links (GitHub & LinkedIn) */}
+              <div className="flex items-center gap-1">
+                <a
+                  href="https://github.com/RafaelSFDC"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  title="GitHub"
+                  className="inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors"
+                >
+                  <FaGithub className="size-4" aria-hidden="true" />
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/rafael-silva-ferreira-de-carvalho"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  title="LinkedIn"
+                  className="inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors"
+                >
+                  <FaLinkedinIn className="size-4" aria-hidden="true" />
+                </a>
               </div>
 
               {/* Desktop Language Switcher */}
