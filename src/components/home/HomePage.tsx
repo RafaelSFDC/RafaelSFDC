@@ -51,6 +51,7 @@ import { FaGithub, FaLinkedinIn } from "react-icons/fa"
 import { ProjectLandingModal } from "@/components/project-landing-modal"
 import { OpenSourceSection } from "@/components/home/OpenSourceSection"
 import type { ProjectDetails } from "@/types/project"
+import type { OptimizedImageMap } from "@/lib/optimized-images"
 
 const getSkillCategories = (lang: Locale) => [
   {
@@ -105,9 +106,10 @@ const getSkillCategories = (lang: Locale) => [
 
 interface HomePageProps {
   lang?: Locale
+  imageMap?: OptimizedImageMap
 }
 
-export default function Home({ lang = "pt" }: HomePageProps) {
+export default function Home({ lang = "pt", imageMap }: HomePageProps) {
   const revealRefs = useRef<(HTMLElement | null)[]>([])
   const [detailsProject, setDetailsProject] = useState<ProjectDetails | null>(null)
   const [isDetailsOpen, setIsDetailsOpen] = useState(false)
@@ -147,52 +149,64 @@ export default function Home({ lang = "pt" }: HomePageProps) {
     }
   }
 
-  const FeaturedCard = ({ project }: { project: ProjectDetails }) => (
-    <div className="glass-card rounded-lg overflow-hidden group">
-      <div className="grid grid-cols-1 lg:grid-cols-2">
-        <div className="relative overflow-hidden aspect-video">
-          <img
-            src={project.image || "/placeholder.svg"}
-            alt={project.title}
-            width={800}
-            height={600}
-            loading="lazy"
-            decoding="async"
-            className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors duration-500" />
-        </div>
-        <div className="p-8 md:p-12 flex flex-col justify-center">
-          <h3 className="font-headline-md text-headline-md mb-4">{project.title}</h3>
-          <p className="text-on-surface-variant mb-8 leading-relaxed">
-            {project.description}
-          </p>
-          <div className="flex gap-3 sm:gap-4 mt-auto">
-            {project.demoUrl && (
+  const FeaturedCard = ({ project }: { project: ProjectDetails }) => {
+    const opt = project.image ? imageMap?.[project.image] : undefined
+    return (
+      <div className="glass-card rounded-lg overflow-hidden group">
+        <div className="grid grid-cols-1 lg:grid-cols-2">
+          <div className="relative overflow-hidden aspect-video">
+            <img
+              src={opt?.src ?? (project.image || "/placeholder.svg")}
+              srcSet={opt?.srcSet || undefined}
+              sizes={opt ? "(max-width: 1023px) calc(100vw - 3rem), 580px" : undefined}
+              alt={project.title}
+              width={opt?.width ?? 800}
+              height={opt?.height ?? 600}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors duration-500" />
+          </div>
+          <div className="p-8 md:p-12 flex flex-col justify-center">
+            <h3 className="font-headline-md text-headline-md mb-4">{project.title}</h3>
+            <p className="text-on-surface-variant mb-8 leading-relaxed">
+              {project.description}
+            </p>
+            <div className="flex gap-3 sm:gap-4 mt-auto">
+              {project.demoUrl && (
+                <Button
+                  render={
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${t.cards.visitSite} - ${project.title}`}
+                    />
+                  }
+                  className="flex-1 sm:flex-initial"
+                >
+                  <ExternalLink className="size-4" aria-hidden="true" /> {t.cards.visitSite}
+                </Button>
+              )}
               <Button
-                render={<a href={project.demoUrl} target="_blank" rel="noopener noreferrer" />}
+                variant="outline"
                 className="flex-1 sm:flex-initial"
+                render={
+                  <a
+                    href={lang === "en" ? `/en/projects/${project.id}` : `/projetos/${project.id}`}
+                    aria-label={`${t.cards.details} - ${project.title}`}
+                  />
+                }
               >
-                <ExternalLink className="size-4" /> {t.cards.visitSite}
+                <Eye className="size-4" aria-hidden="true" /> {t.cards.details}
               </Button>
-            )}
-            <Button
-              variant="outline"
-              className="flex-1 sm:flex-initial"
-              render={
-                <a
-                  href={lang === "en" ? `/en/projects/${project.id}` : `/projetos/${project.id}`}
-                  aria-label={`${t.cards.details} - ${project.title}`}
-                />
-              }
-            >
-              <Eye className="size-4" /> {t.cards.details}
-            </Button>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  )
+    )
+  }
 
   return (
     <div className="min-h-screen bg-background text-on-surface overflow-x-hidden selection:bg-surface-tint/30">
@@ -236,6 +250,7 @@ export default function Home({ lang = "pt" }: HomePageProps) {
                 key={site.id}
                 project={site}
                 lang={lang}
+                optimizedImage={site.image ? imageMap?.[site.image] : undefined}
                 onOpenDetails={() => handleOpenDetails(site)}
               />
             ))}
@@ -342,7 +357,7 @@ export default function Home({ lang = "pt" }: HomePageProps) {
                 className="flex flex-col items-center group"
               >
                 <div className="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-4 group-hover:border-surface-tint/50 transition-colors">
-                  <Mail className="size-8 text-surface-tint" />
+                  <Mail className="size-8 text-surface-tint" aria-hidden="true" />
                 </div>
                 <span className="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">
                   {t.sections.contact.emailLabel}
@@ -360,7 +375,7 @@ export default function Home({ lang = "pt" }: HomePageProps) {
                 aria-label={t.sections.contact.whatsappAria}
               >
                 <div className="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-4 group-hover:border-surface-tint/50 transition-colors">
-                  <SiWhatsapp className="size-8 text-surface-tint" />
+                  <SiWhatsapp className="size-8 text-surface-tint" aria-hidden="true" />
                 </div>
                 <span className="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">
                   {t.sections.contact.whatsappLabel}
@@ -384,7 +399,7 @@ export default function Home({ lang = "pt" }: HomePageProps) {
                 variant="outline"
                 size="lg"
               >
-                <FaGithub className="size-5" />
+                <FaGithub className="size-5" aria-hidden="true" />
               </Button>
               <Button
                 render={
@@ -398,7 +413,7 @@ export default function Home({ lang = "pt" }: HomePageProps) {
                 variant="outline"
                 size="lg"
               >
-                <FaLinkedinIn className="size-5" />
+                <FaLinkedinIn className="size-5" aria-hidden="true" />
               </Button>
               <DownloadResume lang={lang} />
             </div>

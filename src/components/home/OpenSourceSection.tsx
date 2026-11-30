@@ -271,6 +271,7 @@ export function OpenSourceSection({ lang = "pt" }: OpenSourceSectionProps) {
                   return (
                     <div
                       key={tech}
+                      role="img"
                       title={tech}
                       aria-label={tech}
                       className="size-11 rounded-xl flex items-center justify-center transition-transform duration-200 hover:scale-105 cursor-default border"
@@ -280,7 +281,7 @@ export function OpenSourceSection({ lang = "pt" }: OpenSourceSectionProps) {
                         borderColor: `${brandColor}35`,
                       }}
                     >
-                      <Icon className="size-5" />
+                      <Icon className="size-5" aria-hidden="true" />
                     </div>
                   )
                 })}

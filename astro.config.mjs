@@ -12,6 +12,9 @@ const srcDir = fileURLToPath(new URL('./src', import.meta.url));
 export default defineConfig({
   site: process.env.PUBLIC_APP_URL || 'https://rafaelsfcarvalho.com',
   output: 'static',
+  build: {
+    inlineStylesheets: 'always',
+  },
   i18n: {
     defaultLocale: 'pt',
     locales: ['pt', 'en'],
@@ -32,6 +35,7 @@ export default defineConfig({
     }),
     compress({
       Image: false,
+      HTML: false,
     }),
   ],
   vite: {

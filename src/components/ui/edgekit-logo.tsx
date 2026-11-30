@@ -4,7 +4,7 @@ export type EdgekitModuleId = "platform" | "auth" | "storage" | "queue" | "event
 
 export const EDGEKIT_MODULE_COLORS: Record<EdgekitModuleId, string> = {
   platform: "#F38020",
-  auth: "#6366F1",
+  auth: "#818CF8",
   storage: "#10B981",
   queue: "#EC4899",
   events: "#0EA5E9",

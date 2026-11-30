@@ -1,7 +1,10 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import HomePage from '../../components/home/HomePage.tsx';
+import { getOptimizedImageMap } from '../../lib/optimized-images';
+
+const imageMap = await getOptimizedImageMap();
 ---
 <Layout lang="en" canonical="/en">
-  <HomePage client:load lang="en" />
+  <HomePage client:load lang="en" imageMap={imageMap} />
 </Layout>

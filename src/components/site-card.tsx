@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { ExternalLink, Info, Globe } from "lucide-react"
 import type { ProjectDetails } from "@/types/project"
+import type { OptimizedImageData } from "@/lib/optimized-images"
 import { useState } from "react"
 import { ProjectLandingModal } from "@/components/project-landing-modal"
 import { translations, type Locale } from "@/i18n/translations"
@@ -9,10 +10,11 @@ interface SiteCardProps {
   project: ProjectDetails
   badge?: string
   lang?: Locale
+  optimizedImage?: OptimizedImageData
   onOpenDetails?: () => void
 }
 
-export function SiteCard({ project, badge, lang = "pt", onOpenDetails }: SiteCardProps) {
+export function SiteCard({ project, badge, lang = "pt", optimizedImage, onOpenDetails }: SiteCardProps) {
   const [showDetails, setShowDetails] = useState(false)
   const t = translations[lang].cards
 
@@ -29,10 +31,12 @@ export function SiteCard({ project, badge, lang = "pt", onOpenDetails }: SiteCar
       <div className="glass-card rounded-lg overflow-hidden group flex flex-col h-full">
         <div className="aspect-video relative overflow-hidden">
           <img
-            src={project.image || "/placeholder.svg"}
+            src={optimizedImage?.src ?? (project.image || "/placeholder.svg")}
+            srcSet={optimizedImage?.srcSet || undefined}
+            sizes={optimizedImage ? "(max-width: 767px) calc(100vw - 3rem), (max-width: 1023px) 50vw, 380px" : undefined}
             alt={project.title}
-            width={600}
-            height={340}
+            width={optimizedImage?.width ?? 600}
+            height={optimizedImage?.height ?? 340}
             loading="lazy"
             decoding="async"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -71,10 +75,17 @@ export function SiteCard({ project, badge, lang = "pt", onOpenDetails }: SiteCar
           <div className="flex gap-3">
             {project.demoUrl && (
               <Button
-                render={<a href={project.demoUrl} target="_blank" rel="noopener noreferrer" />}
+                render={
+                  <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${t.visitSite} - ${project.title}`}
+                  />
+                }
                 className="flex-1"
               >
-                <ExternalLink className="size-4" /> {t.visitSite}
+                <ExternalLink className="size-4" aria-hidden="true" /> {t.visitSite}
               </Button>
             )}
             {project.landingPageUrl && project.type !== "whitelabel" && (

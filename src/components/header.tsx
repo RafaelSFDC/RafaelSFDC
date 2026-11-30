@@ -119,7 +119,10 @@ export const HeroHeader = ({ lang = "pt", isSubpage = false, alternateUrl }: Hea
               >
                 <img
                   src="/logo.svg"
-                  alt="Rafael SFDC"
+                  alt=""
+                  aria-hidden="true"
+                  width={24}
+                  height={24}
                   className="h-6 w-auto shrink-0 group-hover:scale-105 transition-transform"
                 />
                 <span className="font-semibold text-base sm:text-lg tracking-tight text-foreground">
