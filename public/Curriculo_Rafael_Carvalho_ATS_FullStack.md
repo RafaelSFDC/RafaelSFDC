@@ -45,16 +45,16 @@ Desenvolvedor Full-Stack com 5+ anos de experiência prática na concepção, ar
 
 ## PROJETOS EM PRODUÇÃO & OPEN-SOURCE
 
-### Kataly – Sistema Operacional & Ecossistema SaaS Multi-Workspace
+### Kataly – Plataforma SaaS Multi-Tenant de E-Commerce & WhatsApp Commerce
 *[kataly.com.br](https://kataly.com.br) | TanStack Start · React 19 · Cloudflare Edge · Drizzle ORM*
-- **Arquitetura Multi-Tenant & Edge:** Projetou plataforma SaaS serverless com isolamento por workspace e 4 verticais integradas (Lojas Virtuais, Restaurantes/PDV, Serviços/OS e Imobiliárias).
-- **Integração de IA & Omnichannel:** Desenvolveu agente inteligente de atendimento 24/7 integrado nativamente à Meta WhatsApp Cloud API oficial e Google Gemini AI.
-- **Editor Visual, Workflows & Pagamentos:** Integrou construtor visual drag-and-drop (Puck CMS), orquestrador de workflows em grafos (XY Flow), checkout Stripe/PIX e sincronização com Bling ERP.
+- **Arquitetura Multi-Tenant & Edge:** Projetou SaaS serverless para lojistas (53 tabelas D1, 29 permissões RBAC) com storefronts públicos em cache de 2 camadas e 14 automações pré-configuradas.
+- **Durable Objects & IA:** Implementou 2 Durable Objects (Realtime + WhatsApp Actor com debounce/DLQ) e 3 agentes Gemini, incluindo agente de vendas via Meta Cloud API com 26 skills e OTP por e-mail.
+- **CMS, Checkout & ERP:** Integrou Puck CMS (56 blocos), checkout transparente com split (Mercado Pago), cobrança Stripe/PIX, cotações SuperFrete e exportação OAuth2 para Bling ERP.
 
-### Cadenty – Gestão de Projetos com Aprovação via WhatsApp
+### Cadenty – Gestão de Projetos B2B & Aprovações Formais
 *[cadenty.app](https://cadenty.app/) | TanStack Start · React 19 · Cloudflare D1/R2 · Stripe*
-- **Visões Sincronizadas & Briefings:** Desenvolveu plataforma B2B com 6 visões em tempo real (Lista, Quadro Kanban com WIP, Calendário, Gantt com dependências, Painel e Arquivos) e formulários públicos de briefing.
-- **Aprovação sem Login & Automações:** Implementou aprovações formais de clientes em 1 clique pelo WhatsApp Oficial da Meta, regras de automação, assistente de IA opt-in e webhooks/API REST.
+- **Visões Sincronizadas & DAG:** Desenvolveu plataforma B2B (44 tabelas D1) com 5 pilares fixos, 6 visões em tempo real, Gantt com detecção anti-ciclo (DFS) e formulários públicos de briefing.
+- **Aprovações, Regras & Integrações:** Implementou aprovações formais com trava de conclusão, alertas via Meta WhatsApp Cloud API (webhook HMAC), GitHub PR-to-task, motor de regras determinístico e IA Gemini opt-in.
 
 ### Edgekit – Suíte Open-Source Serverless BaaS na Cloudflare Edge
 *[github.com/RafaelSFDC](https://github.com/RafaelSFDC) | Cloudflare Workers · Hono · Durable Objects · Better Auth*

@@ -81,21 +81,21 @@ const resumes = {
     ],
     projects: [
       {
-        name: "Kataly — Sistema Operacional & Ecossistema SaaS Multi-Workspace",
+        name: "Kataly — SaaS Multi-Tenant de E-Commerce & WhatsApp Commerce",
         url: "https://kataly.com.br",
         stack: "TanStack Start · React 19 · Cloudflare Edge · Drizzle ORM",
         bullets: [
-          "Arquitetei plataforma SaaS multi-tenant com 4 verticais (Lojas Virtuais, Restaurantes/PDV, Serviços/OS e Imobiliárias), storefronts por workspace, checkout Stripe/PIX e Bling ERP.",
-          "Implementei caixa de entrada omnichannel via WhatsApp Cloud API (Meta) com agente de IA 24/7 (Gemini), construtor visual Puck CMS e automação de workflows em nós (XY Flow).",
+          "Arquitetei SaaS multi-workspace para lojistas (53 tabelas D1) com storefronts via Puck CMS, CRM, Kanban de pedidos, checkout split Mercado Pago, SuperFrete, Bling ERP e 14 automações pré-configuradas.",
+          "Implementei 2 Durable Objects (Realtime + Actor WhatsApp com debounce/DLQ) e 3 agentes Gemini (incluindo agente de vendas via Meta Cloud API com 26 skills e OTP por e-mail).",
         ],
       },
       {
-        name: "Cadenty — Gestão de Projetos com Aprovação via WhatsApp",
+        name: "Cadenty — Gestão de Projetos B2B & Aprovações Formais",
         url: "https://cadenty.app/",
         stack: "TanStack Start · React 19 · Cloudflare D1/R2 · Stripe",
         bullets: [
-          "Desenvolvi plataforma B2B com 6 visões sincronizadas em tempo real (Lista, Kanban com WIP, Calendário, Gantt com dependências, Painel e Arquivos) e briefings públicos.",
-          "Integrei aprovação formal de clientes em 1 clique pelo WhatsApp Oficial da Meta (sem login), regras de automação, assistente de IA opt-in e webhooks/API REST.",
+          "Desenvolvi plataforma B2B com 5 pilares fixos, 6 visões sincronizadas (Lista, Kanban WIP, Calendário, Gantt anti-ciclo por DFS, Painel e Arquivos) e formulários públicos de briefing.",
+          "Implementei aprovações formais com trava de conclusão, alertas via Meta WhatsApp Cloud API (webhook HMAC), GitHub PR-to-task, motor de regras determinístico e IA Gemini opt-in.",
         ],
       },
       {
@@ -185,21 +185,21 @@ const resumes = {
     ],
     projects: [
       {
-        name: "Kataly — Multi-Workspace SaaS Operating System",
+        name: "Kataly — Multi-Tenant E-Commerce & WhatsApp Commerce SaaS",
         url: "https://kataly.com.br",
         stack: "TanStack Start · React 19 · Cloudflare Edge · Drizzle ORM",
         bullets: [
-          "Architected a multi-tenant SaaS platform spanning 4 verticals (E-commerce, Restaurants/POS, Services, Real Estate) with per-workspace storefronts, Stripe/PIX checkout, and ERP sync.",
-          "Built an omnichannel WhatsApp Cloud API inbox with 24/7 Gemini AI agent, drag-and-drop Puck CMS page builder, and node-based workflow automation (XY Flow).",
+          "Architected a multi-workspace retail SaaS (53 D1 tables) with Puck CMS storefronts, CRM, order Kanban, Mercado Pago split checkout, SuperFrete shipping, Bling ERP sync, and 14 preset automations.",
+          "Engineered 2 Durable Objects (Realtime + WhatsApp Actor with debounce/DLQ) and 3 Gemini AI agents (including a Meta Cloud API store agent with 26 skills and email OTP auth).",
         ],
       },
       {
-        name: "Cadenty — Project Management with 1-Click WhatsApp Approvals",
+        name: "Cadenty — B2B Project Management & Formal Approvals",
         url: "https://cadenty.app/",
         stack: "TanStack Start · React 19 · Cloudflare D1/R2 · Stripe",
         bullets: [
-          "Built a B2B SaaS platform with 6 real-time synchronized views (List, Kanban with WIP limits, Calendar, Gantt with dependencies, Dashboard, Files) and public intake forms.",
-          "Implemented login-free 1-click client approvals via Meta WhatsApp Cloud API, automation rules, human-in-the-loop AI assistant, and REST API/webhooks.",
+          "Built a B2B SaaS with 5 fixed areas, 6 synchronized views (List, WIP Kanban, Calendar, DFS anti-cycle Gantt, Dashboard, Files), and public intake briefing forms.",
+          "Implemented completion-locked formal approvals, Meta WhatsApp Cloud API alerts (HMAC status webhook), GitHub PR-to-task sync, deterministic automation rules, and opt-in Gemini AI.",
         ],
       },
       {

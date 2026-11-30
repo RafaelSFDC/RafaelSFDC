@@ -45,16 +45,16 @@ Engenheiro Frontend com 5+ anos de experiência consolidada na construção de i
 
 ## PROJETOS DE DESTAQUE & OPEN-SOURCE
 
-### Kataly – Plataforma SaaS Multi-Workspace & Builder de Interfaces
+### Kataly – Plataforma SaaS Multi-Workspace de E-Commerce & Puck CMS
 *[kataly.com.br](https://kataly.com.br) | React 19 · TanStack Start · Tailwind CSS v4*
-- Conduziu a arquitetura frontend de uma plataforma multi-tenant com 4 verticais completas e storefronts públicos por workspace.
-- Integrou construtor visual drag-and-drop (Puck CMS) com IA e editor gráfico interativo de fluxos em nós via XY Flow.
-- Otimizou fluxos de checkout (Stripe/PIX) e formulários complexos com validação em tempo real via Zod e React Hook Form.
+- Conduziu a arquitetura frontend de uma plataforma multi-tenant de e-commerce com storefronts públicos por workspace (subdomínios e domínios customizados).
+- Integrou construtor visual drag-and-drop (Puck CMS com 56 blocos e 38 temas), runtime público otimizado e agente Gemini XML para edição assistida de páginas.
+- Desenvolveu painéis de pedidos em Kanban, inbox unificado do WhatsApp Cloud API e fluxos de checkout split (Mercado Pago/Stripe/PIX) com validação via Zod.
 
-### Cadenty – Gestão de Projetos com 6 Visões Sincronizadas
+### Cadenty – Gestão de Projetos B2B com 6 Visões Sincronizadas
 *[cadenty.app](https://cadenty.app/) | React 19 · TanStack Start · Tailwind CSS v4*
-- Construiu interface rica com 6 visões sincronizadas em tempo real (Lista, Quadro Kanban com limite de WIP, Calendário, Cronograma Gantt com dependências, Painel e Arquivos).
-- Desenvolveu formulários públicos de briefing compartilháveis e fluxos de aprovação de clientes em 1 clique integrados ao WhatsApp Oficial da Meta.
+- Construiu interface client-first (`ssr: 'data-only'`) com 5 pilares fixos e 6 visões sincronizadas em tempo real (Lista, Kanban com WIP, Calendário, Gantt, Painel e Arquivos).
+- Desenvolveu formulários públicos de briefing, fluxo de aprovações formais com trava de conclusão e alertas via Meta WhatsApp Cloud API.
 
 ### Edgekit – Suíte Open-Source Serverless BaaS na Cloudflare Edge
 *[github.com/RafaelSFDC](https://github.com/RafaelSFDC) | React 19 · Hono · Cloudflare Workers · Durable Objects*

@@ -21,13 +21,13 @@ Desenvolvedor Full-Stack com 5+ anos de experiência arquitetando e entregando a
 - Integrei APIs REST de backend e participei do refinamento técnico de fluxos críticos junto ao time de produto.
 
 ## PRODUTOS EM PRODUÇÃO & OPEN-SOURCE
-### [Kataly — Sistema Operacional & Ecossistema SaaS Multi-Workspace](https://kataly.com.br) — *TanStack Start · React 19 · Cloudflare Edge · Drizzle ORM*
-- Arquitetei plataforma SaaS multi-tenant com 4 verticais (Lojas Virtuais, Restaurantes/PDV, Serviços/OS e Imobiliárias), storefronts por workspace, checkout Stripe/PIX e Bling ERP.
-- Implementei caixa de entrada omnichannel via WhatsApp Cloud API (Meta) com agente de IA 24/7 (Gemini), construtor visual Puck CMS e automação de workflows em nós (XY Flow).
+### [Kataly — SaaS Multi-Tenant de E-Commerce & WhatsApp Commerce](https://kataly.com.br) — *TanStack Start · React 19 · Cloudflare Edge · Drizzle ORM*
+- Arquitetei SaaS multi-workspace para lojistas (53 tabelas D1) com storefronts via Puck CMS, CRM, Kanban de pedidos, checkout split Mercado Pago, SuperFrete, Bling ERP e 14 automações pré-configuradas.
+- Implementei 2 Durable Objects (Realtime + Actor WhatsApp com debounce/DLQ) e 3 agentes Gemini (incluindo agente de vendas via Meta Cloud API com 26 skills e OTP por e-mail).
 
-### [Cadenty — Gestão de Projetos com Aprovação via WhatsApp](https://cadenty.app/) — *TanStack Start · React 19 · Cloudflare D1/R2 · Stripe*
-- Desenvolvi plataforma B2B com 6 visões sincronizadas em tempo real (Lista, Kanban com WIP, Calendário, Gantt com dependências, Painel e Arquivos) e briefings públicos.
-- Integrei aprovação formal de clientes em 1 clique pelo WhatsApp Oficial da Meta (sem login), regras de automação, assistente de IA opt-in e webhooks/API REST.
+### [Cadenty — Gestão de Projetos B2B & Aprovações Formais](https://cadenty.app/) — *TanStack Start · React 19 · Cloudflare D1/R2 · Stripe*
+- Desenvolvi plataforma B2B com 5 pilares fixos, 6 visões sincronizadas (Lista, Kanban WIP, Calendário, Gantt anti-ciclo por DFS, Painel e Arquivos) e formulários públicos de briefing.
+- Implementei aprovações formais com trava de conclusão, alertas via Meta WhatsApp Cloud API (webhook HMAC), GitHub PR-to-task, motor de regras determinístico e IA Gemini opt-in.
 
 ### [Edgekit — Suíte Open-Source Serverless BaaS na Cloudflare Edge](https://github.com/RafaelSFDC) — *Cloudflare Workers · Hono · Durable Objects · Better Auth*
 - Construí ecossistema modular com custo zero em idle: [Platform](https://github.com/RafaelSFDC/Edgekit-Platform) (D1 SQLite + Drizzle + REST API), [Auth](https://github.com/RafaelSFDC/Edgekit-Auth) (Passkeys FIDO2/WebAuthn, 2FA e JWKS) e [Storage](https://github.com/RafaelSFDC/Edgekit-Storage) (R2 com URLs assinadas HMAC-SHA256).
