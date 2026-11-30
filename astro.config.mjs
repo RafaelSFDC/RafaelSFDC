@@ -28,11 +28,11 @@ function getBilingualLinks(pathname) {
     ];
   }
 
-  if (normalizedPath === '/consultoria' || normalizedPath === '/en/advisory') {
+  if (normalizedPath === '/servicos' || normalizedPath === '/en/advisory') {
     return [
-      { lang: 'pt-BR', url: `${SITE_URL}/consultoria` },
+      { lang: 'pt-BR', url: `${SITE_URL}/servicos` },
       { lang: 'en', url: `${SITE_URL}/en/advisory` },
-      { lang: 'x-default', url: `${SITE_URL}/consultoria` },
+      { lang: 'x-default', url: `${SITE_URL}/servicos` },
     ];
   }
 

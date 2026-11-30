@@ -26,7 +26,7 @@ interface ArchiveRow {
 export default function ArchiveView({ lang, alternateUrl }: ArchiveViewProps) {
   const isEn = lang === "en";
   const homeUrl = isEn ? "/en" : "/";
-  const advisoryUrl = isEn ? "/en/advisory" : "/consultoria";
+  const advisoryUrl = isEn ? "/en/advisory" : "/servicos";
   const projectBase = isEn ? "/en/projects" : "/projetos";
 
   const saasRows: ArchiveRow[] = getProjects(lang).map((p) => ({
@@ -57,7 +57,7 @@ export default function ArchiveView({ lang, alternateUrl }: ArchiveViewProps) {
     category: s.category,
     context: s.description,
     stack: s.technologies.slice(0, 4).map((t) => t.name),
-    linkLabel: s.codeUrl ? "GitHub ↗" : isEn ? "Advisory →" : "Consultoria →",
+    linkLabel: s.codeUrl ? "GitHub ↗" : isEn ? "Advisory →" : "Serviços →",
     href: s.codeUrl || advisoryUrl,
     external: Boolean(s.codeUrl),
   }));
@@ -68,7 +68,7 @@ export default function ArchiveView({ lang, alternateUrl }: ArchiveViewProps) {
     category: s.category,
     context: s.description,
     stack: s.technologies.slice(0, 4).map((t) => t.name),
-    linkLabel: s.demoUrl ? (isEn ? "Live ↗" : "Visitar ↗") : isEn ? "Advisory →" : "Consultoria →",
+    linkLabel: s.demoUrl ? (isEn ? "Live ↗" : "Visitar ↗") : isEn ? "Advisory →" : "Serviços →",
     href: s.demoUrl || advisoryUrl,
     external: Boolean(s.demoUrl),
   }));

@@ -8,7 +8,7 @@ interface FooterProps {
 export default function Footer({ lang = "pt" }: FooterProps) {
   const t = translations[lang];
   const homeHref = lang === "en" ? "/en" : "/";
-  const advisoryHref = lang === "en" ? "/en/advisory" : "/consultoria";
+  const advisoryHref = lang === "en" ? "/en/advisory" : "/servicos";
   const archiveHref = lang === "en" ? "/en/archive" : "/arquivo";
 
   return (

@@ -53,7 +53,7 @@ export function buildLlmsIndex(siteUrl: string, lang: Locale): string {
       "## Seções & Páginas",
       `- [Produtos](${toUrl(siteUrl, "/#projetos")})`,
       `- [Open-Source](${toUrl(siteUrl, "/#opensource")})`,
-      `- [Consultoria & Entregas de Clientes](${toUrl(siteUrl, "/consultoria")})`,
+      `- [Serviços & Entregas de Clientes](${toUrl(siteUrl, "/servicos")})`,
       `- [Arquivo de Projetos](${toUrl(siteUrl, "/arquivo")})`,
       `- [Habilidades Técnicas](${toUrl(siteUrl, "/#habilidades")})`,
       `- [Sobre](${toUrl(siteUrl, "/#sobre")})`,

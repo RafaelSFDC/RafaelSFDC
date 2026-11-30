@@ -118,7 +118,7 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
   const t = translations[lang]
   const projects = getProjects(lang)
   const skillCategories = getSkillCategories(lang)
-  const advisoryHref = lang === "en" ? "/en/advisory" : "/consultoria"
+  const advisoryHref = lang === "en" ? "/en/advisory" : "/servicos"
   const archiveHref = lang === "en" ? "/en/archive" : "/arquivo"
 
   const handleCopyEmail = async () => {

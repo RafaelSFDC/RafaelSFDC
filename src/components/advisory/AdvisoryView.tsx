@@ -31,12 +31,12 @@ interface AdvisoryViewProps {
 const ADVISORY_CONTENT = {
   pt: {
     breadcrumbHome: "Início",
-    breadcrumbCurrent: "Consultoria",
-    badge: "Consultoria & Auditorias Técnicas",
-    h1: "Consultoria em Cloudflare Edge, Performance Web e Arquitetura SaaS",
+    breadcrumbCurrent: "Serviços",
+    badge: "Serviços & Auditorias Técnicas",
+    h1: "Serviços de Engenharia: Cloudflare Edge, Performance e Sistemas sob Demanda",
     lead: "Ajudo times de engenharia e fundadores B2B a eliminar gargalos na Cloudflare Edge, destravar Core Web Vitals (LCP, INP, CLS), estruturar SEO técnico bilíngue e acelerar arquiteturas SaaS multi-tenant — com escopo fechado e execução hands-on.",
     primaryCta: "Solicitar Diagnóstico por E-mail",
-    mailtoSubject: "Consultoria Técnica — Diagnóstico / Auditoria",
+    mailtoSubject: "Serviços Técnicos — Diagnóstico / Auditoria",
     secondaryCta: "Conversar no WhatsApp",
     backHome: "Voltar ao Portfólio",
     formatsTitle: "Formatos de Engajamento",

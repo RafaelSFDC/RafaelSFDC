@@ -11,7 +11,7 @@ const Hero5 = ({ lang = "pt" }: HeroProps) => {
   const [copied, setCopied] = useState(false);
   const t = translations[lang].hero;
   const resume = translations[lang].resume;
-  const advisoryHref = lang === "en" ? "/en/advisory" : "/consultoria";
+  const advisoryHref = lang === "en" ? "/en/advisory" : "/servicos";
 
   const handleCopyEmail = async () => {
     try {

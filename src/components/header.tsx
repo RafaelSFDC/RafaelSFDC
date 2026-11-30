@@ -14,7 +14,7 @@ export const HeroHeader = ({ lang = "pt", isSubpage = false, alternateUrl }: Hea
   const [menuState, setMenuState] = useState(false);
   const t = translations[lang];
   const hashPrefix = isSubpage ? (lang === "en" ? "/en" : "/") : "";
-  const advisoryHref = lang === "en" ? "/en/advisory" : "/consultoria";
+  const advisoryHref = lang === "en" ? "/en/advisory" : "/servicos";
 
   const NAV_ITEMS = [
     { name: t.nav.products, href: `${hashPrefix}#projetos` },

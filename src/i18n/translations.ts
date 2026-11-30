@@ -137,7 +137,7 @@ export const translations: Record<Locale, Translations> = {
     nav: {
       products: "Projetos",
       opensource: "Open-Source",
-      advisory: "Consultoria",
+      advisory: "Serviços",
       about: "Sobre",
       contact: "Contato",
       menuOpen: "Abrir Menu",
@@ -151,7 +151,7 @@ export const translations: Record<Locale, Translations> = {
       bio: "Há 6+ anos projetando SaaS multi-tenant na Cloudflare Edge, apps desktop (Tauri/Rust) e arquiteturas web com foco em Core Web Vitals e SEO técnico.",
       ctaProjects: "Ver Projetos",
       ctaResume: "Baixar Currículo (PDF)",
-      ctaAdvisory: "Consultoria & Auditorias",
+      ctaAdvisory: "Serviços & Auditorias",
       copyEmail: "Copiar E-mail",
       emailCopied: "E-mail copiado!",
     },
@@ -221,10 +221,10 @@ export const translations: Record<Locale, Translations> = {
         hiringTitle: "Times de Produto & Vagas Remotas",
         hiringDescription:
           "Buscando um engenheiro Full-Stack com autonomia da modelagem D1/SQL até a borda e o frontend? Contrato B2B/PJ ou EOR (UTC-3).",
-        advisoryTitle: "Consultoria & Auditorias SaaS",
+        advisoryTitle: "Serviços & Auditorias",
         advisoryDescription:
           "Precisa destravar Core Web Vitals, gargalos na Cloudflare Edge ou arquitetura de SEO técnico? Diagnósticos de 90 min e sprints fechados.",
-        advisoryCta: "Ver Formatos de Consultoria",
+        advisoryCta: "Ver Formatos de Serviço",
         copyEmail: "Copiar e-mail",
         emailCopied: "Copiado!",
         emailLabel: "Email Direto",
@@ -245,7 +245,7 @@ export const translations: Record<Locale, Translations> = {
     },
     footer: {
       copyright: "© 2026 Rafael SFDC. Construído em Astro SSG na Cloudflare Edge.",
-      advisory: "Consultoria",
+      advisory: "Serviços",
       archive: "Arquivo",
     },
     meta: {
