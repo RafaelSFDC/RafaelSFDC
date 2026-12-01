@@ -326,6 +326,306 @@ export const projectsPt: ProjectDetails[] = [
     year: 2026,
     category: "SaaS B2B / Gestão de Projetos & Operações",
   },
+  {
+    id: "zigno",
+    type: "saas",
+    title: "Zigno",
+    tagline: "Propostas Comerciais Interativas, Rastreamento em Tempo Real e Assinatura Eletrônica",
+    description:
+      "Plataforma SaaS B2B multi-tenant para criação, envio e fechamento de propostas comerciais com link interativo, telemetria de leitura, negociação versionada, assinatura eletrônica nativa e PDF selado.",
+    longDescription:
+      "Zigno é uma plataforma SaaS B2B construída sobre Cloudflare Workers, D1, R2 e Durable Objects para agências, consultorias e equipes comerciais brasileiras. Permite montar propostas ricas em TipTap com itens opcionais e recorrência em Reais, acompanhar visualizações e tempo na seção de preços em tempo real via WebSockets hibernáveis, registrar solicitações de alteração com histórico imutável de versões e concluir o aceite com assinatura eletrônica (MP 2.200-2/2001), hash SHA-256 e PDF selado no servidor.",
+    image: "/zigno-home.webp",
+    images: ["/zigno-home.webp"],
+    status: "public",
+    technologies: [
+      { name: "TanStack Start" },
+      { name: "React 19" },
+      { name: "Cloudflare Workers & D1" },
+      { name: "Durable Objects & R2" },
+      { name: "Drizzle ORM" },
+      { name: "Better Auth" },
+      { name: "TipTap v3 & pdf-lib" },
+      { name: "WhatsApp Cloud API" },
+      { name: "Stripe Billing" },
+    ],
+    demoUrl: "https://zigno.rafaelsfcarvalho.com",
+    caseStudy: {
+      executiveSummary:
+        "Zigno é um SaaS B2B multi-tenant para propostas comerciais interativas e assinatura eletrônica nativa, desenvolvido ponta a ponta sobre Cloudflare Workers, D1, R2 e Durable Objects com TanStack Start e React 19. Projetado para agências, consultorias e times comerciais no Brasil, substitui PDFs estáticos por links interativos (/p/$token) com telemetria de leitura, negociação versionada, domínios customizados (Cloudflare for SaaS) e fechamento jurídico com hash SHA-256 e PDF selado via pdf-lib. Opera com 27 tabelas D1, 49 rotas, 68 arquivos Vitest e 26 specs Playwright E2E.",
+      role: "Autor & Engenheiro Full-Stack (0→1)",
+      operationStatus: "Em produção · Arquitetura v1 entregue e autônoma",
+      context: {
+        problem:
+          "Agências e consultorias enviam propostas em PDF estático sem saber se o cliente abriu, quanto tempo analisou o preço ou como negociar revisões sem perder o histórico e travar o aceite jurídico.",
+        audience:
+          "Agências digitais, consultorias, estúdios, freelancers e pequenas/médias equipes comerciais brasileiras operando em PT-BR e Reais (BRL).",
+      },
+      scope: [
+        {
+          label: "Persistência",
+          value: "27 tabelas D1 + 1 DO",
+          detail: "3 migrações SQL com Drizzle ORM",
+        },
+        {
+          label: "Superfície",
+          value: "49 rotas · 14 actions",
+          detail: "18 schemas Zod e 10 rotas de API",
+        },
+        {
+          label: "Realtime & PDF",
+          value: "WebSocket DO · pdf-lib",
+          detail: "Rate limit em 16 shards + SHA-256",
+        },
+        {
+          label: "Qualidade",
+          value: "68 Vitest + 26 E2E",
+          detail: "Orçamentos de queries SQL + axe-core",
+        },
+      ],
+      capabilities: [
+        {
+          title: "Editor Rico, Catálogo & Precificação Interativa",
+          summary: "Autoria ágil com variáveis dinâmicas e seleção pelo comprador.",
+          items: [
+            "Editor TipTap v3 com slash commands, recorte de logo/banner, variáveis dinâmicas ({{cliente.nome}}, {{proposta.total}}) e biblioteca de templates.",
+            "Catálogo reutilizável de serviços, CRM de clientes (PF/PJ com CPF/CNPJ) e itens em centavos com descontos e ciclos (único, mensal, anual).",
+            "Itens obrigatórios, opcionais e de escolha exclusiva recalculados em tempo real no link público antes do aceite.",
+          ],
+        },
+        {
+          title: "Telemetria ao Vivo, Versões & Aditivos",
+          summary: "Visibilidade completa do funil comercial após o envio.",
+          items: [
+            "Rastreamento em proposal_view com duração da visita e segundos dedicados à seção de preços.",
+            "Fluxo de solicitação de alteração pelo cliente, snapshots imutáveis com diff (proposal_version) e aditivos pós-aceite (proposal_amendment).",
+            "Presença, invalidação de queries e notificações em tempo real via RealtimeDurableObject com WebSocket Hibernation API.",
+          ],
+        },
+        {
+          title: "Assinatura Eletrônica & PDF Selado",
+          summary: "Conformidade com MP nº 2.200-2/2001, Lei nº 14.063/2020 e LGPD.",
+          items: [
+            "Assinatura desenhada em canvas (PNG no R2) ou digitada, capturando CPF/CNPJ, IP, User-Agent e timestamp UTC.",
+            "Snapshot JSON canônico com digest SHA-256 via Web Crypto e bloqueio imutável da proposta após aceite.",
+            "Geração server-side de PDF selado com certificado de auditoria embutido via pdf-lib.",
+          ],
+        },
+        {
+          title: "Multi-Tenancy, Domínios Customizados & Billing BRL",
+          summary: "Operação white-label na borda com governança de planos.",
+          items: [
+            "RBAC por workspace (owner, admin, member), convites por e-mail via Resend, trilha em audit_log e alertas via WhatsApp Cloud API.",
+            "Domínios customizados via Cloudflare for SaaS com SSL automático e isolamento estrito de tenant.",
+            "Assinaturas em Reais via Stripe (Free, Pro R$ 49/mês, Business R$ 119/mês, assentos extras e trial reverso de 7 dias) com idempotência de webhooks.",
+          ],
+        },
+      ],
+      architecture: {
+        summary:
+          "TanStack Start com React 19 (React Compiler) e Vite 8 sobre Cloudflare Workers. A persistência opera em modo dual (D1 + R2 em produção; better-sqlite3 em WAL/memória + storage local em dev/testes), com rotas públicas pré-renderizadas, cache na borda por build-ID e WebSockets hibernáveis no Durable Object.",
+        decisions: [
+          {
+            title: "Trava atômica de aceite e não-repúdio criptográfico",
+            problem:
+              "Dois cliques simultâneos ou chamadas concorrentes no link público poderiam gerar aceites duplicados ou assinaturas órfãs no R2.",
+            discarded:
+              "Verificar o status em um SELECT prévio e atualizar em seguida fora de uma condição atômica.",
+            solution:
+              "UPDATE condicional atômico (WHERE id = ? AND status = 'published' RETURNING id) com limpeza em background do PNG em conflito, aliado a snapshot canônico SHA-256 e códigos de acesso protegidos com PBKDF2-SHA256 (100k iterações) e cookies HMAC.",
+          },
+          {
+            title: "Isolamento de domínios customizados contra header spoofing",
+            problem:
+              "Servir propostas white-label em domínios de clientes na mesma aplicação exige mapear hostname -> tenant sem confiar em headers enviados pelo cliente.",
+            discarded:
+              "Consultar o D1 a cada requisição pública de página ou confiar diretamente em headers encaminhados.",
+            solution:
+              "Resolução em dois níveis (Map local 60s + caches.default 5min) injetando x-tenant-slug internamente, remoção obrigatória desse header no domínio raiz e validação por proposta em assertProposalMatchesTenantSlug.",
+          },
+          {
+            title: "Orçamentos de queries SQL e fatiamento para o D1",
+            problem:
+              "O D1 falha acima de 100 parâmetros bindados por query e regressões N+1 degradam endpoints multi-tenant.",
+            discarded:
+              "Executar queries sem fatiamento ou depender apenas de revisão manual para detectar N+1.",
+            solution:
+              "Helpers chunkRows/chunkIds(90), executeBatch() dual-runtime, memoização por requisição via AsyncLocalStorage e testes em backend-perf.test.ts impondo tetos de statements preparados.",
+          },
+        ],
+      },
+      techGroups: [
+        {
+          category: "Frontend & Editor",
+          items: ["TanStack Start, Router, Query & Table", "React 19 (Compiler)", "Tailwind CSS v4", "Base UI + shadcn/ui", "TipTap v3 & Recharts"],
+        },
+        {
+          category: "Cloudflare Edge & Dados",
+          items: ["Cloudflare Workers", "Cloudflare D1 & R2", "Drizzle ORM", "RealtimeDurableObject", "Cloudflare for SaaS"],
+        },
+        {
+          category: "Auth, Documentos & Integrações",
+          items: ["Better Auth", "pdf-lib (PDF Selado)", "Stripe Billing (BRL)", "WhatsApp Cloud API", "Resend & PostHog"],
+        },
+        {
+          category: "Qualidade & Tooling",
+          items: ["Vite 8", "Vitest (68 specs + SQL budgets)", "Playwright (26 E2E + axe-core)", "Zod v4 & oxlint"],
+        },
+      ],
+    },
+    year: 2026,
+    category: "SaaS B2B / Propostas Comerciais & Assinatura",
+  },
+  {
+    id: "vistoriz",
+    type: "saas",
+    title: "Vistoriz",
+    tagline: "Checklist Digital, Vistoria Fotográfica com GPS e Pagamento PIX no Guincho",
+    description:
+      "Plataforma SaaS multi-tenant para empresas de guincho e operadores autônomos com ordens de serviço, vistoria fotográfica em 4 etapas, assinatura em campo, PIX BACEN, checkout Mercado Pago e laudo em PDF.",
+    longDescription:
+      "Vistoriz é um SaaS multi-tenant construído sobre Cloudflare Workers, D1, R2 e Durable Objects para digitalizar operações de guincho e socorro veicular (com foco em conformidade LC 213/2025 e SUSEP). Substitui blocos carbonados por ordens de serviço sequenciais (GRU-YYYY-NNNNNN), wizard de vistoria em 4 etapas com compressão WebP e correção EXIF no navegador, assinatura na origem e entrega, geração de QR Code PIX padrão BACEN, checkout via Mercado Pago, laudos em PDF white-label e exportação em lote CSV/ZIP.",
+    image: "/vistoriz-home.webp",
+    images: ["/vistoriz-home.webp"],
+    status: "public",
+    technologies: [
+      { name: "TanStack Start" },
+      { name: "React 19" },
+      { name: "Cloudflare Workers & D1" },
+      { name: "Durable Objects & R2" },
+      { name: "Drizzle ORM" },
+      { name: "Better Auth" },
+      { name: "jsPDF & PIX BACEN" },
+      { name: "Mercado Pago & Stripe" },
+      { name: "OpenStreetMap Nominatim" },
+    ],
+    demoUrl: "https://vistoriz.rafaelsfcarvalho.com",
+    caseStudy: {
+      executiveSummary:
+        "Vistoriz é um SaaS multi-tenant de gestão operacional e vistoria veicular pericial para guinchos e assistências 24h, arquitetado sobre Cloudflare Workers, D1, R2 e Durable Objects com TanStack Start e React 19. Digitaliza o ciclo completo da ocorrência — da fila de despacho e tarifário dinâmico ao wizard de vistoria em 4 etapas com fotos geolocalizadas, assinatura do cliente/destinatário, QR Code PIX BACEN na beira da pista, laudo PDF white-label e link público revogável (/tow/$token). Opera com 23 tabelas D1 + 1 tabela em DO SQLite, 52 rotas, 72 arquivos Vitest e 28 specs Playwright E2E.",
+      role: "Autor & Engenheiro Full-Stack (0→1)",
+      operationStatus: "Em produção · Arquitetura v1 entregue e autônoma",
+      context: {
+        problem:
+          "Empresas de guincho e operadores autônomos ainda dependem de papel carbonado e fotos soltas no WhatsApp, sofrendo com contestações de avarias pré-existentes, falta de evidência jurídica e atrasos na cobrança em campo.",
+        audience:
+          "Operadores autônomos/MEI (Operador Solo, 1 caminhão), frotas locais (3–10 caminhões) e redes de assistência 24h, seguradoras e associações de proteção veicular.",
+      },
+      scope: [
+        {
+          label: "Persistência",
+          value: "23 tabelas D1 + 1 DO SQLite",
+          detail: "Drizzle ORM + RealtimeDurableObject",
+        },
+        {
+          label: "Superfície",
+          value: "52 rotas · 16 actions",
+          detail: "10 rotas de API + link público /tow/$token",
+        },
+        {
+          label: "Campo & Pagamentos",
+          value: "Wizard 4 etapas · PIX/MP",
+          detail: "Laudo PDF white-label + ZIP CRC-32",
+        },
+        {
+          label: "Qualidade",
+          value: "72 Vitest + 28 E2E",
+          detail: "Tetos de SQL preparados em hot paths",
+        },
+      ],
+      capabilities: [
+        {
+          title: "Ordens de Serviço, Despacho & Tarifário",
+          summary: "Controle operacional com snapshots legais imutáveis.",
+          items: [
+            "Protocolos sequenciais por workspace (GRU-YYYY-NNNNNN) com máquina de estados protegida (draft → assigned → in_progress → completed | cancelled).",
+            "Snapshots jurídicos congelados na OS (placa, modelo, cor, cliente/CPF-CNPJ e tarifário) e cálculo Haversine de distância com cache de geocodificação Nominatim de 30 dias no D1.",
+            "Fila de despacho, perfis de operadores, catálogos de clientes/veículos, 10 tipos de serviço pré-semeados e RBAC com 4 papéis (owner, admin, member, operator).",
+          ],
+        },
+        {
+          title: "Wizard de Vistoria em 4 Etapas",
+          summary: "Evidências periciais rápidas mesmo em 4G instável.",
+          items: [
+            "Etapa 1–4: checklist versionado de avarias + assinatura do cliente em canvas, 4–10 fotos de embarque, 4–10 fotos de entrega e conferência do destinatário.",
+            "Auto-save esparso durante o preenchimento e upload em lote com compressão WebP no navegador.",
+            "Atualização de presença e notificações ao vivo via RealtimeDurableObject com WebSocket Hibernation.",
+          ],
+        },
+        {
+          title: "Laudo PDF White-Label, ZIP & Link Público",
+          summary: "Compartilhamento seguro e portabilidade total de evidências.",
+          items: [
+            "Geração de laudo PDF white-label via jsPDF com logo, fotos, carimbo de GPS/horário e assinaturas opacas.",
+            "Link público /tow/$token com token opaco de 256 bits (SHA-256 tokenHash), expiração configurável e revogação imediata.",
+            "Exportação client-side em ZIP (builder próprio store-only com CRC-32) e exportação CSV server-side com limite de 5.000 linhas.",
+          ],
+        },
+        {
+          title: "Cobrança em Campo (PIX & Mercado Pago) + SaaS",
+          summary: "Recebimento imediato pelo serviço e assinaturas em Reais.",
+          items: [
+            "Gerador de PIX BR Code padrão BACEN (EMV QRCPS-MPM + CRC16-CCITT) na beira da pista sem dependência de gateway externo.",
+            "Integração OAuth com Mercado Pago para checkout online por ordem de serviço com webhook de confirmação.",
+            "Assinaturas SaaS via Stripe (Operador Solo R$ 59/mês e Frotas & Empresas R$ 169/mês).",
+          ],
+        },
+      ],
+      architecture: {
+        summary:
+          "TanStack Start e React 19 em Cloudflare Workers com Smart Placement. Contexto de workspace, papel RBAC e billing são resolvidos em 1 JOIN de 4 tabelas com memoização por requisição (fail-closed, sem cache entre requisições), enquanto o pipeline de imagens e PDFs roda no cliente para poupar CPU da borda.",
+        decisions: [
+          {
+            title: "Pipeline de imagens EXIF + WebP e PDF sem tainted canvas",
+            problem:
+              "Fotos de celular em campo chegam pesadas e rotacionadas por tags EXIF, enquanto assinaturas PNG transparentes ficavam com fundo preto ou geravam erro cross-origin no jsPDF.",
+            discarded:
+              "Processar redimensionamento e geração de PDFs pesados dentro de Cloudflare Workers sob limite estrito de CPU.",
+            solution:
+              "Leitura de orientação EXIF (0x0112) direto dos bytes via DataView, compressão WebP em Canvas (máx. 1920px) antes do upload e conversão via imageUrlToOpaquePngDataUrl preenchendo fundo #ffffff.",
+          },
+          {
+            title: "Orçamentos executáveis de SQL e cache fail-closed",
+            problem:
+              "Revogações de acesso precisam ter efeito imediato sem sacrificar latência com queries N+1 em listagens e detalhes de OS.",
+            discarded:
+              "Cachear sessão, papel RBAC ou status de assinatura entre requisições na memória do isolate.",
+            solution:
+              "Resolver 4 tabelas em 1 JOIN por requisição via AsyncLocalStorage e validar tetos rígidos de statements em backend-perf.test.ts (<= 4 statements para listar ou detalhar OS, 1 INSERT batched no seed).",
+          },
+          {
+            title: "Isolamento de dependências browser-only no bundle SSR",
+            problem:
+              "Bibliotecas como jsPDF e jspdf-autotable quebram ou inflam o bundle do Cloudflare Worker durante o build SSR.",
+            discarded:
+              "Manter um microserviço Node separado apenas para renderizar laudos em PDF.",
+            solution:
+              "Plugin Vite browserOnlyStubsPlugin substitui essas dependências por stubs no SSR, mantendo o Worker enxuto e a geração de laudos e ZIPs 100% no cliente.",
+          },
+        ],
+      },
+      techGroups: [
+        {
+          category: "Frontend & Campo",
+          items: ["TanStack Start, Router, Query & Table", "React 19", "Tailwind CSS v4", "Base UI + shadcn/ui", "Canvas EXIF/WebP & Recharts"],
+        },
+        {
+          category: "Cloudflare Edge & Dados",
+          items: ["Cloudflare Workers", "Cloudflare D1 & R2", "Drizzle ORM", "RealtimeDurableObject (DO SQLite)", "Edge Cache"],
+        },
+        {
+          category: "Pagamentos, Documentos & Geo",
+          items: ["Better Auth", "jsPDF + ZIP CRC-32", "PIX BACEN EMV", "Mercado Pago OAuth & Stripe", "OSM Nominatim + Resend"],
+        },
+        {
+          category: "Qualidade & Tooling",
+          items: ["Vite 8", "Vitest (72 specs + SQL budgets)", "Playwright (28 E2E)", "Zod v4 & oxlint"],
+        },
+      ],
+    },
+    year: 2026,
+    category: "SaaS B2B / Operações de Guincho & Vistoria",
+  },
 ];
 
 export const projectsEn: ProjectDetails[] = [
@@ -652,6 +952,306 @@ export const projectsEn: ProjectDetails[] = [
     },
     year: 2026,
     category: "B2B SaaS / Project & Operations Management",
+  },
+  {
+    id: "zigno",
+    type: "saas",
+    title: "Zigno",
+    tagline: "Interactive Commercial Proposals, Real-Time Tracking & Electronic Signatures",
+    description:
+      "Multi-tenant B2B SaaS for creating, sending, and closing commercial proposals with interactive links, reading telemetry, versioned negotiation, native electronic signatures, and sealed PDFs.",
+    longDescription:
+      "Zigno is a multi-tenant B2B SaaS built on Cloudflare Workers, D1, R2, and Durable Objects for Brazilian agencies, consultancies, and sales teams. It enables authoring rich TipTap proposals with buyer-selectable options and BRL billing cycles, tracking views and time spent on pricing in real time via hibernating WebSockets, handling client change requests with immutable version diffs, and closing deals with native electronic signatures, SHA-256 digests, and server-sealed PDFs.",
+    image: "/zigno-home.webp",
+    images: ["/zigno-home.webp"],
+    status: "public",
+    technologies: [
+      { name: "TanStack Start" },
+      { name: "React 19" },
+      { name: "Cloudflare Workers & D1" },
+      { name: "Durable Objects & R2" },
+      { name: "Drizzle ORM" },
+      { name: "Better Auth" },
+      { name: "TipTap v3 & pdf-lib" },
+      { name: "WhatsApp Cloud API" },
+      { name: "Stripe Billing" },
+    ],
+    demoUrl: "https://zigno.rafaelsfcarvalho.com",
+    caseStudy: {
+      executiveSummary:
+        "Zigno is a multi-tenant B2B SaaS for interactive commercial proposals and native electronic signatures, engineered end-to-end on Cloudflare Workers, D1, R2, and Durable Objects with TanStack Start and React 19. Built for agencies, consultancies, and sales teams, it replaces static PDFs with interactive links (/p/$token) featuring reading telemetry, versioned negotiation, custom white-label domains (Cloudflare for SaaS), and legal closing with SHA-256 digests and server-sealed PDFs via pdf-lib. It runs on 27 D1 tables, 49 routes, 68 Vitest test files, and 26 Playwright E2E specs.",
+      role: "Author & Full-Stack Engineer (0→1)",
+      operationStatus: "In production · v1 architecture delivered and autonomous",
+      context: {
+        problem:
+          "Agencies and consultancies send static PDF proposals with zero visibility into whether a client opened them, how long they spent on pricing, or how to negotiate revisions without losing audit history.",
+        audience:
+          "Digital agencies, consultancies, studios, freelancers, and SMB sales teams operating in Portuguese (PT-BR) and Brazilian Reais (BRL).",
+      },
+      scope: [
+        {
+          label: "Persistence",
+          value: "27 D1 tables + 1 DO",
+          detail: "3 SQL migrations with Drizzle ORM",
+        },
+        {
+          label: "Surface",
+          value: "49 routes · 14 actions",
+          detail: "18 Zod schemas and 10 API routes",
+        },
+        {
+          label: "Realtime & PDF",
+          value: "DO WebSockets · pdf-lib",
+          detail: "16-shard rate limit + SHA-256",
+        },
+        {
+          label: "Quality",
+          value: "68 Vitest + 26 E2E",
+          detail: "SQL query budgets + axe-core",
+        },
+      ],
+      capabilities: [
+        {
+          title: "Rich Authoring, Catalog & Interactive Pricing",
+          summary: "Fast proposal creation with dynamic variables and buyer-selectable options.",
+          items: [
+            "TipTap v3 rich-text editor with slash commands, logo/banner cropping, dynamic variable interpolation, and reusable proposal templates.",
+            "Reusable service catalog, customer CRM (PF/PJ with CPF/CNPJ), and line items in cents with discounts and one-time, monthly, or yearly billing.",
+            "Required, optional, and mutually exclusive choice items recalculated live on the public link before acceptance.",
+          ],
+        },
+        {
+          title: "Live Telemetry, Versioning & Amendments",
+          summary: "Full visibility into post-send engagement and negotiation.",
+          items: [
+            "Engagement tracking in proposal_view capturing visit duration and seconds spent on the pricing section.",
+            "Client change requests, immutable version snapshots with diffs (proposal_version), and post-acceptance amendments (proposal_amendment).",
+            "Real-time presence, query invalidation, and notifications via RealtimeDurableObject using the WebSocket Hibernation API.",
+          ],
+        },
+        {
+          title: "Electronic Signatures & Sealed PDFs",
+          summary: "Aligned with Brazilian MP 2.200-2/2001, Law 14.063/2020, and LGPD.",
+          items: [
+            "Canvas-drawn (PNG stored in R2) or typed signature capturing CPF/CNPJ, IP, User-Agent, and UTC timestamp.",
+            "Canonical JSON snapshot with Web Crypto SHA-256 digest and immutable proposal locking upon acceptance.",
+            "Server-side sealed PDF generation with an embedded audit certificate via pdf-lib.",
+          ],
+        },
+        {
+          title: "Multi-Tenancy, Custom Domains & BRL Billing",
+          summary: "White-label edge delivery with plan governance.",
+          items: [
+            "Workspace RBAC (owner, admin, member), Resend email invitations, audit_log trail, and WhatsApp Cloud API alerts.",
+            "Custom white-label domains via Cloudflare for SaaS with automatic SSL and strict tenant isolation.",
+            "Stripe subscriptions in BRL (Free, Pro R$ 49/mo, Business R$ 119/mo, extra seats, and 7-day Pro reverse trial) with webhook idempotency.",
+          ],
+        },
+      ],
+      architecture: {
+        summary:
+          "TanStack Start with React 19 (React Compiler) and Vite 8 on Cloudflare Workers. Persistence runs in dual mode (D1 + R2 in production; better-sqlite3 in WAL/memory + local storage in dev/tests), with prerendered marketing routes, build-ID edge caching, and hibernating DO WebSockets.",
+        decisions: [
+          {
+            title: "Atomic acceptance locking & cryptographic non-repudiation",
+            problem:
+              "Concurrent clicks or race conditions on the public proposal link could cause duplicate acceptances or orphaned signature PNGs in R2.",
+            discarded:
+              "Checking status in a separate SELECT before issuing an unconditional UPDATE.",
+            solution:
+              "Atomic conditional UPDATE (WHERE id = ? AND status = 'published' RETURNING id) with background cleanup on conflict, paired with canonical SHA-256 snapshots and PBKDF2-SHA256 (100k iterations) + HMAC-signed access cookies.",
+          },
+          {
+            title: "Custom-domain tenant isolation against header spoofing",
+            problem:
+              "Serving white-label proposals on customer domains requires mapping hostname to tenant without trusting client-supplied headers.",
+            discarded:
+              "Querying D1 on every public page request or trusting forwarded tenant headers.",
+            solution:
+              "Two-tier resolution (60s in-memory Map + 5-min caches.default) injecting x-tenant-slug internally, stripping client-supplied x-tenant-slug on the apex domain, and enforcing assertProposalMatchesTenantSlug.",
+          },
+          {
+            title: "Executable SQL query budgets & D1 bind-limit chunking",
+            problem:
+              "Production D1 fails above 100 bound parameters per query and silent N+1 regressions degrade multi-tenant endpoints.",
+            discarded:
+              "Running unchunked bulk queries or relying solely on manual code review for N+1 detection.",
+            solution:
+              "chunkRows/chunkIds(90) helpers, dual-runtime executeBatch(), AsyncLocalStorage request memoization, and backend-perf.test.ts enforcing prepared SQL statement ceilings.",
+          },
+        ],
+      },
+      techGroups: [
+        {
+          category: "Frontend & Editor",
+          items: ["TanStack Start, Router, Query & Table", "React 19 (Compiler)", "Tailwind CSS v4", "Base UI + shadcn/ui", "TipTap v3 & Recharts"],
+        },
+        {
+          category: "Cloudflare Edge & Data",
+          items: ["Cloudflare Workers", "Cloudflare D1 & R2", "Drizzle ORM", "RealtimeDurableObject", "Cloudflare for SaaS"],
+        },
+        {
+          category: "Auth, Documents & Integrations",
+          items: ["Better Auth", "pdf-lib (Sealed PDF)", "Stripe Billing (BRL)", "WhatsApp Cloud API", "Resend & PostHog"],
+        },
+        {
+          category: "Quality & Tooling",
+          items: ["Vite 8", "Vitest (68 specs + SQL budgets)", "Playwright (26 E2E + axe-core)", "Zod v4 & oxlint"],
+        },
+      ],
+    },
+    year: 2026,
+    category: "B2B SaaS / Commercial Proposals & E-Signature",
+  },
+  {
+    id: "vistoriz",
+    type: "saas",
+    title: "Vistoriz",
+    tagline: "Digital Tow-Truck Inspections, GPS Photo Evidence & Roadside PIX Payments",
+    description:
+      "Multi-tenant SaaS for towing fleets and solo operators with service orders, a 4-step photographic inspection wizard, field signatures, BACEN PIX QR codes, Mercado Pago checkout, and white-label PDF reports.",
+    longDescription:
+      "Vistoriz is a multi-tenant SaaS built on Cloudflare Workers, D1, R2, and Durable Objects to digitize towing operations and forensic vehicle inspections (targeting LC 213/2025 & SUSEP compliance). It replaces paper carbon-copy forms with sequential service orders (GRU-YYYY-NNNNNN), a 4-step inspection wizard with browser-side EXIF-aware WebP compression, origin/delivery signatures, BACEN-standard PIX QR codes, Mercado Pago checkout, white-label PDF reports, and batch CSV/ZIP exports.",
+    image: "/vistoriz-home.webp",
+    images: ["/vistoriz-home.webp"],
+    status: "public",
+    technologies: [
+      { name: "TanStack Start" },
+      { name: "React 19" },
+      { name: "Cloudflare Workers & D1" },
+      { name: "Durable Objects & R2" },
+      { name: "Drizzle ORM" },
+      { name: "Better Auth" },
+      { name: "jsPDF & PIX BACEN" },
+      { name: "Mercado Pago & Stripe" },
+      { name: "OpenStreetMap Nominatim" },
+    ],
+    demoUrl: "https://vistoriz.rafaelsfcarvalho.com",
+    caseStudy: {
+      executiveSummary:
+        "Vistoriz is a multi-tenant operational and forensic vehicle inspection SaaS for towing companies and 24h roadside assistance networks, architected on Cloudflare Workers, D1, R2, and Durable Objects with TanStack Start and React 19. It digitizes the full dispatch-to-delivery lifecycle—from dispatch queue and dynamic tariffs to a 4-step inspection wizard with GPS-stamped photos, client/recipient signatures, roadside BACEN PIX QR codes, white-label PDF reports, and revocable public share links (/tow/$token). Runs on 23 D1 tables + 1 DO SQLite table, 52 routes, 72 Vitest files, and 28 Playwright E2E specs.",
+      role: "Author & Full-Stack Engineer (0→1)",
+      operationStatus: "In production · v1 architecture delivered and autonomous",
+      context: {
+        problem:
+          "Towing companies and independent operators still rely on carbon-copy paper forms and loose WhatsApp photos, leading to pre-existing damage disputes, weak legal evidence, and delayed roadside payments.",
+        audience:
+          "Independent/MEI tow operators (Operador Solo, 1 truck), local towing fleets (3–10 trucks), 24h assistance networks, insurers, and vehicle protection associations.",
+      },
+      scope: [
+        {
+          label: "Persistence",
+          value: "23 D1 tables + 1 DO SQLite",
+          detail: "Drizzle ORM + RealtimeDurableObject",
+        },
+        {
+          label: "Surface",
+          value: "52 routes · 16 actions",
+          detail: "10 API routes + /tow/$token share link",
+        },
+        {
+          label: "Field & Payments",
+          value: "4-step wizard · PIX/MP",
+          detail: "White-label PDF + CRC-32 ZIP",
+        },
+        {
+          label: "Quality",
+          value: "72 Vitest + 28 E2E",
+          detail: "Prepared SQL ceilings on hot paths",
+        },
+      ],
+      capabilities: [
+        {
+          title: "Service Orders, Dispatch & Tariffs",
+          summary: "Operational control with immutable legal snapshots.",
+          items: [
+            "Per-workspace sequential protocols (GRU-YYYY-NNNNNN) with a guarded state machine (draft → assigned → in_progress → completed | cancelled).",
+            "Frozen legal snapshots on each order (plate, model, color, customer/CPF-CNPJ, tariff) and Haversine distance calculation with 30-day D1-cached Nominatim geocoding.",
+            "Unassigned dispatch queue, operator profiles, customer/vehicle catalogs, 10 seeded service types, and 4-role RBAC (owner, admin, member, operator).",
+          ],
+        },
+        {
+          title: "4-Step Field Inspection Wizard",
+          summary: "Fast forensic evidence capture even on unstable 4G.",
+          items: [
+            "Steps 1–4: versioned damage checklist + client canvas signature, 4–10 pickup photos, 4–10 delivery photos, and recipient verification.",
+            "Sparse autosave during field entry and batched XHR uploads with browser-side WebP compression.",
+            "Live presence and real-time notifications via RealtimeDurableObject with WebSocket Hibernation.",
+          ],
+        },
+        {
+          title: "White-Label PDF Reports, ZIP & Share Links",
+          summary: "Secure sharing and full evidence portability.",
+          items: [
+            "White-label PDF report generation via jsPDF with workspace logo, photos, GPS/time stamps, and opaque signatures.",
+            "Public /tow/$token share pages backed by 256-bit opaque tokens (SHA-256 tokenHash), configurable expiry, and instant revocation.",
+            "Client-side ZIP export (custom store-only builder with CRC-32) and server-side CSV export capped at 5,000 rows.",
+          ],
+        },
+        {
+          title: "Roadside Billing (PIX & Mercado Pago) + SaaS",
+          summary: "Instant field collection and BRL SaaS subscriptions.",
+          items: [
+            "BACEN-standard PIX BR Code generator (EMV QRCPS-MPM + CRC16-CCITT) on the roadside with zero external gateway dependency.",
+            "Mercado Pago OAuth integration for online checkout per service order with confirmation webhooks.",
+            "SaaS subscriptions via Stripe (Operador Solo R$ 59/mo and Frotas & Empresas R$ 169/mo).",
+          ],
+        },
+      ],
+      architecture: {
+        summary:
+          "TanStack Start and React 19 on Cloudflare Workers with Smart Placement. Workspace context, RBAC role, and billing state are resolved in a single 4-table JOIN with fail-closed per-request memoization, while image compression and PDF/ZIP generation run client-side to spare Edge CPU.",
+        decisions: [
+          {
+            title: "EXIF-aware WebP pipeline & non-tainted PDF rendering",
+            problem:
+              "Mobile field photos arrive oversized and rotated by EXIF tags, while transparent PNG signatures rendered with black backgrounds or triggered cross-origin canvas errors in jsPDF.",
+            discarded:
+              "Running heavy image resizing and PDF rendering inside CPU-constrained Cloudflare Workers.",
+            solution:
+              "Direct DataView byte parsing of EXIF orientation (0x0112), Canvas WebP compression (max 1920px) pre-upload, and imageUrlToOpaquePngDataUrl filling #ffffff before jsPDF embedding.",
+          },
+          {
+            title: "Executable SQL budgets & fail-closed request caching",
+            problem:
+              "Access revocations must take effect immediately without sacrificing list/detail latency to N+1 queries.",
+            discarded:
+              "Caching session, RBAC roles, or subscription status across requests in isolate memory.",
+            solution:
+              "Single 4-table JOIN per request via AsyncLocalStorage and backend-perf.test.ts enforcing strict prepared-statement caps (<= 4 statements to list or fetch order details, 1 batched seed INSERT).",
+          },
+          {
+            title: "Browser-only dependency isolation in SSR bundles",
+            problem:
+              "Libraries like jsPDF and jspdf-autotable bloat or break the Cloudflare Worker bundle during SSR builds.",
+            discarded:
+              "Operating a separate Node microservice solely to render PDF reports.",
+            solution:
+              "Vite browserOnlyStubsPlugin stubs those dependencies during SSR, keeping the Worker bundle lean while running PDF and ZIP generation 100% client-side.",
+          },
+        ],
+      },
+      techGroups: [
+        {
+          category: "Frontend & Field",
+          items: ["TanStack Start, Router, Query & Table", "React 19", "Tailwind CSS v4", "Base UI + shadcn/ui", "Canvas EXIF/WebP & Recharts"],
+        },
+        {
+          category: "Cloudflare Edge & Data",
+          items: ["Cloudflare Workers", "Cloudflare D1 & R2", "Drizzle ORM", "RealtimeDurableObject (DO SQLite)", "Edge Cache"],
+        },
+        {
+          category: "Payments, Documents & Geo",
+          items: ["Better Auth", "jsPDF + CRC-32 ZIP", "PIX BACEN EMV", "Mercado Pago OAuth & Stripe", "OSM Nominatim + Resend"],
+        },
+        {
+          category: "Quality & Tooling",
+          items: ["Vite 8", "Vitest (72 specs + SQL budgets)", "Playwright (28 E2E)", "Zod v4 & oxlint"],
+        },
+      ],
+    },
+    year: 2026,
+    category: "B2B SaaS / Towing Operations & Inspection",
   },
 ];
 
