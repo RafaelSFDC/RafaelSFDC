@@ -1,19 +1,55 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ArchiveView from '../../components/archive/ArchiveView.tsx';
+import { getProjects } from '../../data/projects';
+import { buildArchivePageGraph, getSiteUrl, serializeJsonLd } from '../../lib/seo';
 
 const alternateUrls = {
   pt: '/arquivo',
   en: '/en/archive',
 };
+
+const SITE_URL = getSiteUrl(Astro.site?.toString() ?? import.meta.env.PUBLIC_APP_URL);
+const pageTitle = 'Project & Systems Archive | Rafael SFDC';
+const pageDescription =
+  'Chronological archive of multi-tenant SaaS platforms, open-source Cloudflare Edge modules, white-label systems, and client deliveries.';
+
+const archiveItems = [
+  ...getProjects('en').map((p) => ({
+    name: p.title,
+    description: p.description,
+    url: new URL(`/en/projects/${p.id}`, SITE_URL).toString(),
+  })),
+  {
+    name: 'Edgekit (5 Modules)',
+    description:
+      'Modular serverless BaaS suite on Cloudflare Edge (Platform, Auth, Storage, Queue, Events).',
+    url: new URL('/en/projects/edgekit', SITE_URL).toString(),
+  },
+];
+
+const archiveGraph = buildArchivePageGraph({
+  siteUrl: SITE_URL,
+  canonicalPath: '/en/archive',
+  lang: 'en',
+  homePath: '/en',
+  homeLabel: 'Home',
+  pageLabel: 'Archive',
+  pageTitle,
+  pageDescription,
+  items: archiveItems,
+});
 ---
 
 <Layout
   lang="en"
-  title="Project & Systems Archive | Rafael SFDC"
-  description="Chronological archive of multi-tenant SaaS platforms, open-source Cloudflare Edge modules, white-label systems, and client deliveries."
+  title={pageTitle}
+  description={pageDescription}
   canonical="/en/archive"
   alternateUrls={alternateUrls}
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={serializeJsonLd(archiveGraph)} />
+  </Fragment>
   <ArchiveView client:load lang="en" alternateUrl={alternateUrls.pt} />
 </Layout>

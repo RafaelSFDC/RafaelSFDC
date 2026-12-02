@@ -142,7 +142,7 @@ export function buildProjectPageGraph({
   const websiteId = `${siteUrl}/#website`;
   const softwareId = `${canonicalUrl}#software`;
   const articleId = `${canonicalUrl}#article`;
-  const inLanguage = lang === "pt" ? "pt-BR" : "en-US";
+  const inLanguage = lang === "pt" ? "pt-BR" : "en";
   const author = getPersonSummary(siteUrl);
 
   const breadcrumbNode = {
@@ -225,5 +225,174 @@ export function buildProjectPageGraph({
   return {
     "@context": "https://schema.org",
     "@graph": [breadcrumbNode, softwareNode, articleNode],
+  };
+}
+
+export interface AdvisoryGraphOptions {
+  siteUrl: string;
+  canonicalPath: string;
+  lang: Locale;
+  homePath: string;
+  homeLabel: string;
+  pageLabel: string;
+  serviceName: string;
+  serviceDescription: string;
+  serviceType: string;
+  formats: readonly { title: string; description: string }[];
+  faqs: readonly { q: string; a: string }[];
+}
+
+export function buildAdvisoryPageGraph({
+  siteUrl,
+  canonicalPath,
+  lang,
+  homePath,
+  homeLabel,
+  pageLabel,
+  serviceName,
+  serviceDescription,
+  serviceType,
+  formats,
+  faqs,
+}: AdvisoryGraphOptions) {
+  const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
+  const websiteId = `${siteUrl}/#website`;
+  const personId = `${siteUrl}/#person`;
+  const inLanguage = lang === "pt" ? "pt-BR" : "en";
+
+  const breadcrumbNode = {
+    "@type": "BreadcrumbList",
+    "@id": `${canonicalUrl}#breadcrumb`,
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: homeLabel,
+        item: new URL(homePath, siteUrl).toString(),
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: pageLabel,
+        item: canonicalUrl,
+      },
+    ],
+  };
+
+  const serviceNode = {
+    "@type": "Service",
+    "@id": `${canonicalUrl}#service`,
+    name: serviceName,
+    description: serviceDescription,
+    serviceType,
+    url: canonicalUrl,
+    inLanguage,
+    provider: { "@id": personId },
+    areaServed: ["BR", "US", "Worldwide"],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: pageLabel,
+      itemListElement: formats.map((format) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: format.title,
+          description: format.description,
+        },
+      })),
+    },
+  };
+
+  const faqNode = {
+    "@type": "FAQPage",
+    "@id": `${canonicalUrl}#faq`,
+    inLanguage,
+    isPartOf: { "@id": websiteId },
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.a,
+      },
+    })),
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [breadcrumbNode, serviceNode, faqNode],
+  };
+}
+
+export interface ArchiveGraphOptions {
+  siteUrl: string;
+  canonicalPath: string;
+  lang: Locale;
+  homePath: string;
+  homeLabel: string;
+  pageLabel: string;
+  pageTitle: string;
+  pageDescription: string;
+  items: readonly { name: string; description: string; url: string }[];
+}
+
+export function buildArchivePageGraph({
+  siteUrl,
+  canonicalPath,
+  lang,
+  homePath,
+  homeLabel,
+  pageLabel,
+  pageTitle,
+  pageDescription,
+  items,
+}: ArchiveGraphOptions) {
+  const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
+  const websiteId = `${siteUrl}/#website`;
+  const inLanguage = lang === "pt" ? "pt-BR" : "en";
+
+  const breadcrumbNode = {
+    "@type": "BreadcrumbList",
+    "@id": `${canonicalUrl}#breadcrumb`,
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: homeLabel,
+        item: new URL(homePath, siteUrl).toString(),
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: pageLabel,
+        item: canonicalUrl,
+      },
+    ],
+  };
+
+  const collectionNode = {
+    "@type": "CollectionPage",
+    "@id": `${canonicalUrl}#collection`,
+    url: canonicalUrl,
+    name: pageTitle,
+    description: pageDescription,
+    inLanguage,
+    isPartOf: { "@id": websiteId },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: items.length,
+      itemListElement: items.map((item, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: item.name,
+        description: item.description,
+        url: item.url,
+      })),
+    },
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [breadcrumbNode, collectionNode],
   };
 }

@@ -2,12 +2,30 @@
 import Layout from '../../layouts/Layout.astro';
 import AdvisoryView from '../../components/advisory/AdvisoryView.tsx';
 import { getOptimizedImageMap } from '../../lib/optimized-images';
+import { ADVISORY_SEO_DATA } from '../../data/advisory';
+import { buildAdvisoryPageGraph, getSiteUrl, serializeJsonLd } from '../../lib/seo';
 
 const imageMap = await getOptimizedImageMap();
 const alternateUrls = {
   pt: '/servicos',
   en: '/en/advisory',
 };
+
+const SITE_URL = getSiteUrl(Astro.site?.toString() ?? import.meta.env.PUBLIC_APP_URL);
+const seoData = ADVISORY_SEO_DATA.en;
+const advisoryGraph = buildAdvisoryPageGraph({
+  siteUrl: SITE_URL,
+  canonicalPath: '/en/advisory',
+  lang: 'en',
+  homePath: '/en',
+  homeLabel: 'Home',
+  pageLabel: 'Advisory',
+  serviceName: seoData.serviceName,
+  serviceDescription: seoData.serviceDescription,
+  serviceType: seoData.serviceType,
+  formats: seoData.formats,
+  faqs: seoData.faqs,
+});
 ---
 
 <Layout
@@ -17,5 +35,8 @@ const alternateUrls = {
   canonical="/en/advisory"
   alternateUrls={alternateUrls}
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={serializeJsonLd(advisoryGraph)} />
+  </Fragment>
   <AdvisoryView client:load lang="en" alternateUrl={alternateUrls.pt} imageMap={imageMap} />
 </Layout>

@@ -1,5 +1,8 @@
-export function GET(): Response {
-  const site = (import.meta.env.PUBLIC_APP_URL || 'https://rafaelsfcarvalho.com').replace(/\/+$/, '');
+import type { APIRoute } from 'astro';
+import { getSiteUrl } from '@/lib/seo';
+
+export const GET: APIRoute = ({ site }) => {
+  const siteUrl = getSiteUrl(site?.toString() ?? import.meta.env.PUBLIC_APP_URL);
   const body = [
     'User-agent: *',
     'Allow: /',
@@ -38,9 +41,9 @@ export function GET(): Response {
     'User-agent: Perplexity-User',
     'Allow: /',
     '',
-    `Sitemap: ${site}/sitemap-index.xml`,
+    `Sitemap: ${siteUrl}/sitemap-index.xml`,
     '',
   ].join('\n');
 
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
-}
+};

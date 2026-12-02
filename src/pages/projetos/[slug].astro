@@ -6,6 +6,7 @@ import { getProjects } from '../../data/projects';
 import { getEdgekitModules } from '../../data/opensource';
 import { translations } from '../../i18n/translations';
 import { buildProjectPageGraph, getSiteUrl, serializeJsonLd } from '../../lib/seo';
+import { getOptimizedImageMap } from '../../lib/optimized-images';
 
 export function getStaticPaths() {
   const projects = getProjects('pt');
@@ -26,7 +27,8 @@ export function getStaticPaths() {
 const { slug } = Astro.params;
 const { kind, project } = Astro.props;
 const lang = 'pt' as const;
-const SITE_URL = getSiteUrl(import.meta.env.PUBLIC_APP_URL);
+const SITE_URL = getSiteUrl(Astro.site?.toString() ?? import.meta.env.PUBLIC_APP_URL);
+const imageMap = kind === 'project' ? await getOptimizedImageMap() : undefined;
 
 const allProjects = getProjects(lang);
 const edgekitModules = getEdgekitModules(lang);
@@ -107,6 +109,7 @@ const projectGraph = buildProjectPageGraph({
       otherProjects={otherProjects}
       lang={lang}
       alternateUrl={alternateUrls.en}
+      imageMap={imageMap}
     />
   )}
 </Layout>

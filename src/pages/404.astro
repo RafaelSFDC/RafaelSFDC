@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  lang="pt"
+  title="404 — Página não encontrada | Rafael SFDC"
+  description="A página solicitada não foi encontrada. Volte para o portfólio em português ou inglês."
+  canonical="/404"
+  noindex={true}
+>
+  <div class="min-h-screen bg-background text-on-surface flex items-center justify-center px-margin-mobile py-20">
+    <main class="glass-card max-w-xl w-full rounded-2xl p-8 md:p-10 border border-white/10 text-center space-y-6">
+      <p class="font-mono text-xs uppercase tracking-widest text-surface-tint">
+        HTTP 404 · Not Found
+      </p>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
+        Página não encontrada
+      </h1>
+      <p class="text-on-surface-variant text-sm sm:text-base leading-relaxed">
+        O endereço acessado não existe ou foi movido. / The requested page does not exist or has been moved.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <a
+          href="/"
+          class="inline-flex items-center justify-center rounded-md bg-surface-tint px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90 transition-opacity"
+        >
+          Portfólio (PT-BR)
+        </a>
+        <a
+          href="/en"
+          class="inline-flex items-center justify-center rounded-md border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
+        >
+          Portfolio (EN)
+        </a>
+      </div>
+    </main>
+  </div>
+</Layout>

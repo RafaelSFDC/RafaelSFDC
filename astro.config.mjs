@@ -3,11 +3,47 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import compress from '@playform/compress';
+import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const srcDir = fileURLToPath(new URL('./src', import.meta.url));
 
 const SITE_URL = (process.env.PUBLIC_APP_URL || 'https://rafaelsfcarvalho.com').replace(/\/+$/, '');
+const lastmodCache = new Map();
+
+function getGitLastmod(files) {
+  const key = files.join('|');
+  if (lastmodCache.has(key)) return lastmodCache.get(key);
+  try {
+    const out = execSync(`git log -1 --format=%cI -- ${files.map((f) => `"${f}"`).join(' ')}`, {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    const value = out || undefined;
+    lastmodCache.set(key, value);
+    return value;
+  } catch {
+    lastmodCache.set(key, undefined);
+    return undefined;
+  }
+}
+
+function getRouteLastmod(pathname) {
+  const normalizedPath = pathname !== '/' ? pathname.replace(/\/+$/, '') : '/';
+  if (normalizedPath === '/') return getGitLastmod(['src/pages/index.astro', 'src/components/home/HomePage.tsx', 'src/data/projects.ts']);
+  if (normalizedPath === '/en') return getGitLastmod(['src/pages/en/index.astro', 'src/components/home/HomePage.tsx', 'src/data/projects.ts']);
+  if (normalizedPath === '/servicos') return getGitLastmod(['src/pages/servicos.astro', 'src/components/advisory/AdvisoryView.tsx']);
+  if (normalizedPath === '/en/advisory') return getGitLastmod(['src/pages/en/advisory.astro', 'src/components/advisory/AdvisoryView.tsx']);
+  if (normalizedPath === '/arquivo') return getGitLastmod(['src/pages/arquivo.astro', 'src/components/archive/ArchiveView.tsx']);
+  if (normalizedPath === '/en/archive') return getGitLastmod(['src/pages/en/archive.astro', 'src/components/archive/ArchiveView.tsx']);
+  if (normalizedPath === '/projetos/edgekit' || normalizedPath === '/en/projects/edgekit') {
+    return getGitLastmod(['src/pages/projetos/[slug].astro', 'src/pages/en/projects/[slug].astro', 'src/data/opensource.ts']);
+  }
+  if (normalizedPath.startsWith('/projetos/') || normalizedPath.startsWith('/en/projects/')) {
+    return getGitLastmod(['src/pages/projetos/[slug].astro', 'src/pages/en/projects/[slug].astro', 'src/data/projects.ts']);
+  }
+  return undefined;
+}
 
 function normalizeSitemapUrl(rawUrl) {
   const u = new URL(rawUrl);
@@ -75,7 +111,7 @@ export default defineConfig({
   trailingSlash: 'never',
   build: {
     format: 'file',
-    inlineStylesheets: 'always',
+    inlineStylesheets: 'auto',
   },
   i18n: {
     defaultLocale: 'pt',
@@ -87,6 +123,7 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
+      filter: (page) => !page.replace(/\/+$/, '').endsWith('/404'),
       i18n: {
         defaultLocale: 'pt',
         locales: {
@@ -98,9 +135,11 @@ export default defineConfig({
         const cleanUrl = normalizeSitemapUrl(item.url);
         const pathname = new URL(cleanUrl).pathname;
         const links = getBilingualLinks(pathname);
+        const lastmod = getRouteLastmod(pathname);
         return {
           ...item,
           url: cleanUrl,
+          ...(lastmod ? { lastmod } : {}),
           ...(links ? { links } : {}),
         };
       },

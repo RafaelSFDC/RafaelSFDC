@@ -1,5 +1,6 @@
 import { useState, useCallback } from "react";
 import type { ProjectCaseStudy, ProjectDetails } from "@/types/project";
+import type { OptimizedImageMap } from "@/lib/optimized-images";
 import { translations, type Locale, type Translations } from "@/i18n/translations";
 import HeroHeader from "@/components/header";
 import Footer from "@/components/footer";
@@ -57,11 +58,13 @@ function ProjectGallery({
   title,
   galleryTitle,
   lang,
+  imageMap,
 }: {
   images: string[];
   title: string;
   galleryTitle: string;
   lang: Locale;
+  imageMap?: OptimizedImageMap;
 }) {
   const [current, setCurrent] = useState(0);
   const hasMultiple = images.length > 1;
@@ -101,17 +104,24 @@ function ProjectGallery({
           className="flex h-full transition-transform duration-500 ease-in-out"
           style={{ transform: `translateX(-${current * 100}%)` }}
         >
-          {images.map((src, i) => (
-            <div key={src + i} className="relative h-full w-full shrink-0">
-              <img
-                src={src || "/placeholder.svg"}
-                alt={`${title} — ${galleryTitle} (${i + 1})`}
-                loading={i === 0 ? "eager" : "lazy"}
-                decoding="async"
-                className="h-full w-full object-cover object-top"
-              />
-            </div>
-          ))}
+          {images.map((src, i) => {
+            const opt = src ? imageMap?.[src] : undefined;
+            return (
+              <div key={src + i} className="relative h-full w-full shrink-0">
+                <img
+                  src={opt?.src ?? (src || "/placeholder.svg")}
+                  srcSet={opt?.srcSet || undefined}
+                  sizes={opt ? "(max-width: 1023px) calc(100vw - 2.5rem), 1152px" : undefined}
+                  alt={`${title} — ${galleryTitle} (${i + 1})`}
+                  width={opt?.width}
+                  height={opt?.height}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  decoding="async"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+            );
+          })}
         </div>
 
         {hasMultiple && (
@@ -499,6 +509,7 @@ interface ProjectDetailViewProps {
   otherProjects: ProjectDetails[];
   lang?: Locale;
   alternateUrl: string;
+  imageMap?: OptimizedImageMap;
 }
 
 export default function ProjectDetailView({
@@ -506,6 +517,7 @@ export default function ProjectDetailView({
   otherProjects,
   lang = "pt",
   alternateUrl,
+  imageMap,
 }: ProjectDetailViewProps) {
   const t = translations[lang];
   const tp = t.projectPage;
@@ -644,6 +656,7 @@ export default function ProjectDetailView({
             title={project.title}
             galleryTitle={tp.galleryTitle}
             lang={lang}
+            imageMap={imageMap}
           />
 
           {/* Case Study or Legacy Sections */}

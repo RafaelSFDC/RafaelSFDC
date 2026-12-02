@@ -626,6 +626,280 @@ export const projectsPt: ProjectDetails[] = [
     year: 2026,
     category: "SaaS B2B / Operações de Guincho & Vistoria",
   },
+  {
+    id: "pedizz",
+    type: "saas",
+    title: "Pedizz",
+    tagline: "Cardápio Digital Multi-Tenant, Delivery Próprio e Pedidos no WhatsApp na Edge",
+    description:
+      "Plataforma SaaS multi-tenant para restaurantes e delivery próprio sem comissão, com cardápio digital, cálculo de frete por bairro/raio, Pix automático (Mercado Pago), KDS em tempo real (Durable Objects) e notificações no WhatsApp.",
+    longDescription:
+      "Pedizz é um SaaS multi-tenant construído sobre Cloudflare Workers, D1, R2 e Durable Objects para restaurantes e operações de delivery venderem direto sem pagar comissão a marketplaces. Reúne cardápio digital responsivo com adicionais, promoções e cupons, checkout com Pix automático via Mercado Pago, cálculo de frete por bairro ou raio/km, painel de cozinha em tempo real via WebSocket (RealtimeDurableObject), impressão térmica, domínios customizados (Cloudflare for SaaS) e mensagens estruturadas no WhatsApp.",
+    image: "/pedizz-app.webp",
+    images: [
+      "/pedizz-app.webp",
+      "/pedizz-dashboard.webp",
+      "/pedizz-frete.webp",
+      "/pedizz-pagamentos.webp",
+    ],
+    status: "public",
+    technologies: [
+      { name: "TanStack Start" },
+      { name: "React 19" },
+      { name: "Cloudflare Workers & D1" },
+      { name: "Durable Objects & R2" },
+      { name: "Drizzle ORM" },
+      { name: "Better Auth" },
+      { name: "Mercado Pago & Stripe" },
+      { name: "WhatsApp Cloud API" },
+      { name: "Cloudflare for SaaS" },
+    ],
+    demoUrl: "https://pedizz.rafaelsfcarvalho.com",
+    caseStudy: {
+      executiveSummary:
+        "Pedizz é uma plataforma SaaS multi-tenant de cardápio digital e delivery próprio sem comissão, arquitetada sobre Cloudflare Workers, D1 (SQLite distribuído), R2 e Durable Objects com TanStack Start e React 19. Permite que restaurantes publiquem seu cardápio em minutos, recebam pedidos com Pix automático (Mercado Pago) ou pagamento na entrega, calculem frete por bairro ou raio em km, acompanhem a cozinha em tempo real com alerta sonoro e impressão térmica, e automatizem atualizações via WhatsApp Cloud API. Opera com 30 tabelas no D1, 60 arquivos de rota, 43 suítes Vitest e 14 specs Playwright E2E.",
+      role: "Autor & Engenheiro Full-Stack (0→1)",
+      operationStatus: "Em produção · Arquitetura v1 entregue e autônoma",
+      context: {
+        problem:
+          "Restaurantes perdem margem pagando comissões elevadas a marketplaces de delivery e sofrem com pedidos desorganizados no WhatsApp, sem cálculo automático de frete nem confirmação instantânea de Pix.",
+        audience:
+          "Hamburguerias, pizzarias, restaurantes e operações de delivery próprio que querem canal direto com marca própria, sem comissão por pedido.",
+      },
+      scope: [
+        {
+          label: "Persistência",
+          value: "30 tabelas D1 + DO SQLite",
+          detail: "Drizzle ORM + RealtimeDurableObject",
+        },
+        {
+          label: "Superfície",
+          value: "60 rotas · SSR + Edge Cache",
+          detail: "Cardápio público + Painel KDS",
+        },
+        {
+          label: "Pagamentos & Entrega",
+          value: "Pix Mercado Pago · Frete km",
+          detail: "Zonas por bairro/raio + Stripe SaaS",
+        },
+        {
+          label: "Qualidade",
+          value: "43 Vitest + 14 E2E",
+          detail: "Orçamentos de SQL e dual-runtime",
+        },
+      ],
+      capabilities: [
+        {
+          title: "Cardápio Digital, Adicionais & Promoções",
+          summary: "Experiência mobile-first sem precisar baixar aplicativo.",
+          items: [
+            "Categorias, itens com grupos de adicionais (com controle de estoque por opção), observações, cupons de desconto e horários de funcionamento.",
+            "Identidade visual personalizável (logo, banner, cores) e suporte a domínio próprio via Cloudflare for SaaS ou rota dedicada.",
+            "Páginas públicas otimizadas com Edge Cache e invalidação seletiva ao atualizar produtos ou configurações da loja.",
+          ],
+        },
+        {
+          title: "Checkout, Pix Automático & Cálculo de Frete",
+          summary: "Conversão direta com confirmação imediata de pagamento.",
+          items: [
+            "Integração OAuth com Mercado Pago para geração e confirmação automática de Pix via webhook, além de pagamento na entrega (dinheiro/cartão).",
+            "Motor de frete configurável por bairros ou por faixas de distância (raio em km) com pedido mínimo por região.",
+            "Assinaturas SaaS da plataforma gerenciadas via Stripe com controle de planos, limites e entitlements por workspace.",
+          ],
+        },
+        {
+          title: "Cozinha em Tempo Real (KDS) & WhatsApp",
+          summary: "Operação sincronizada da entrada do pedido até a entrega.",
+          items: [
+            "Atualização instantânea de novos pedidos e mudanças de status via RealtimeDurableObject com WebSocket, alerta sonoro e impressão térmica.",
+            "Envio de resumo estruturado do pedido e atualizações automáticas de status pelo WhatsApp Cloud API.",
+            "Gestão multi-workspace com RBAC por membro, catálogo de clientes, histórico de pedidos e relatórios operacionais.",
+          ],
+        },
+      ],
+      architecture: {
+        summary:
+          "TanStack Start e React 19 rodando na borda com Cloudflare Workers, D1, R2 e RealtimeDurableObject. O painel administrativo adota fluxo clientside-first com cache em memória (0ms de transição entre abas), enquanto a vitrine pública combina SSR, Edge Cache seletivo e resolução multi-tenant por host ou slug.",
+        decisions: [
+          {
+            title: "Isolamento multi-tenant e roteamento híbrido (subdomínio, domínio próprio e path)",
+            problem:
+              "Restaurantes precisam de URLs próprias amigáveis, mas ambientes em subdomínio de plataforma (4º nível) esbarram no limite de cobertura do Universal SSL gratuito.",
+            discarded:
+              "Forçar subdomínios em todos os ambientes ou manter código duplicado para rotas de loja.",
+            solution:
+              "Camada única de resolução em domain.ts e server.ts suportando custom domains (Cloudflare for SaaS), subdomínios e fallback automático por path (/restaurantes/$slug) controlado por variável de ambiente.",
+          },
+          {
+            title: "Dual-runtime SQLite local vs. Cloudflare D1/R2/DO",
+            problem:
+              "Testes rápidos e desenvolvimento local com emuladores lentos reduzem a velocidade de iteração e dificultam testes determinísticos.",
+            discarded:
+              "Depender exclusivamente de wrangler dev remoto para rodar testes unitários e E2E.",
+            solution:
+              "Abstração em src/server/env.ts que executa localmente 100% sobre better-sqlite3 (WAL) e filesystem, mantendo paridade de schema Drizzle com D1, R2 e Durable Objects em produção.",
+          },
+        ],
+      },
+      techGroups: [
+        {
+          category: "Frontend & UX",
+          items: ["TanStack Start, Router, Query & Form", "React 19", "Tailwind CSS v4", "Base UI + shadcn/ui", "Recharts & Tiptap"],
+        },
+        {
+          category: "Cloudflare Edge & Dados",
+          items: ["Cloudflare Workers", "Cloudflare D1 & R2", "Drizzle ORM", "RealtimeDurableObject (WebSocket)", "Edge Cache"],
+        },
+        {
+          category: "Pagamentos, Auth & Mensageria",
+          items: ["Better Auth", "Mercado Pago OAuth & Pix", "Stripe Billing", "WhatsApp Cloud API", "Resend"],
+        },
+        {
+          category: "Qualidade & Tooling",
+          items: ["Vite 8", "Vitest (43 suítes)", "Playwright (14 E2E)", "Zod v4, oxlint & oxfmt"],
+        },
+      ],
+    },
+    year: 2026,
+    category: "SaaS B2B / Cardápio Digital & Delivery",
+  },
+  {
+    id: "tiqx",
+    type: "saas",
+    title: "Tiqx",
+    tagline: "Bilheteria Digital Multi-Tenant, Split Mercado Pago e Check-in Antifraude na Edge",
+    description:
+      "Plataforma SaaS multi-tenant de venda de ingressos com taxa de 4,9%, split automático via Mercado Pago, ingressos nominais com QR Code antifraude, portaria em tempo real (Durable Objects) e páginas de eventos e organizadores.",
+    longDescription:
+      "Tiqx é um SaaS multi-tenant construído sobre Cloudflare Workers, D1, R2 e Durable Objects para produtores de eventos venderem ingressos com taxa competitiva (4,9%) e recebimento direto via split no Mercado Pago. Inclui gestão de lotes e setores, emissão de ingressos nominais com QR Code antifraude, aplicativo/painel de portaria com validação em tempo real (<100ms), páginas públicas para eventos (/e/$slug) e organizadores (/o/$slug), gestão de equipe com RBAC e notificações transacionais.",
+    image: "/tiqx-app.webp",
+    images: [
+      "/tiqx-app.webp",
+      "/tiqx-dashboard.webp",
+      "/tiqx-pagamentos.webp",
+      "/tiqx-venda.webp",
+    ],
+    status: "public",
+    technologies: [
+      { name: "TanStack Start" },
+      { name: "React 19" },
+      { name: "Cloudflare Workers & D1" },
+      { name: "Durable Objects & R2" },
+      { name: "Drizzle ORM" },
+      { name: "Better Auth" },
+      { name: "Mercado Pago Split" },
+      { name: "Stripe Billing" },
+      { name: "QR Code Antifraude" },
+    ],
+    demoUrl: "https://tiqx.rafaelsfcarvalho.com",
+    caseStudy: {
+      executiveSummary:
+        "Tiqx é uma plataforma SaaS multi-tenant de bilheteria digital e gestão de portaria para produtores de eventos, arquitetada sobre Cloudflare Workers, D1 (SQLite distribuído), R2 e Durable Objects com TanStack Start e React 19. Permite publicar eventos em minutos, vender ingressos com taxa de 4,9% e repasse direto via split no Mercado Pago, emitir QR Codes nominais antifraude e operar check-in simultâneo na portaria via WebSockets em Durable Objects. Opera com 23 tabelas D1 + 1 DO SQLite, 46 arquivos de rota, 34 suítes Vitest e 13 specs Playwright E2E.",
+      role: "Autor & Engenheiro Full-Stack (0→1)",
+      operationStatus: "Em produção · Arquitetura v1 entregue e autônoma",
+      context: {
+        problem:
+          "Produtores de eventos pagam taxas abusivas em plataformas tradicionais de ingressos, enfrentam retenção prolongada de repasses e sofrem com fraudes de QR Code ou lentidão na portaria.",
+        audience:
+          "Produtores de shows, festivais, casas de espetáculo, conferências e eventos locais que precisam de bilheteria própria com repasse rápido e portaria confiável.",
+      },
+      scope: [
+        {
+          label: "Persistência",
+          value: "23 tabelas D1 + DO SQLite",
+          detail: "Drizzle ORM + RealtimeDurableObject",
+        },
+        {
+          label: "Superfície",
+          value: "46 rotas · SSR + Edge Cache",
+          detail: "Páginas /e/$slug e /o/$slug",
+        },
+        {
+          label: "Pagamentos & Portaria",
+          value: "Split MP · Check-in <100ms",
+          detail: "QR Code nominal + Stripe SaaS",
+        },
+        {
+          label: "Qualidade",
+          value: "34 Vitest + 13 E2E",
+          detail: "Dual-runtime SQLite + D1",
+        },
+      ],
+      capabilities: [
+        {
+          title: "Eventos, Lotes & Vitrine Pública",
+          summary: "Publicação rápida com páginas dedicadas por evento e organizador.",
+          items: [
+            "Páginas públicas otimizadas para SEO e conversão (/e/$slug para eventos e /o/$slug para portfólio do organizador).",
+            "Configuração de múltiplos tipos de ingresso, lotes com virada por quantidade ou data, taxas configuráveis e cupons promocionais.",
+            "Painel multi-workspace com RBAC para equipe de produção, financeiro e operadores de portaria.",
+          ],
+        },
+        {
+          title: "Checkout com Split Mercado Pago & SaaS",
+          summary: "Repasse direto para o organizador sem retenções.",
+          items: [
+            "Integração OAuth com Mercado Pago utilizando split automático na venda: o valor líquido cai direto na conta do produtor e a taxa da plataforma é separada na transação.",
+            "Processamento idempotente de webhooks de pagamento e emissão automática de comprovantes e ingressos por e-mail (Resend).",
+            "Planos SaaS da plataforma gerenciados via Stripe com controle de limites e recursos por workspace.",
+          ],
+        },
+        {
+          title: "QR Code Antifraude & Check-in em Tempo Real",
+          summary: "Validação instantânea na portaria sem duplicidade.",
+          items: [
+            "Geração de ingressos nominais com QR Code único e validação atômica no servidor para impedir reutilização ou prints duplicados.",
+            "Sincronização em tempo real do painel de portaria e alertas de vendas via RealtimeDurableObject com WebSockets.",
+            "Histórico completo de check-ins, filtros por lote/participante e métricas de comparecimento em tempo real.",
+          ],
+        },
+      ],
+      architecture: {
+        summary:
+          "TanStack Start e React 19 na Cloudflare Edge com D1, R2 e RealtimeDurableObject. O modelo multi-tenant isola eventos, lotes, pedidos e ingressos por workspace, com cache clientside-first no painel administrativo e execução dual-runtime (SQLite local em desenvolvimento/testes e D1/R2/DO em produção).",
+        decisions: [
+          {
+            title: "Check-in atômico e sincronização de portaria via Durable Objects",
+            problem:
+              "Múltiplos operadores validando ingressos simultaneamente na entrada de um evento não podem validar o mesmo QR Code duas vezes nem depender de polling pesado no banco.",
+            discarded:
+              "Polling periódico no D1 a cada segundo por todos os dispositivos da portaria.",
+            solution:
+              "Transição atômica de check-in no D1 combinada com broadcast em tempo real via RealtimeDurableObject para atualizar contadores e status em todos os dispositivos conectados.",
+          },
+          {
+            title: "Split de pagamentos nativo no checkout",
+            problem:
+              "Receber 100% na conta da plataforma e fazer repasses manuais gera passivo contábil, risco de chargeback centralizado e atraso para o produtor.",
+            discarded:
+              "Custódia manual de valores com transferência agendada após o evento.",
+            solution:
+              "Fluxo OAuth do Mercado Pago com application_fee automático por transação, mantendo o repasse líquido direto na conta do organizador.",
+          },
+        ],
+      },
+      techGroups: [
+        {
+          category: "Frontend & UX",
+          items: ["TanStack Start, Router, Query & Table", "React 19", "Tailwind CSS v4", "Base UI + shadcn/ui", "react-qr-code & Recharts"],
+        },
+        {
+          category: "Cloudflare Edge & Dados",
+          items: ["Cloudflare Workers", "Cloudflare D1 & R2", "Drizzle ORM", "RealtimeDurableObject (WebSocket)", "Edge Cache"],
+        },
+        {
+          category: "Pagamentos, Auth & E-mail",
+          items: ["Better Auth", "Mercado Pago Split OAuth", "Stripe Billing", "Resend"],
+        },
+        {
+          category: "Qualidade & Tooling",
+          items: ["Vite 8", "Vitest (34 suítes)", "Playwright (13 E2E)", "Zod v4, oxlint & oxfmt"],
+        },
+      ],
+    },
+    year: 2026,
+    category: "SaaS B2B / Bilheteria & Eventos",
+  },
 ];
 
 export const projectsEn: ProjectDetails[] = [
@@ -1252,6 +1526,280 @@ export const projectsEn: ProjectDetails[] = [
     },
     year: 2026,
     category: "B2B SaaS / Towing Operations & Inspection",
+  },
+  {
+    id: "pedizz",
+    type: "saas",
+    title: "Pedizz",
+    tagline: "Multi-Tenant Digital Menu, Commission-Free Delivery & WhatsApp Orders at the Edge",
+    description:
+      "Multi-tenant SaaS for restaurants and direct delivery with zero order commissions, customizable digital menu, neighborhood/radius delivery fee engine, automatic PIX (Mercado Pago), real-time KDS (Durable Objects), and WhatsApp notifications.",
+    longDescription:
+      "Pedizz is a multi-tenant SaaS built on Cloudflare Workers, D1, R2, and Durable Objects enabling restaurants and delivery operations to sell directly without paying marketplace commissions. It combines a mobile-first digital menu with add-ons, promotions, and coupons, automatic PIX checkout via Mercado Pago, neighborhood or radius/km delivery fee calculation, a real-time kitchen display (RealtimeDurableObject WebSockets), thermal receipt printing, custom domains (Cloudflare for SaaS), and structured WhatsApp order updates.",
+    image: "/pedizz-app.webp",
+    images: [
+      "/pedizz-app.webp",
+      "/pedizz-dashboard.webp",
+      "/pedizz-frete.webp",
+      "/pedizz-pagamentos.webp",
+    ],
+    status: "public",
+    technologies: [
+      { name: "TanStack Start" },
+      { name: "React 19" },
+      { name: "Cloudflare Workers & D1" },
+      { name: "Durable Objects & R2" },
+      { name: "Drizzle ORM" },
+      { name: "Better Auth" },
+      { name: "Mercado Pago & Stripe" },
+      { name: "WhatsApp Cloud API" },
+      { name: "Cloudflare for SaaS" },
+    ],
+    demoUrl: "https://pedizz.rafaelsfcarvalho.com",
+    caseStudy: {
+      executiveSummary:
+        "Pedizz is a commission-free, multi-tenant digital menu and direct delivery SaaS architected on Cloudflare Workers, D1 (distributed SQLite), R2, and Durable Objects with TanStack Start and React 19. Restaurants can publish their storefront in minutes, accept instant PIX (Mercado Pago) or pay-on-delivery orders, calculate delivery fees by neighborhood or distance radius, track kitchen queues in real time with audio alerts and thermal printing, and automate customer updates via WhatsApp Cloud API. Backed by 30 D1 tables, 60 route files, 43 Vitest suites, and 14 Playwright E2E specs.",
+      role: "Author & Full-Stack Engineer (0→1)",
+      operationStatus: "In production · v1 architecture delivered and autonomous",
+      context: {
+        problem:
+          "Restaurants lose significant margin to delivery marketplace commissions and struggle with unstructured WhatsApp orders lacking automated delivery-fee calculation and instant PIX confirmation.",
+        audience:
+          "Burger joints, pizzerias, restaurants, and local delivery operations seeking a branded, commission-free direct ordering channel.",
+      },
+      scope: [
+        {
+          label: "Persistence",
+          value: "30 D1 tables + DO SQLite",
+          detail: "Drizzle ORM + RealtimeDurableObject",
+        },
+        {
+          label: "Surface",
+          value: "60 routes · SSR + Edge Cache",
+          detail: "Public storefront + KDS dashboard",
+        },
+        {
+          label: "Payments & Delivery",
+          value: "Mercado Pago PIX · km Fee",
+          detail: "Neighborhood/radius zones + Stripe SaaS",
+        },
+        {
+          label: "Quality",
+          value: "43 Vitest + 14 E2E",
+          detail: "SQL budgets & dual-runtime parity",
+        },
+      ],
+      capabilities: [
+        {
+          title: "Digital Menu, Add-ons & Promotions",
+          summary: "Mobile-first ordering with zero app download required.",
+          items: [
+            "Categories, items with option/add-on groups (including per-option stock control), order notes, discount coupons, and opening hours.",
+            "Customizable brand identity (logo, cover, accent color) with custom domain support via Cloudflare for SaaS or dedicated storefront routes.",
+            "Edge-cached public storefront pages with targeted cache invalidation whenever products or store settings change.",
+          ],
+        },
+        {
+          title: "Checkout, Instant PIX & Delivery Fee Engine",
+          summary: "Direct conversion with automated payment confirmation.",
+          items: [
+            "Mercado Pago OAuth integration for automatic PIX generation and webhook confirmation, alongside cash/card-on-delivery options.",
+            "Configurable delivery fee engine supporting neighborhood lists or distance-radius tiers (km) with per-zone minimum order rules.",
+            "SaaS billing managed via Stripe with workspace-scoped plans, quotas, and feature entitlements.",
+          ],
+        },
+        {
+          title: "Real-Time Kitchen (KDS) & WhatsApp",
+          summary: "Synchronized operations from order placement to delivery.",
+          items: [
+            "Live order stream and status transitions powered by RealtimeDurableObject WebSockets, sound alerts, and thermal printing.",
+            "Structured WhatsApp order summaries and automated status notifications via WhatsApp Cloud API.",
+            "Multi-workspace management with member RBAC, customer directory, order history, and operational analytics.",
+          ],
+        },
+      ],
+      architecture: {
+        summary:
+          "TanStack Start and React 19 running at the edge on Cloudflare Workers, D1, R2, and RealtimeDurableObject. The admin dashboard follows a clientside-first pattern with in-memory cache (0ms tab transitions), while public storefronts pair SSR with selective Edge Cache and multi-tenant host/slug resolution.",
+        decisions: [
+          {
+            title: "Multi-tenant isolation & hybrid routing (subdomain, custom domain, and path)",
+            problem:
+              "Restaurants need clean storefront URLs, but hosting the platform itself on a subdomain hits Cloudflare Universal SSL's single-level wildcard limit for 4th-level tenant subdomains.",
+            discarded:
+              "Hardcoding subdomain-only links or duplicating route trees for path-based storefronts.",
+            solution:
+              "Unified tenant resolution in domain.ts and server.ts supporting custom domains (Cloudflare for SaaS), subdomains, and an environment-flagged path fallback (/restaurantes/$slug).",
+          },
+          {
+            title: "Dual-runtime local SQLite vs. Cloudflare D1/R2/DO",
+            problem:
+              "Slow remote emulators slow down iteration and make deterministic automated testing brittle.",
+            discarded:
+              "Requiring remote wrangler bindings for unit and E2E test execution.",
+            solution:
+              "Runtime abstraction in src/server/env.ts running 100% locally on better-sqlite3 (WAL) and local filesystem while sharing the exact Drizzle schema with production D1, R2, and Durable Objects.",
+          },
+        ],
+      },
+      techGroups: [
+        {
+          category: "Frontend & UX",
+          items: ["TanStack Start, Router, Query & Form", "React 19", "Tailwind CSS v4", "Base UI + shadcn/ui", "Recharts & Tiptap"],
+        },
+        {
+          category: "Cloudflare Edge & Data",
+          items: ["Cloudflare Workers", "Cloudflare D1 & R2", "Drizzle ORM", "RealtimeDurableObject (WebSocket)", "Edge Cache"],
+        },
+        {
+          category: "Payments, Auth & Messaging",
+          items: ["Better Auth", "Mercado Pago OAuth & PIX", "Stripe Billing", "WhatsApp Cloud API", "Resend"],
+        },
+        {
+          category: "Quality & Tooling",
+          items: ["Vite 8", "Vitest (43 suites)", "Playwright (14 E2E)", "Zod v4, oxlint & oxfmt"],
+        },
+      ],
+    },
+    year: 2026,
+    category: "B2B SaaS / Digital Menu & Delivery",
+  },
+  {
+    id: "tiqx",
+    type: "saas",
+    title: "Tiqx",
+    tagline: "Multi-Tenant Event Ticketing, Mercado Pago Split & Anti-Fraud Check-in at the Edge",
+    description:
+      "Multi-tenant event ticketing SaaS with a 4.9% fee, automatic Mercado Pago split payouts, nominal anti-fraud QR Code tickets, real-time gate check-in (Durable Objects), and dedicated event/organizer pages.",
+    longDescription:
+      "Tiqx is a multi-tenant SaaS built on Cloudflare Workers, D1, R2, and Durable Objects enabling event producers to sell tickets with a 4.9% fee and direct payouts via Mercado Pago split. It includes batch/tier management, nominal anti-fraud QR Code tickets, real-time gate check-in (<100ms), public event (/e/$slug) and organizer (/o/$slug) pages, RBAC team management, and transactional emails.",
+    image: "/tiqx-app.webp",
+    images: [
+      "/tiqx-app.webp",
+      "/tiqx-dashboard.webp",
+      "/tiqx-pagamentos.webp",
+      "/tiqx-venda.webp",
+    ],
+    status: "public",
+    technologies: [
+      { name: "TanStack Start" },
+      { name: "React 19" },
+      { name: "Cloudflare Workers & D1" },
+      { name: "Durable Objects & R2" },
+      { name: "Drizzle ORM" },
+      { name: "Better Auth" },
+      { name: "Mercado Pago Split" },
+      { name: "Stripe Billing" },
+      { name: "Anti-Fraud QR Code" },
+    ],
+    demoUrl: "https://tiqx.rafaelsfcarvalho.com",
+    caseStudy: {
+      executiveSummary:
+        "Tiqx is a multi-tenant event ticketing and gate-control SaaS for event producers, architected on Cloudflare Workers, D1 (distributed SQLite), R2, and Durable Objects with TanStack Start and React 19. Organizers can launch events in minutes, sell tickets at a 4.9% fee with direct Mercado Pago split payouts, issue nominal anti-fraud QR codes, and run concurrent real-time gate check-ins over Durable Object WebSockets. Runs on 23 D1 tables + 1 DO SQLite table, 46 route files, 34 Vitest suites, and 13 Playwright E2E specs.",
+      role: "Author & Full-Stack Engineer (0→1)",
+      operationStatus: "In production · v1 architecture delivered and autonomous",
+      context: {
+        problem:
+          "Event producers face steep ticketing fees on legacy platforms, delayed payout holds, QR code screenshot fraud, and slow check-in bottlenecks at the gate.",
+        audience:
+          "Concert promoters, festival organizers, venues, conferences, and local event producers needing direct payouts and fast gate validation.",
+      },
+      scope: [
+        {
+          label: "Persistence",
+          value: "23 D1 tables + DO SQLite",
+          detail: "Drizzle ORM + RealtimeDurableObject",
+        },
+        {
+          label: "Surface",
+          value: "46 routes · SSR + Edge Cache",
+          detail: "Public /e/$slug & /o/$slug pages",
+        },
+        {
+          label: "Payments & Gate",
+          value: "MP Split · <100ms Check-in",
+          detail: "Nominal QR Code + Stripe SaaS",
+        },
+        {
+          label: "Quality",
+          value: "34 Vitest + 13 E2E",
+          detail: "Dual-runtime SQLite + D1",
+        },
+      ],
+      capabilities: [
+        {
+          title: "Events, Ticket Batches & Public Storefronts",
+          summary: "Fast event publishing with dedicated event and organizer pages.",
+          items: [
+            "SEO-ready public storefronts (/e/$slug for events and /o/$slug for organizer portfolios).",
+            "Multi-tier ticket types, quantity/date-driven batch transitions, configurable fees, and promo codes.",
+            "Multi-workspace dashboard with RBAC for production teams, finance, and gate staff.",
+          ],
+        },
+        {
+          title: "Mercado Pago Split Checkout & SaaS Billing",
+          summary: "Direct organizer payouts without manual settlement.",
+          items: [
+            "Mercado Pago OAuth integration with automatic transaction splits: net proceeds land directly in the producer's account while platform fees are settled automatically.",
+            "Idempotent payment webhook handling and automated ticket delivery via Resend.",
+            "Platform SaaS subscriptions managed through Stripe with per-workspace plan quotas and entitlements.",
+          ],
+        },
+        {
+          title: "Anti-Fraud QR Codes & Real-Time Gate Check-in",
+          summary: "Instant gate validation preventing duplicate scans.",
+          items: [
+            "Nominal tickets with unique QR codes and atomic server-side validation to block duplicate screenshots or replay attempts.",
+            "Live gate check-in sync and sales alerts powered by RealtimeDurableObject WebSockets.",
+            "Full check-in audit log, attendee/batch filtering, and live attendance metrics.",
+          ],
+        },
+      ],
+      architecture: {
+        summary:
+          "TanStack Start and React 19 on Cloudflare Edge with D1, R2, and RealtimeDurableObject. Multi-tenant isolation scopes events, batches, orders, and tickets per workspace, pairing clientside-first dashboard caching with dual-runtime execution (local SQLite in dev/tests and D1/R2/DO in production).",
+        decisions: [
+          {
+            title: "Atomic check-in & live gate sync via Durable Objects",
+            problem:
+              "Multiple gate staff scanning tickets simultaneously must never admit the same QR code twice or hammer D1 with polling queries.",
+            discarded:
+              "Polling D1 every second from every gate scanner device.",
+            solution:
+              "Atomic check-in state transition in D1 paired with real-time WebSocket broadcasts from RealtimeDurableObject to keep all connected gate devices in sync.",
+          },
+          {
+            title: "Native payment split at checkout",
+            problem:
+              "Collecting 100% of ticket revenue into a central account creates accounting overhead, centralized chargeback exposure, and payout delays.",
+            discarded:
+              "Manual custodial holds with post-event bank transfers.",
+            solution:
+              "Mercado Pago OAuth flow with automated application_fee splits per order, routing net funds straight to the organizer.",
+          },
+        ],
+      },
+      techGroups: [
+        {
+          category: "Frontend & UX",
+          items: ["TanStack Start, Router, Query & Table", "React 19", "Tailwind CSS v4", "Base UI + shadcn/ui", "react-qr-code & Recharts"],
+        },
+        {
+          category: "Cloudflare Edge & Data",
+          items: ["Cloudflare Workers", "Cloudflare D1 & R2", "Drizzle ORM", "RealtimeDurableObject (WebSocket)", "Edge Cache"],
+        },
+        {
+          category: "Payments, Auth & Email",
+          items: ["Better Auth", "Mercado Pago Split OAuth", "Stripe Billing", "Resend"],
+        },
+        {
+          category: "Quality & Tooling",
+          items: ["Vite 8", "Vitest (34 suites)", "Playwright (13 E2E)", "Zod v4, oxlint & oxfmt"],
+        },
+      ],
+    },
+    year: 2026,
+    category: "B2B SaaS / Ticketing & Events",
   },
 ];
 

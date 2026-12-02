@@ -1,19 +1,55 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ArchiveView from '../components/archive/ArchiveView.tsx';
+import { getProjects } from '../data/projects';
+import { buildArchivePageGraph, getSiteUrl, serializeJsonLd } from '../lib/seo';
 
 const alternateUrls = {
   pt: '/arquivo',
   en: '/en/archive',
 };
+
+const SITE_URL = getSiteUrl(Astro.site?.toString() ?? import.meta.env.PUBLIC_APP_URL);
+const pageTitle = 'Arquivo de Projetos & Sistemas | Rafael SFDC';
+const pageDescription =
+  'Índice cronológico de plataformas SaaS, módulos open-source na Cloudflare Edge, sistemas white-label e entregas comerciais para clientes.';
+
+const archiveItems = [
+  ...getProjects('pt').map((p) => ({
+    name: p.title,
+    description: p.description,
+    url: new URL(`/projetos/${p.id}`, SITE_URL).toString(),
+  })),
+  {
+    name: 'Edgekit (5 Módulos)',
+    description:
+      'Suíte modular de BaaS serverless na Cloudflare Edge (Platform, Auth, Storage, Queue, Events).',
+    url: new URL('/projetos/edgekit', SITE_URL).toString(),
+  },
+];
+
+const archiveGraph = buildArchivePageGraph({
+  siteUrl: SITE_URL,
+  canonicalPath: '/arquivo',
+  lang: 'pt',
+  homePath: '/',
+  homeLabel: 'Início',
+  pageLabel: 'Arquivo',
+  pageTitle,
+  pageDescription,
+  items: archiveItems,
+});
 ---
 
 <Layout
   lang="pt"
-  title="Arquivo de Projetos & Sistemas | Rafael SFDC"
-  description="Índice cronológico de plataformas SaaS, módulos open-source na Cloudflare Edge, sistemas white-label e entregas comerciais para clientes."
+  title={pageTitle}
+  description={pageDescription}
   canonical="/arquivo"
   alternateUrls={alternateUrls}
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={serializeJsonLd(archiveGraph)} />
+  </Fragment>
   <ArchiveView client:load lang="pt" alternateUrl={alternateUrls.en} />
 </Layout>
