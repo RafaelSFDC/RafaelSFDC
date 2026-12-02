@@ -102,13 +102,13 @@ export function buildLlmsIndex(siteUrl: string, lang: Locale): string {
     moduleLinks,
     "",
     "## Portfolio Pages & Sections",
-    `- [Products](${toUrl(siteUrl, "/en#projetos")})`,
+    `- [Products](${toUrl(siteUrl, "/en#projects")})`,
     `- [Open-Source](${toUrl(siteUrl, "/en#opensource")})`,
     `- [Advisory & Client Work](${toUrl(siteUrl, "/en/advisory")})`,
     `- [Project Archive](${toUrl(siteUrl, "/en/archive")})`,
-    `- [Technical Skills](${toUrl(siteUrl, "/en#habilidades")})`,
-    `- [About](${toUrl(siteUrl, "/en#sobre")})`,
-    `- [Contact](${toUrl(siteUrl, "/en#contato")})`,
+    `- [Technical Skills](${toUrl(siteUrl, "/en#skills")})`,
+    `- [About](${toUrl(siteUrl, "/en#about")})`,
+    `- [Contact](${toUrl(siteUrl, "/en#contact")})`,
     "",
   ].join("\n");
 }

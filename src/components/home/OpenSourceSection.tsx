@@ -238,9 +238,9 @@ export function OpenSourceSection({ lang = "pt" }: OpenSourceSectionProps) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-white/10 items-start">
             <div>
-              <h5 className="font-label-sm text-xs uppercase tracking-wider text-on-surface-variant mb-3 font-semibold">
+              <p className="font-label-sm text-xs uppercase tracking-wider text-on-surface-variant mb-3 font-semibold">
                 {t.highlightsTitle}
-              </h5>
+              </p>
               <ul className="space-y-2">
                 {activeModule.highlights.map((h, i) => (
                   <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-on-surface">
@@ -255,9 +255,9 @@ export function OpenSourceSection({ lang = "pt" }: OpenSourceSectionProps) {
             </div>
 
             <div>
-              <h5 className="font-label-sm text-xs uppercase tracking-wider text-on-surface-variant mb-3 font-semibold">
+              <p className="font-label-sm text-xs uppercase tracking-wider text-on-surface-variant mb-3 font-semibold">
                 {t.techTitle}
-              </h5>
+              </p>
               <div className="flex flex-wrap gap-2.5">
                 {activeModule.technologies.map((tech) => {
                   const info =
@@ -319,9 +319,9 @@ export function OpenSourceSection({ lang = "pt" }: OpenSourceSectionProps) {
                   </span>
                   <ExternalLink className="size-3.5 text-on-surface-variant group-hover:text-white transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
-                <h5 className="font-bold text-sm text-white mb-1 group-hover:text-surface-tint transition-colors">
+                <div className="font-bold text-sm text-white mb-1 group-hover:text-surface-tint transition-colors">
                   {module.name}
-                </h5>
+                </div>
                 <p className="text-xs text-on-surface-variant line-clamp-2 mb-3">
                   {module.tagline}
                 </p>

@@ -9,6 +9,8 @@ interface HeroProps {
 const Hero5 = ({ lang = "pt" }: HeroProps) => {
   const t = translations[lang].hero;
   const resume = translations[lang].resume;
+  const projectsHref = lang === "en" ? "#projects" : "#projetos";
+  const advisoryHref = lang === "en" ? "/en/advisory" : "/servicos";
 
   return (
     <section className="relative overflow-hidden pt-28 pb-8 md:pt-36 md:pb-12">
@@ -27,8 +29,8 @@ const Hero5 = ({ lang = "pt" }: HeroProps) => {
             {t.bio}
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-stack-md w-full sm:w-auto">
-            <Button render={<a href="#projetos" />} size="xl">
+          <div className="flex flex-wrap flex-col sm:flex-row gap-stack-md w-full sm:w-auto">
+            <Button render={<a href={projectsHref} />} size="xl">
               {t.ctaProjects}
               <ArrowRight className="size-5 transition-transform duration-200 group-hover/button:translate-x-0.5" />
             </Button>
@@ -39,6 +41,9 @@ const Hero5 = ({ lang = "pt" }: HeroProps) => {
             >
               <Download className="size-4" />
               {t.ctaResume}
+            </Button>
+            <Button render={<a href={advisoryHref} />} size="xl" variant="ghost">
+              {t.ctaAdvisory}
             </Button>
           </div>
         </div>

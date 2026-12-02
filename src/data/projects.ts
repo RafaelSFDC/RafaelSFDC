@@ -18,6 +18,12 @@ export const projectsPt: ProjectDetails[] = [
       "/kataly-page-builder.webp",
       "/kataly-personalize.webp",
     ],
+    imageAlts: [
+      "Painel administrativo do SaaS Kataly exibindo Kanban de pedidos, métricas de vendas e gestão comercial em React 19",
+      "Dashboard analítico do Kataly com faturamento por workspace, status de pedidos e automações na Cloudflare Edge",
+      "Construtor visual de lojas do Kataly com Puck CMS e blocos modulares para e-commerce multi-tenant",
+      "Tela de personalização de vitrine, temas e identidade visual por loja no SaaS Kataly",
+    ],
     status: "public",
     technologies: [
       { name: "TanStack Start" },
@@ -178,6 +184,11 @@ export const projectsPt: ProjectDetails[] = [
       "Cadenty é uma plataforma SaaS B2B construída sobre Cloudflare Workers, D1, R2 e Durable Objects para agências, consultorias e squads de entrega. Organiza a operação em 5 pilares fixos e 6 visões sincronizadas (incluindo Gantt com detecção anti-ciclo por DFS), aprovações formais com trava de conclusão, formulários públicos de briefing, regras de automação com limite de cascata, alertas via Meta WhatsApp Cloud API, integração GitHub PR-to-task e assistente Gemini opt-in sem retenção de dados.",
     image: "/cadenty-home.webp",
     images: ["/cadenty-home.webp", "/cadenty-features.webp", "/cadenty-pricing.webp"],
+    imageAlts: [
+      "Interface principal do SaaS B2B Cadenty para gestão de projetos, aprovações formais e operação de agências",
+      "Visão das 6 interfaces sincronizadas do Cadenty: Lista, Kanban WIP, Calendário, Gantt, Painel e Arquivos",
+      "Página de planos com preço fixo em Reais por equipe e clientes gratuitos no Cadenty",
+    ],
     status: "demo-only",
     technologies: [
       { name: "TanStack Start" },
@@ -337,6 +348,9 @@ export const projectsPt: ProjectDetails[] = [
       "Zigno é uma plataforma SaaS B2B construída sobre Cloudflare Workers, D1, R2 e Durable Objects para agências, consultorias e equipes comerciais brasileiras. Permite montar propostas ricas em TipTap com itens opcionais e recorrência em Reais, acompanhar visualizações e tempo na seção de preços em tempo real via WebSockets hibernáveis, registrar solicitações de alteração com histórico imutável de versões e concluir o aceite com assinatura eletrônica (MP 2.200-2/2001), hash SHA-256 e PDF selado no servidor.",
     image: "/zigno-home.webp",
     images: ["/zigno-home.webp"],
+    imageAlts: [
+      "Plataforma SaaS B2B Zigno para criação de propostas comerciais interativas, telemetria de leitura e assinatura eletrônica",
+    ],
     status: "public",
     technologies: [
       { name: "TanStack Start" },
@@ -487,6 +501,9 @@ export const projectsPt: ProjectDetails[] = [
       "Vistoriz é um SaaS multi-tenant construído sobre Cloudflare Workers, D1, R2 e Durable Objects para digitalizar operações de guincho e socorro veicular (com foco em conformidade LC 213/2025 e SUSEP). Substitui blocos carbonados por ordens de serviço sequenciais (GRU-YYYY-NNNNNN), wizard de vistoria em 4 etapas com compressão WebP e correção EXIF no navegador, assinatura na origem e entrega, geração de QR Code PIX padrão BACEN, checkout via Mercado Pago, laudos em PDF white-label e exportação em lote CSV/ZIP.",
     image: "/vistoriz-home.webp",
     images: ["/vistoriz-home.webp"],
+    imageAlts: [
+      "Sistema SaaS Vistoriz para frotas de guincho com ordens de serviço, vistoria fotográfica em 4 etapas e checkout PIX",
+    ],
     status: "public",
     technologies: [
       { name: "TanStack Start" },
@@ -642,6 +659,12 @@ export const projectsPt: ProjectDetails[] = [
       "/pedizz-frete.webp",
       "/pedizz-pagamentos.webp",
     ],
+    imageAlts: [
+      "Cardápio digital responsivo do SaaS Pedizz para pedidos diretos em restaurantes sem comissão de marketplace",
+      "Painel operacional e KDS em tempo real via Durable Objects do Pedizz para gestão de pedidos e cozinha",
+      "Motor de cálculo de frete por bairro ou raio em quilômetros configurado por restaurante no Pedizz",
+      "Configuração de checkout com Pix automático via Mercado Pago integrado no SaaS Pedizz",
+    ],
     status: "public",
     technologies: [
       { name: "TanStack Start" },
@@ -778,6 +801,12 @@ export const projectsPt: ProjectDetails[] = [
       "/tiqx-dashboard.webp",
       "/tiqx-pagamentos.webp",
       "/tiqx-venda.webp",
+    ],
+    imageAlts: [
+      "Plataforma de venda de ingressos Tiqx exibindo página pública de evento e emissão de QR Code nominal antifraude",
+      "Painel administrativo do produtor de eventos no Tiqx com métricas de lotes, setores e check-in em tempo real",
+      "Configuração de recebimento direto via split no Mercado Pago com taxa de 4,9% no SaaS Tiqx",
+      "Fluxo de checkout e seleção de lotes de ingressos na plataforma Tiqx",
     ],
     status: "public",
     technologies: [
@@ -918,6 +947,12 @@ export const projectsEn: ProjectDetails[] = [
       "/kataly-dashboard.webp",
       "/kataly-page-builder.webp",
       "/kataly-personalize.webp",
+    ],
+    imageAlts: [
+      "Kataly SaaS admin panel displaying a 6-column order Kanban board, sales metrics, and CRM workflows in React 19",
+      "Kataly analytics dashboard showing multi-workspace revenue, order fulfillment status, and Cloudflare Edge automations",
+      "Kataly visual storefront builder powered by Puck CMS with modular blocks for multi-tenant e-commerce",
+      "Storefront branding, theme, and layout customization screen inside the Kataly SaaS platform",
     ],
     status: "public",
     technologies: [
@@ -1079,6 +1114,11 @@ export const projectsEn: ProjectDetails[] = [
       "Cadenty is a B2B SaaS platform built on Cloudflare Workers, D1, R2, and Durable Objects for agencies, consultancies, and delivery squads. It organizes execution across 5 fixed workspace areas and 6 synchronized views (including a Gantt timeline with DFS anti-cycle validation), completion-locked formal approvals, public briefing intake forms, cascade-bounded automation rules, Meta WhatsApp Cloud API outbound notifications, GitHub PR-to-task sync, and an opt-in zero-retention Gemini assistant.",
     image: "/cadenty-home.webp",
     images: ["/cadenty-home.webp", "/cadenty-features.webp", "/cadenty-pricing.webp"],
+    imageAlts: [
+      "Cadenty B2B SaaS workspace interface for agency project management, formal approvals, and client collaboration",
+      "Cadenty 6 synchronized project views: List, WIP Kanban, Calendar, DFS cycle-free Gantt, Overview, and Files",
+      "Cadenty fixed-rate team pricing page with unlimited free client seats",
+    ],
     status: "demo-only",
     technologies: [
       { name: "TanStack Start" },
@@ -1238,6 +1278,9 @@ export const projectsEn: ProjectDetails[] = [
       "Zigno is a multi-tenant B2B SaaS built on Cloudflare Workers, D1, R2, and Durable Objects for Brazilian agencies, consultancies, and sales teams. It enables authoring rich TipTap proposals with buyer-selectable options and BRL billing cycles, tracking views and time spent on pricing in real time via hibernating WebSockets, handling client change requests with immutable version diffs, and closing deals with native electronic signatures, SHA-256 digests, and server-sealed PDFs.",
     image: "/zigno-home.webp",
     images: ["/zigno-home.webp"],
+    imageAlts: [
+      "Zigno B2B SaaS interface for interactive commercial proposals, reading telemetry, and native electronic signatures",
+    ],
     status: "public",
     technologies: [
       { name: "TanStack Start" },
@@ -1388,6 +1431,9 @@ export const projectsEn: ProjectDetails[] = [
       "Vistoriz is a multi-tenant SaaS built on Cloudflare Workers, D1, R2, and Durable Objects to digitize towing operations and forensic vehicle inspections (targeting LC 213/2025 & SUSEP compliance). It replaces paper carbon-copy forms with sequential service orders (GRU-YYYY-NNNNNN), a 4-step inspection wizard with browser-side EXIF-aware WebP compression, origin/delivery signatures, BACEN-standard PIX QR codes, Mercado Pago checkout, white-label PDF reports, and batch CSV/ZIP exports.",
     image: "/vistoriz-home.webp",
     images: ["/vistoriz-home.webp"],
+    imageAlts: [
+      "Vistoriz SaaS interface for towing fleets featuring service orders, 4-step photo inspection, and PIX checkout",
+    ],
     status: "public",
     technologies: [
       { name: "TanStack Start" },
@@ -1543,6 +1589,12 @@ export const projectsEn: ProjectDetails[] = [
       "/pedizz-frete.webp",
       "/pedizz-pagamentos.webp",
     ],
+    imageAlts: [
+      "Pedizz SaaS responsive digital menu for restaurants selling direct delivery with zero marketplace commissions",
+      "Pedizz real-time kitchen display system (KDS) and operations dashboard powered by Cloudflare Durable Objects",
+      "Neighborhood and kilometer-radius delivery fee configuration engine inside Pedizz",
+      "Automatic Mercado Pago PIX checkout setup screen for restaurant tenants in Pedizz",
+    ],
     status: "public",
     technologies: [
       { name: "TanStack Start" },
@@ -1679,6 +1731,12 @@ export const projectsEn: ProjectDetails[] = [
       "/tiqx-dashboard.webp",
       "/tiqx-pagamentos.webp",
       "/tiqx-venda.webp",
+    ],
+    imageAlts: [
+      "Tiqx event ticketing platform showing public event storefront and nominal anti-fraud QR Code ticket issuance",
+      "Tiqx organizer dashboard tracking ticket batches, sectors, and real-time gate check-in telemetry",
+      "Mercado Pago split payout configuration for event organizers with a 4.9% fee in Tiqx",
+      "Event ticket checkout and batch selection flow on the Tiqx SaaS platform",
     ],
     status: "public",
     technologies: [

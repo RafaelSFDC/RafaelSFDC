@@ -1,15 +1,9 @@
-import { useState } from "react";
 import HeroHeader from "@/components/header";
 import Footer from "@/components/footer";
 import { Section } from "@/components/Section";
-import { SiteCard } from "@/components/site-card";
-import { ProjectLandingModal } from "@/components/project-landing-modal";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { getSites } from "@/data/sites";
 import type { Locale } from "@/i18n/translations";
-import type { ProjectDetails } from "@/types/project";
-import type { OptimizedImageMap } from "@/lib/optimized-images";
 import {
   ArrowLeft,
   ArrowRight,
@@ -19,14 +13,12 @@ import {
   FileSearch,
   Mail,
   MessageCircle,
-  Quote,
   Wrench,
 } from "lucide-react";
 
 interface AdvisoryViewProps {
   lang: Locale;
   alternateUrl: string;
-  imageMap?: OptimizedImageMap;
 }
 
 const ADVISORY_CONTENT = {
@@ -96,10 +88,38 @@ const ADVISORY_CONTENT = {
         body: "Atuação sob acordo de confidencialidade para codebases proprietárias e auditorias de infraestrutura.",
       },
     ],
-    clientsTitle: "Entregas Selecionadas & Depoimentos",
+    clientsTitle: "Entregas Alinhadas à Stack",
     clientsSubtitle:
-      "Projetos web comerciais e sistemas desenvolvidos sob demanda para clientes, com foco em SEO local e conversão.",
-    archiveLinkLabel: "Ver arquivo completo de projetos e sistemas",
+      "Sistemas corporativos em React/Next.js e arquiteturas na Cloudflare Edge entregues com foco em performance, RBAC e confiabilidade.",
+    deliveries: [
+      {
+        client: "Alucamp Máquinas",
+        period: "Fev – Mar 2024",
+        role: "CRM & Painel Operacional (Next.js)",
+        summary:
+          "Painel operacional e CRM completo em Next.js e TypeScript centralizando catálogo de máquinas, clientes corporativos, geração de orçamentos, autenticação RBAC e relatórios analíticos.",
+        stack: ["Next.js", "TypeScript", "RBAC"],
+      },
+      {
+        client: "Rede Trade",
+        period: "Ago 2023 – Jan 2024",
+        role: "Refatoração de Dashboard (React.js)",
+        summary:
+          "Refatoração e expansão de módulos de dashboard corporativo em React.js e TypeScript, reduzindo gargalos de renderização e integrando APIs REST de fluxos críticos.",
+        stack: ["React.js", "TypeScript", "REST APIs"],
+      },
+      {
+        client: "Kataly & Edgekit",
+        period: "2026 · Produção & Open-Source",
+        role: "Cloudflare Edge & SaaS Multi-Tenant",
+        summary:
+          "SaaS multi-workspace (53 tabelas D1, 2 Durable Objects, 300 testes Vitest + Playwright) e suíte open-source modular na borda com custo zero em idle.",
+        stack: ["Cloudflare Workers", "D1 SQLite", "TanStack Start"],
+        href: "/projetos/kataly",
+        ctaLabel: "Ver Case Kataly",
+      },
+    ],
+    archiveLinkLabel: "Ver arquivo completo (inclui sites WordPress & legado)",
     faqsTitle: "Perguntas Frequentes",
     faqs: [
       {
@@ -189,10 +209,38 @@ const ADVISORY_CONTENT = {
         body: "Standard confidentiality coverage for proprietary codebases, production telemetry, and infrastructure audits.",
       },
     ],
-    clientsTitle: "Selected Client Deliveries & Testimonials",
+    clientsTitle: "Stack-Aligned Engineering Deliveries",
     clientsSubtitle:
-      "Commercial web portals and lead-generation systems delivered for clients with technical SEO and conversion focus.",
-    archiveLinkLabel: "View complete project & systems archive",
+      "Corporate React/Next.js systems and Cloudflare Edge architectures shipped with focus on performance, RBAC, and reliability.",
+    deliveries: [
+      {
+        client: "Alucamp Máquinas",
+        period: "Feb – Mar 2024",
+        role: "CRM & Operational Dashboard (Next.js)",
+        summary:
+          "Full operational dashboard and CRM in Next.js and TypeScript centralizing equipment catalog, corporate clients, quoting workflows, role-based access control (RBAC), and analytics.",
+        stack: ["Next.js", "TypeScript", "RBAC"],
+      },
+      {
+        client: "Rede Trade",
+        period: "Aug 2023 – Jan 2024",
+        role: "Dashboard Refactoring (React.js)",
+        summary:
+          "Refactored and expanded corporate dashboard modules in React.js and TypeScript, eliminating rendering bottlenecks and integrating critical REST APIs.",
+        stack: ["React.js", "TypeScript", "REST APIs"],
+      },
+      {
+        client: "Kataly & Edgekit",
+        period: "2026 · Production & Open-Source",
+        role: "Cloudflare Edge & Multi-Tenant SaaS",
+        summary:
+          "Multi-workspace SaaS (53 D1 tables, 2 Durable Objects, 300 Vitest + Playwright specs) and modular open-source edge BaaS suite with zero idle compute cost.",
+        stack: ["Cloudflare Workers", "D1 SQLite", "TanStack Start"],
+        href: "/en/projects/kataly",
+        ctaLabel: "Read Kataly Case Study",
+      },
+    ],
+    archiveLinkLabel: "View complete archive (includes WordPress & legacy sites)",
     faqsTitle: "Frequently Asked Questions",
     faqs: [
       {
@@ -218,21 +266,11 @@ const ADVISORY_CONTENT = {
   },
 } as const;
 
-export default function AdvisoryView({ lang, alternateUrl, imageMap }: AdvisoryViewProps) {
-  const [detailsProject, setDetailsProject] = useState<ProjectDetails | null>(null);
-  const [isDetailsOpen, setIsDetailsOpen] = useState(false);
-
+export default function AdvisoryView({ lang, alternateUrl }: AdvisoryViewProps) {
   const c = ADVISORY_CONTENT[lang];
-  const sites = getSites(lang);
   const homeUrl = lang === "en" ? "/en" : "/";
   const archiveUrl = lang === "en" ? "/en/archive" : "/arquivo";
-  const testimonials = sites.filter((s) => s.testimonial);
   const mailtoHref = `mailto:rafaelsfcarvalho@outlook.com?subject=${encodeURIComponent(c.mailtoSubject)}`;
-
-  const handleOpenDetails = (project: ProjectDetails) => {
-    setDetailsProject(project);
-    setIsDetailsOpen(true);
-  };
 
   return (
     <div className="min-h-screen bg-background text-on-surface overflow-x-hidden selection:bg-surface-tint/30">
@@ -397,37 +435,48 @@ export default function AdvisoryView({ lang, alternateUrl, imageMap }: AdvisoryV
               </a>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
-              {sites.map((site) => (
-                <SiteCard
-                  key={site.id}
-                  project={site}
-                  lang={lang}
-                  optimizedImage={site.image ? imageMap?.[site.image] : undefined}
-                  onOpenDetails={() => handleOpenDetails(site)}
-                />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+              {c.deliveries.map((item) => (
+                <article
+                  key={item.client}
+                  className="glass-card rounded-xl p-6 md:p-7 border border-white/10 flex flex-col justify-between gap-5"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2 text-xs font-mono">
+                      <span className="text-surface-tint">{item.period}</span>
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-lg text-white">{item.client}</h3>
+                      <p className="text-xs font-medium text-on-surface mt-0.5">{item.role}</p>
+                    </div>
+                    <p className="text-sm text-on-surface-variant leading-relaxed">
+                      {item.summary}
+                    </p>
+                  </div>
+
+                  <div className="space-y-4 pt-4 border-t border-white/10">
+                    <div className="flex flex-wrap gap-1.5">
+                      {item.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-on-surface"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                    {"href" in item && item.href && (
+                      <a
+                        href={item.href}
+                        className="inline-flex items-center gap-1.5 text-xs font-mono text-surface-tint hover:underline"
+                      >
+                        {item.ctaLabel} <ArrowRight className="size-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </article>
               ))}
             </div>
-
-            {testimonials.length > 0 && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter pt-2">
-                {testimonials.map((site) => (
-                  <blockquote
-                    key={site.id}
-                    className="glass-card rounded-xl p-6 md:p-8 border border-white/10 space-y-4"
-                  >
-                    <Quote className="size-5 text-surface-tint" aria-hidden="true" />
-                    <p className="text-sm sm:text-base text-on-surface leading-relaxed">
-                      “{site.testimonial!.text}”
-                    </p>
-                    <footer className="text-xs font-mono text-on-surface-variant">
-                      <span className="text-white font-semibold">{site.testimonial!.author}</span>
-                      {site.testimonial!.role ? ` · ${site.testimonial!.role}` : ""}
-                    </footer>
-                  </blockquote>
-                ))}
-              </div>
-            )}
         </Section>
 
         {/* FAQs */}
@@ -479,14 +528,6 @@ export default function AdvisoryView({ lang, alternateUrl, imageMap }: AdvisoryV
           </div>
         </Section>
       </main>
-
-      {detailsProject && (
-        <ProjectLandingModal
-          project={detailsProject}
-          open={isDetailsOpen}
-          onOpenChange={setIsDetailsOpen}
-        />
-      )}
 
       <Footer lang={lang} />
     </div>

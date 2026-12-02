@@ -17,12 +17,17 @@ export const HeroHeader = ({ lang = "pt", isSubpage = false, alternateUrl }: Hea
   const hashPrefix = isSubpage ? (lang === "en" ? "/en" : "/") : "";
   const advisoryHref = lang === "en" ? "/en/advisory" : "/servicos";
 
+  const isEn = lang === "en";
+  const projectsId = isEn ? "projects" : "projetos";
+  const aboutId = isEn ? "about" : "sobre";
+  const contactId = isEn ? "contact" : "contato";
+
   const NAV_ITEMS = [
-    { name: t.nav.products, href: `${hashPrefix}#projetos` },
+    { name: t.nav.products, href: `${hashPrefix}#${projectsId}` },
     { name: t.nav.opensource, href: `${hashPrefix}#opensource` },
     { name: t.nav.advisory, href: advisoryHref },
-    { name: t.nav.about, href: `${hashPrefix}#sobre` },
-    { name: t.nav.contact, href: `${hashPrefix}#contato` },
+    { name: t.nav.about, href: `${hashPrefix}#${aboutId}` },
+    { name: t.nav.contact, href: `${hashPrefix}#${contactId}` },
   ];
 
   useEffect(() => {
@@ -220,7 +225,7 @@ export const HeroHeader = ({ lang = "pt", isSubpage = false, alternateUrl }: Hea
               {/* Action CTA Button */}
               <div className="flex w-full flex-col sm:flex-row sm:gap-2 sm:space-y-0 md:w-fit">
                 <Button
-                  render={<a href={`${hashPrefix}#contato`} onClick={() => setMenuState(false)} />}
+                  render={<a href={`${hashPrefix}#${contactId}`} onClick={() => setMenuState(false)} />}
                   className="w-full sm:w-auto"
                 >
                   <span>{t.nav.contact}</span>

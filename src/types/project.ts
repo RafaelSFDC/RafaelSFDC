@@ -81,6 +81,7 @@ export interface ProjectDetails {
   longDescription: string
   image: string
   images?: string[]
+  imageAlts?: string[]
   status: ProjectStatus
   type: ProjectType
   technologies: Technology[]

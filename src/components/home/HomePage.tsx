@@ -114,7 +114,12 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
   const t = translations[lang]
   const projects = getProjects(lang)
   const skillCategories = getSkillCategories(lang)
-  const advisoryHref = lang === "en" ? "/en/advisory" : "/servicos"
+  const isEn = lang === "en"
+  const projectsId = isEn ? "projects" : "projetos"
+  const skillsId = isEn ? "skills" : "habilidades"
+  const aboutId = isEn ? "about" : "sobre"
+  const contactId = isEn ? "contact" : "contato"
+  const advisoryHref = isEn ? "/en/advisory" : "/servicos"
 
   const handleCopyEmail = async () => {
     try {
@@ -132,17 +137,17 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
     return (
       <div className="glass-card rounded-lg overflow-hidden group border border-white/10 transition-colors duration-300 hover:border-white/20">
         <div className="grid grid-cols-1 lg:grid-cols-2">
-          <div className="relative overflow-hidden aspect-video">
+          <div className="relative overflow-hidden aspect-video lg:aspect-auto lg:min-h-[320px] lg:h-full">
             <img
               src={opt?.src ?? (project.image || "/placeholder.svg")}
               srcSet={opt?.srcSet || undefined}
               sizes={opt ? "(max-width: 1023px) calc(100vw - 3rem), 580px" : undefined}
-              alt={project.title}
+              alt={project.imageAlts?.[0] || `${project.title} — ${project.tagline || project.category}`}
               width={opt?.width ?? 800}
               height={opt?.height ?? 600}
               loading="lazy"
               decoding="async"
-              className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+              className="w-full h-full lg:absolute lg:inset-0 object-cover object-top transition-transform duration-700 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors duration-500" />
           </div>
@@ -210,7 +215,7 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
         <Hero5 lang={lang} />
 
         {/* Sistemas em Destaque (SaaS) */}
-        <Section id="projetos" variant="muted">
+        <Section id={projectsId} variant="muted">
           <SectionHeader
             title={t.sections.products.title}
             description={t.sections.products.description}
@@ -227,7 +232,7 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
         <OpenSourceSection lang={lang} />
 
         {/* Habilidades */}
-        <Section id="habilidades" variant="muted">
+        <Section id={skillsId} variant="muted">
           <SectionHeader
             title={t.sections.skills.title}
             description={t.sections.skills.description}
@@ -266,7 +271,7 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
         </Section>
 
         {/* Sobre */}
-        <Section id="sobre" variant="default">
+        <Section id={aboutId} variant="default">
           <SectionHeader
             title={t.sections.about.title}
             description={t.sections.about.description}
@@ -306,7 +311,7 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
         </Section>
 
         {/* Contato — Trilha Dual */}
-        <Section id="contato" variant="muted" className="border-b-0">
+        <Section id={contactId} variant="muted" className="border-b-0">
           <div className="space-y-8">
             <div className="text-center max-w-2xl mx-auto space-y-3">
               <h2 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg">
@@ -319,7 +324,7 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter">
               {/* Trilha A: Hiring / Full-Time */}
-              <div className="glass-card p-6 sm:p-8 rounded-xl border border-white/10 flex flex-col justify-between gap-6">
+              <div className="glass-card p-6 sm:p-8 rounded-lg border border-white/10 flex flex-col justify-between gap-6">
                 <div className="space-y-3">
                   <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-surface-tint">
                     <Terminal className="size-4" aria-hidden="true" />
@@ -354,7 +359,7 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
               </div>
 
               {/* Trilha B: Consulting / Advisory */}
-              <div className="glass-card p-6 sm:p-8 rounded-xl border border-white/10 flex flex-col justify-between gap-6">
+              <div className="glass-card p-6 sm:p-8 rounded-lg border border-white/10 flex flex-col justify-between gap-6">
                 <div className="space-y-3">
                   <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-surface-tint">
                     <Briefcase className="size-4" aria-hidden="true" />
@@ -389,7 +394,7 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
               </div>
             </div>
 
-            <div className="glass-card px-6 py-5 rounded-xl border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="glass-card px-6 py-5 rounded-lg border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
               <a
                 href="mailto:rafaelsfcarvalho@outlook.com"
                 className="inline-flex items-center gap-3 text-sm sm:text-base hover:text-surface-tint transition-colors"

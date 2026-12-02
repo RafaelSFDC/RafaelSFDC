@@ -1,11 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import AdvisoryView from '../components/advisory/AdvisoryView.tsx';
-import { getOptimizedImageMap } from '../lib/optimized-images';
 import { ADVISORY_SEO_DATA } from '../data/advisory';
 import { buildAdvisoryPageGraph, getSiteUrl, serializeJsonLd } from '../lib/seo';
 
-const imageMap = await getOptimizedImageMap();
 const alternateUrls = {
   pt: '/servicos',
   en: '/en/advisory',
@@ -38,5 +36,5 @@ const advisoryGraph = buildAdvisoryPageGraph({
   <Fragment slot="head">
     <script type="application/ld+json" set:html={serializeJsonLd(advisoryGraph)} />
   </Fragment>
-  <AdvisoryView client:load lang="pt" alternateUrl={alternateUrls.en} imageMap={imageMap} />
+  <AdvisoryView client:load lang="pt" alternateUrl={alternateUrls.en} />
 </Layout>

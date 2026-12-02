@@ -56,12 +56,14 @@ const getWhatsAppUrl = (projectTitle: string, lang: Locale) => {
 
 function ProjectGallery({
   images,
+  imageAlts,
   title,
   galleryTitle,
   lang,
   imageMap,
 }: {
   images: string[];
+  imageAlts?: string[];
   title: string;
   galleryTitle: string;
   lang: Locale;
@@ -113,7 +115,7 @@ function ProjectGallery({
                   src={opt?.src ?? (src || "/placeholder.svg")}
                   srcSet={opt?.srcSet || undefined}
                   sizes={opt ? "(max-width: 1023px) calc(100vw - 2.5rem), 1152px" : undefined}
-                  alt={`${title} — ${galleryTitle} (${i + 1})`}
+                  alt={imageAlts?.[i] || `${title} — ${galleryTitle} (${i + 1})`}
                   width={opt?.width}
                   height={opt?.height}
                   loading={i === 0 ? "eager" : "lazy"}
@@ -523,7 +525,7 @@ export default function ProjectDetailView({
   const t = translations[lang];
   const tp = t.projectPage;
   const homeUrl = lang === "en" ? "/en" : "/";
-  const projectsSectionUrl = lang === "en" ? "/en#projetos" : "/#projetos";
+  const projectsSectionUrl = lang === "en" ? "/en#projects" : "/#projetos";
   const projectBasePath = lang === "en" ? "/en/projects" : "/projetos";
   const galleryImages =
     project.images && project.images.length > 0 ? project.images : [project.image];
@@ -659,6 +661,7 @@ export default function ProjectDetailView({
           {/* Gallery */}
           <ProjectGallery
             images={galleryImages}
+            imageAlts={project.imageAlts}
             title={project.title}
             galleryTitle={tp.galleryTitle}
             lang={lang}
