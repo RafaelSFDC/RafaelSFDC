@@ -1,5 +1,6 @@
 import HeroHeader from "@/components/header";
 import Footer from "@/components/footer";
+import { Section } from "@/components/Section";
 import { Badge } from "@/components/ui/badge";
 import { getProjects } from "@/data/projects";
 import { getSites } from "@/data/sites";
@@ -84,10 +85,15 @@ export default function ArchiveView({ lang, alternateUrl }: ArchiveViewProps) {
     <div className="min-h-screen bg-background text-on-surface overflow-x-hidden selection:bg-surface-tint/30">
       <HeroHeader lang={lang} isSubpage alternateUrl={alternateUrl} />
 
-      <main className="relative pt-28 pb-20 md:pt-32 md:pb-section-gap">
+      <main className="relative flex flex-col pt-16">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[700px] glow-bg -z-10 pointer-events-none" />
 
-        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop space-y-10">
+        <Section
+          variant="default"
+          spacing="compact"
+          className="pt-12 md:pt-16"
+          containerClassName="space-y-8"
+        >
           <nav
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-on-surface-variant"
@@ -124,7 +130,9 @@ export default function ArchiveView({ lang, alternateUrl }: ArchiveViewProps) {
               </a>
             </div>
           </header>
+        </Section>
 
+        <Section variant="muted" spacing="compact" className="border-b-0">
           <div className="glass-card rounded-xl border border-white/10 overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead className="border-b border-white/10 bg-white/[0.02]">
@@ -189,7 +197,7 @@ export default function ArchiveView({ lang, alternateUrl }: ArchiveViewProps) {
               </tbody>
             </table>
           </div>
-        </div>
+        </Section>
       </main>
 
       <Footer lang={lang} />

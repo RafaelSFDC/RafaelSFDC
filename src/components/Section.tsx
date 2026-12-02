@@ -1,11 +1,38 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 
+export type SectionVariant = "default" | "muted" | "card" | "none"
+export type SectionSpacing = "default" | "compact" | "tight" | "none"
+
+const variantClasses: Record<SectionVariant, string> = {
+  default: "bg-background",
+  muted: "bg-surface-container-lowest border-y border-white/[0.07]",
+  card: "bg-card/80 border-y border-white/[0.08]",
+  none: "",
+}
+
+const spacingClasses: Record<SectionSpacing, string> = {
+  default: "py-16 md:py-24",
+  compact: "py-12 md:py-16",
+  tight: "py-8 md:py-12",
+  none: "py-0",
+}
+
 export interface SectionProps extends React.HTMLAttributes<HTMLElement> {
   /**
    * ID da seção para âncoras e navegação na página (ex: "projetos", "trabalhos").
    */
   id?: string
+
+  /**
+   * Variante visual de fundo e borda da seção.
+   */
+  variant?: SectionVariant
+
+  /**
+   * Espaçamento vertical interno da seção.
+   */
+  spacing?: SectionSpacing
 
   /**
    * Conteúdo principal da seção.
@@ -37,6 +64,8 @@ export const Section = React.forwardRef<HTMLElement, SectionProps>(
   (
     {
       id,
+      variant = "default",
+      spacing = "default",
       children,
       header,
       className,
@@ -52,6 +81,8 @@ export const Section = React.forwardRef<HTMLElement, SectionProps>(
         ref={ref}
         className={cn(
           "w-full",
+          variantClasses[variant],
+          spacingClasses[spacing],
           className
         )}
         {...props}

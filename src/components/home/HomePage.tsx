@@ -9,9 +9,6 @@ import Footer from "@/components/footer"
 import DownloadResume from "@/components/download-resume"
 import { translations, type Locale } from "@/i18n/translations"
 import {
-  FolderKanban,
-  Code2,
-  User,
   ExternalLink,
   Eye,
   Mail,
@@ -206,16 +203,15 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
     <div className="min-h-screen bg-background text-on-surface overflow-x-hidden selection:bg-surface-tint/30">
       <HeroHeader lang={lang} />
 
-      <main className="relative flex flex-col gap-20 md:gap-section-gap pb-20 md:pb-section-gap">
+      <main className="relative flex flex-col">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[1024px] glow-bg -z-10 pointer-events-none" />
         <div className="absolute top-[1536px] right-0 w-full h-[1024px] glow-bg -z-10 pointer-events-none opacity-50" />
 
         <Hero5 lang={lang} />
 
         {/* Sistemas em Destaque (SaaS) */}
-        <Section id="projetos">
+        <Section id="projetos" variant="muted">
           <SectionHeader
-            icon={FolderKanban}
             title={t.sections.products.title}
             description={t.sections.products.description}
           />
@@ -231,9 +227,8 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
         <OpenSourceSection lang={lang} />
 
         {/* Habilidades */}
-        <Section id="habilidades" className="bg-surface-container-lowest/50 py-16 md:py-20">
+        <Section id="habilidades" variant="muted">
           <SectionHeader
-            icon={Code2}
             title={t.sections.skills.title}
             description={t.sections.skills.description}
           />
@@ -271,9 +266,8 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
         </Section>
 
         {/* Sobre */}
-        <Section id="sobre">
+        <Section id="sobre" variant="default">
           <SectionHeader
-            icon={User}
             title={t.sections.about.title}
             description={t.sections.about.description}
           />
@@ -312,7 +306,7 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
         </Section>
 
         {/* Contato — Trilha Dual */}
-        <Section id="contato">
+        <Section id="contato" variant="muted" className="border-b-0">
           <div className="space-y-8">
             <div className="text-center max-w-2xl mx-auto space-y-3">
               <h2 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg">

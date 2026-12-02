@@ -4,6 +4,7 @@ import type { OptimizedImageMap } from "@/lib/optimized-images";
 import { translations, type Locale, type Translations } from "@/i18n/translations";
 import HeroHeader from "@/components/header";
 import Footer from "@/components/footer";
+import { Section } from "@/components/Section";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -531,10 +532,15 @@ export default function ProjectDetailView({
     <div className="min-h-screen bg-background text-on-surface overflow-x-hidden selection:bg-surface-tint/30">
       <HeroHeader lang={lang} isSubpage alternateUrl={alternateUrl} />
 
-      <main className="relative pt-28 pb-20 md:pt-32 md:pb-section-gap">
+      <main className="relative flex flex-col pt-16">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[900px] glow-bg -z-10 pointer-events-none" />
 
-        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop space-y-14">
+        <Section
+          variant="default"
+          spacing="compact"
+          className="pt-12 md:pt-16"
+          containerClassName="space-y-10"
+        >
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
@@ -658,16 +664,24 @@ export default function ProjectDetailView({
             lang={lang}
             imageMap={imageMap}
           />
+        </Section>
 
-          {/* Case Study or Legacy Sections */}
+        {/* Case Study or Legacy Sections */}
+        <Section
+          variant="muted"
+          spacing="compact"
+          containerClassName="space-y-14"
+        >
           {project.caseStudy ? (
             <CaseStudySections caseStudy={project.caseStudy} project={project} tp={tp} />
           ) : (
             <LegacyProjectSections project={project} tp={tp} />
           )}
+        </Section>
 
-          {/* Bottom CTA */}
-          <section className="glass-card rounded-xl p-8 md:p-12 border border-surface-tint/20 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        {/* Bottom CTA */}
+        <Section variant="default" spacing="compact">
+          <div className="glass-card rounded-xl p-8 md:p-12 border border-surface-tint/20 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
               <h2 className="font-headline-md text-2xl md:text-3xl font-bold text-white">
                 {tp.ctaTitle}
@@ -699,11 +713,17 @@ export default function ProjectDetailView({
                 <MessageCircle className="size-4" /> {tp.talkAboutProject}
               </Button>
             </div>
-          </section>
+          </div>
+        </Section>
 
-          {/* Other Projects */}
-          {otherProjects.length > 0 && (
-            <section className="space-y-6 pt-4">
+        {/* Other Projects */}
+        {otherProjects.length > 0 && (
+          <Section
+            variant="muted"
+            spacing="compact"
+            className="border-b-0"
+            containerClassName="space-y-6"
+          >
               <h2 className="font-headline-md text-2xl font-bold text-white">
                 {tp.otherProjectsTitle}
               </h2>
@@ -727,9 +747,8 @@ export default function ProjectDetailView({
                   </a>
                 ))}
               </div>
-            </section>
-          )}
-        </div>
+          </Section>
+        )}
       </main>
 
       <Footer lang={lang} />

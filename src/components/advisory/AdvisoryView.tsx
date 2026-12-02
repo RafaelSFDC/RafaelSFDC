@@ -1,6 +1,7 @@
 import { useState } from "react";
 import HeroHeader from "@/components/header";
 import Footer from "@/components/footer";
+import { Section } from "@/components/Section";
 import { SiteCard } from "@/components/site-card";
 import { ProjectLandingModal } from "@/components/project-landing-modal";
 import { Button } from "@/components/ui/button";
@@ -237,10 +238,16 @@ export default function AdvisoryView({ lang, alternateUrl, imageMap }: AdvisoryV
     <div className="min-h-screen bg-background text-on-surface overflow-x-hidden selection:bg-surface-tint/30">
       <HeroHeader lang={lang} isSubpage alternateUrl={alternateUrl} />
 
-      <main className="relative pt-28 pb-20 md:pt-32 md:pb-section-gap">
+      <main className="relative flex flex-col pt-16">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[900px] glow-bg -z-10 pointer-events-none" />
 
-        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop space-y-16">
+        {/* Breadcrumb & Header */}
+        <Section
+          variant="default"
+          spacing="compact"
+          className="pt-12 md:pt-16"
+          containerClassName="space-y-10"
+        >
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
@@ -292,9 +299,15 @@ export default function AdvisoryView({ lang, alternateUrl, imageMap }: AdvisoryV
               </Button>
             </div>
           </header>
+        </Section>
 
-          {/* Engagement Formats */}
-          <section aria-labelledby="formats-heading" className="space-y-6">
+        {/* Engagement Formats */}
+        <Section
+          variant="muted"
+          spacing="compact"
+          aria-labelledby="formats-heading"
+          containerClassName="space-y-6"
+        >
             <div className="space-y-2 max-w-2xl">
               <h2 id="formats-heading" className="font-headline-md text-2xl md:text-3xl font-bold text-white">
                 {c.formatsTitle}
@@ -337,10 +350,15 @@ export default function AdvisoryView({ lang, alternateUrl, imageMap }: AdvisoryV
                 );
               })}
             </div>
-          </section>
+        </Section>
 
-          {/* How I Work */}
-          <section aria-labelledby="how-heading" className="space-y-6">
+        {/* How I Work */}
+        <Section
+          variant="default"
+          spacing="compact"
+          aria-labelledby="how-heading"
+          containerClassName="space-y-6"
+        >
             <h2 id="how-heading" className="font-headline-md text-2xl font-bold text-white">
               {c.howIWorkTitle}
             </h2>
@@ -355,10 +373,15 @@ export default function AdvisoryView({ lang, alternateUrl, imageMap }: AdvisoryV
                 </div>
               ))}
             </div>
-          </section>
+        </Section>
 
-          {/* Selected Client Work & Testimonials */}
-          <section aria-labelledby="clients-heading" className="space-y-8">
+        {/* Selected Client Work & Testimonials */}
+        <Section
+          variant="muted"
+          spacing="compact"
+          aria-labelledby="clients-heading"
+          containerClassName="space-y-8"
+        >
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div className="space-y-2 max-w-2xl">
                 <h2 id="clients-heading" className="font-headline-md text-2xl md:text-3xl font-bold text-white">
@@ -405,10 +428,15 @@ export default function AdvisoryView({ lang, alternateUrl, imageMap }: AdvisoryV
                 ))}
               </div>
             )}
-          </section>
+        </Section>
 
-          {/* FAQs (native <details>, no FAQPage schema) */}
-          <section aria-labelledby="faq-heading" className="space-y-6">
+        {/* FAQs */}
+        <Section
+          variant="default"
+          spacing="compact"
+          aria-labelledby="faq-heading"
+          containerClassName="space-y-6"
+        >
             <h2 id="faq-heading" className="font-headline-md text-2xl font-bold text-white">
               {c.faqsTitle}
             </h2>
@@ -431,10 +459,11 @@ export default function AdvisoryView({ lang, alternateUrl, imageMap }: AdvisoryV
                 </details>
               ))}
             </div>
-          </section>
+        </Section>
 
-          {/* CTA */}
-          <section className="glass-card rounded-xl p-8 md:p-12 border border-white/10 text-center space-y-6">
+        {/* CTA */}
+        <Section variant="muted" spacing="compact" className="border-b-0">
+          <div className="glass-card rounded-xl p-8 md:p-12 border border-white/10 text-center space-y-6">
             <div className="space-y-3 max-w-2xl mx-auto">
               <h2 className="font-headline-md text-2xl md:text-3xl font-bold text-white">
                 {c.ctaTitle}
@@ -447,8 +476,8 @@ export default function AdvisoryView({ lang, alternateUrl, imageMap }: AdvisoryV
                 rafaelsfcarvalho@outlook.com
               </Button>
             </div>
-          </section>
-        </div>
+          </div>
+        </Section>
       </main>
 
       {detailsProject && (

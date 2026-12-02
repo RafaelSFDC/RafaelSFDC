@@ -104,9 +104,8 @@ export function OpenSourceSection({ lang = "pt" }: OpenSourceSectionProps) {
   const t = translations[lang].sections.opensource
 
   return (
-    <Section id="opensource">
+    <Section id="opensource" variant="default">
       <SectionHeader
-        icon={<EdgekitLogo size={26} module="platform" />}
         title={t.title}
         description={
           <>

@@ -3,6 +3,7 @@ import type { ProjectDetails } from "@/types/project";
 import { translations, type Locale } from "@/i18n/translations";
 import HeroHeader from "@/components/header";
 import Footer from "@/components/footer";
+import { Section } from "@/components/Section";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -37,10 +38,15 @@ export default function EdgekitDetailView({
     <div className="min-h-screen bg-background text-on-surface overflow-x-hidden selection:bg-surface-tint/30">
       <HeroHeader lang={lang} isSubpage alternateUrl={alternateUrl} />
 
-      <main className="relative pt-28 pb-20 md:pt-32 md:pb-section-gap">
+      <main className="relative flex flex-col pt-16">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[900px] glow-bg -z-10 pointer-events-none" />
 
-        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop space-y-14">
+        <Section
+          variant="default"
+          spacing="compact"
+          className="pt-12 md:pt-16"
+          containerClassName="space-y-10"
+        >
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
@@ -127,9 +133,15 @@ export default function EdgekitDetailView({
                 : "Edgekit é uma suíte modular open-source de 5 pacotes de Backend-as-a-Service (BaaS) projetada por Rafael SFDC sobre Cloudflare Workers, D1 SQLite, R2 Object Storage e Durable Objects. Em vez de impor um servidor monolítico ou lock-in de SaaS proprietário, cada pacote opera de forma independente com custo zero em idle: Edgekit Platform (D1 + Drizzle REST Data API e Admin Studio), Edgekit Auth (Better Auth + Passkeys WebAuthn + JWKS), Edgekit Storage (R2 zero-egress + URLs assinadas HMAC-SHA256), Edgekit Queue (alarmes de Durable Objects + DLQ + compatibilidade Upstash Redis REST) e Edgekit Events (WebSocket Hibernation compatível com pusher-js e Laravel Echo)."}
             </p>
           </section>
+        </Section>
 
-          {/* Semantic Module Comparison Table */}
-          <section aria-labelledby="edgekit-matrix-heading" className="space-y-4">
+        {/* Semantic Module Comparison Table */}
+        <Section
+          variant="muted"
+          spacing="compact"
+          aria-labelledby="edgekit-matrix-heading"
+          containerClassName="space-y-4"
+        >
             <h2 id="edgekit-matrix-heading" className="font-headline-md text-2xl font-bold text-white">
               {lang === "en" ? "Module Matrix & Protocol Compatibility" : "Matriz de Módulos & Compatibilidade"}
             </h2>
@@ -178,10 +190,14 @@ export default function EdgekitDetailView({
                 </tbody>
               </table>
             </div>
-          </section>
+        </Section>
 
-          {/* Modules Full List (all rendered in static HTML for SEO) */}
-          <section className="space-y-6">
+        {/* Modules Full List (all rendered in static HTML for SEO) */}
+        <Section
+          variant="default"
+          spacing="compact"
+          containerClassName="space-y-6"
+        >
             <h2 className="font-headline-md text-2xl md:text-3xl font-bold text-white">
               {tp.modulesTitle}
             </h2>
@@ -293,11 +309,16 @@ export default function EdgekitDetailView({
                 );
               })}
             </div>
-          </section>
+        </Section>
 
-          {/* Other Projects */}
-          {otherProjects.length > 0 && (
-            <section className="space-y-6 pt-4">
+        {/* Other Projects */}
+        {otherProjects.length > 0 && (
+          <Section
+            variant="muted"
+            spacing="compact"
+            className="border-b-0"
+            containerClassName="space-y-6"
+          >
               <h2 className="font-headline-md text-2xl font-bold text-white">
                 {tp.otherProjectsTitle}
               </h2>
@@ -321,9 +342,8 @@ export default function EdgekitDetailView({
                   </a>
                 ))}
               </div>
-            </section>
-          )}
-        </div>
+          </Section>
+        )}
       </main>
 
       <Footer lang={lang} />
