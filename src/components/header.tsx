@@ -224,7 +224,7 @@ export const HeroHeader = ({ lang = "pt", isSubpage = false, alternateUrl }: Hea
                   className="w-full sm:w-auto"
                 >
                   <span>{t.nav.contact}</span>
-                  <ArrowRight className="size-4" />
+                  <ArrowRight className="size-4 transition-transform duration-200 group-hover/button:translate-x-0.5" />
                 </Button>
               </div>
             </div>

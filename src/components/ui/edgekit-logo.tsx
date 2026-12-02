@@ -34,7 +34,7 @@ export function EdgekitLogo({
     <svg
       width={size}
       height={size}
-      viewBox="242 235 540 540"
+      viewBox="0 0 540 540"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
@@ -45,7 +45,7 @@ export function EdgekitLogo({
       aria-hidden="true"
       {...props}
     >
-      <use href="#edgekit-logo-symbol" />
+      <use href="#edgekit-logo-symbol" width="540" height="540" />
     </svg>
   )
 }

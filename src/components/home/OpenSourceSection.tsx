@@ -186,11 +186,12 @@ export function OpenSourceSection({ lang = "pt" }: OpenSourceSectionProps) {
 
         {/* Detalhe do Módulo Ativo */}
         <div
-          className="bg-background/60 border rounded-lg p-6 md:p-8 transition-all"
+          className="bg-background/60 border rounded-lg p-6 md:p-8 transition-colors duration-200"
           style={{
             borderColor: `${activeColor}40`,
           }}
         >
+          <div key={activeModuleId} className="animate-panel-in">
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-6">
             <div>
               <div className="flex items-center gap-3 mb-2">
@@ -232,7 +233,7 @@ export function OpenSourceSection({ lang = "pt" }: OpenSourceSectionProps) {
               }
             >
               <FaGithub className="size-4" /> {lang === "en" ? "Open Source" : "Código Aberto"}
-              <ArrowRight className="size-4" />
+              <ArrowRight className="size-4 transition-transform duration-200 group-hover/button:translate-x-0.5" />
             </Button>
           </div>
 
@@ -288,6 +289,7 @@ export function OpenSourceSection({ lang = "pt" }: OpenSourceSectionProps) {
               </div>
             </div>
           </div>
+          </div>
         </div>
       </div>
 
@@ -316,7 +318,7 @@ export function OpenSourceSection({ lang = "pt" }: OpenSourceSectionProps) {
                   >
                     <EdgekitLogo size={20} module={modId} />
                   </span>
-                  <ExternalLink className="size-3.5 text-on-surface-variant group-hover:text-white transition-colors" />
+                  <ExternalLink className="size-3.5 text-on-surface-variant group-hover:text-white transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
                 <h5 className="font-bold text-sm text-white mb-1 group-hover:text-surface-tint transition-colors">
                   {module.name}

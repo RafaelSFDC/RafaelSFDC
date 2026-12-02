@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { Section } from "@/components/Section"
 import { SectionHeader } from "@/components/SectionHeader"
-import { useEffect, useRef, useState } from "react"
+import { useState } from "react"
 import { getProjects } from "@/data/projects"
 import Hero5 from "@/components/hero"
 import HeroHeader from "@/components/header"
@@ -112,7 +112,6 @@ interface HomePageProps {
 }
 
 export default function Home({ lang = "pt", imageMap }: HomePageProps) {
-  const revealRefs = useRef<(HTMLElement | null)[]>([])
   const [copiedEmail, setCopiedEmail] = useState(false)
 
   const t = translations[lang]
@@ -130,36 +129,11 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
     }
   }
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("revealed")
-          }
-        })
-      },
-      { threshold: 0.1 }
-    )
-
-    revealRefs.current.forEach((ref) => {
-      if (ref) observer.observe(ref)
-    })
-
-    return () => observer.disconnect()
-  }, [])
-
-  const addToRefs = (el: HTMLElement | null) => {
-    if (el && !revealRefs.current.includes(el)) {
-      revealRefs.current.push(el)
-    }
-  }
-
   const FeaturedCard = ({ project }: { project: ProjectDetails }) => {
     const opt = project.image ? imageMap?.[project.image] : undefined
 
     return (
-      <div className="glass-card rounded-lg overflow-hidden group">
+      <div className="glass-card rounded-lg overflow-hidden group border border-white/10 transition-colors duration-300 hover:border-white/20">
         <div className="grid grid-cols-1 lg:grid-cols-2">
           <div className="relative overflow-hidden aspect-video">
             <img
@@ -246,7 +220,7 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
             description={t.sections.products.description}
           />
 
-          <div className="grid grid-cols-1 gap-stack-lg" ref={addToRefs}>
+          <div className="grid grid-cols-1 gap-stack-lg">
             {projects.map((project) => (
               <FeaturedCard key={project.id} project={project} />
             ))}
@@ -400,7 +374,7 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
                 <div className="flex flex-wrap items-center gap-3">
                   <Button render={<a href={advisoryHref} />} size="lg">
                     {t.sections.contact.advisoryCta}
-                    <ArrowRight className="size-4" aria-hidden="true" />
+                    <ArrowRight className="size-4 transition-transform duration-200 group-hover/button:translate-x-0.5" aria-hidden="true" />
                   </Button>
                   <Button
                     render={

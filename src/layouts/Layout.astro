@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import '../styles/globals.css';
 import { translations, type Locale } from '../i18n/translations';
 import { buildBaseGraph, getSiteUrl, serializeJsonLd } from '../lib/seo';
@@ -102,16 +103,26 @@ const baseGraph = buildBaseGraph({
       />
     </noscript>
     <script type="application/ld+json" set:html={serializeJsonLd(baseGraph)} />
+    <ClientRouter />
     <script is:inline>
-      try {
-        const t = localStorage.getItem('theme') || 'dark';
-        if (t === 'dark') document.documentElement.classList.add('dark');
-      } catch (e) {}
+      (function () {
+        function applyTheme() {
+          try {
+            const t = localStorage.getItem('theme') || 'dark';
+            if (t === 'dark') document.documentElement.classList.add('dark');
+          } catch (e) {}
+        }
+        applyTheme();
+        if (!window.__themeSwapBound) {
+          window.__themeSwapBound = true;
+          document.addEventListener('astro:after-swap', applyTheme);
+        }
+      })();
     </script>
     <slot name="head" />
   </head>
   <body>
-    <svg class="hidden" aria-hidden="true" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
+    <svg aria-hidden="true" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
       <defs>
         <symbol id="edgekit-logo-symbol" viewBox="242 235 540 540">
           <path

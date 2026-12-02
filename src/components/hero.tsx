@@ -30,7 +30,7 @@ const Hero5 = ({ lang = "pt" }: HeroProps) => {
           <div className="flex flex-col sm:flex-row gap-stack-md w-full sm:w-auto">
             <Button render={<a href="#projetos" />} size="xl">
               {t.ctaProjects}
-              <ArrowRight className="size-5" />
+              <ArrowRight className="size-5 transition-transform duration-200 group-hover/button:translate-x-0.5" />
             </Button>
             <Button
               render={<a href={resume.downloadPath} download={resume.fileName} />}
