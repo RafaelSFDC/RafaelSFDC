@@ -2,7 +2,7 @@ import type { LucideIcon } from "lucide-react"
 
 export type ProjectStatus = "public" | "demo-only" | "private"
 
-export type ProjectType = "saas" | "client" | "whitelabel"
+export type ProjectType = "saas" | "desktop" | "client" | "whitelabel"
 
 export interface Technology {
   name: string
@@ -86,6 +86,8 @@ export interface ProjectDetails {
   type: ProjectType
   technologies: Technology[]
   demoUrl?: string
+  storeUrl?: string
+  operatingSystem?: string
   codeUrl?: string
   contactUrl?: string
   landingPageUrl?: string

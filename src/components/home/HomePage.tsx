@@ -24,6 +24,7 @@ import {
   Check,
   Briefcase,
   Terminal,
+  Download,
 } from "lucide-react"
 import {
   SiReact,
@@ -169,7 +170,7 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
               {project.description}
             </p>
 
-            <div className="flex gap-3 sm:gap-4 mt-auto">
+            <div className="flex flex-wrap gap-3 sm:gap-4 mt-auto">
               {project.demoUrl && (
                 <Button
                   render={
@@ -183,6 +184,22 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
                   className="flex-1 sm:flex-initial"
                 >
                   <ExternalLink className="size-4" aria-hidden="true" /> {t.cards.visitSite}
+                </Button>
+              )}
+              {project.storeUrl && (
+                <Button
+                  variant="outline"
+                  render={
+                    <a
+                      href={project.storeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Microsoft Store - ${project.title}`}
+                    />
+                  }
+                  className="flex-1 sm:flex-initial"
+                >
+                  <Download className="size-4" aria-hidden="true" /> Microsoft Store
                 </Button>
               )}
               <Button

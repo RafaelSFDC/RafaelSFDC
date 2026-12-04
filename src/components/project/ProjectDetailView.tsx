@@ -16,6 +16,7 @@ import {
   Code,
   Cpu,
   Database,
+  Download,
   ExternalLink,
   FileText,
   Github,
@@ -621,6 +622,15 @@ export default function ProjectDetailView({
                   <ExternalLink className="size-4" /> {tp.visitSite}
                 </Button>
               )}
+              {project.storeUrl && (
+                <Button
+                  variant="outline"
+                  size="lg"
+                  render={<a href={project.storeUrl} target="_blank" rel="noopener noreferrer" />}
+                >
+                  <Download className="size-4" /> Microsoft Store
+                </Button>
+              )}
               <Button
                 variant="outline"
                 size="lg"
@@ -701,6 +711,15 @@ export default function ProjectDetailView({
                   render={<a href={project.demoUrl} target="_blank" rel="noopener noreferrer" />}
                 >
                   <ExternalLink className="size-4" /> {tp.visitSite}
+                </Button>
+              )}
+              {project.storeUrl && (
+                <Button
+                  variant="outline"
+                  size="lg"
+                  render={<a href={project.storeUrl} target="_blank" rel="noopener noreferrer" />}
+                >
+                  <Download className="size-4" /> Microsoft Store
                 </Button>
               )}
               <Button

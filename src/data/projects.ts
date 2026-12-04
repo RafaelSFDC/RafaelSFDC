@@ -929,6 +929,75 @@ export const projectsPt: ProjectDetails[] = [
     year: 2026,
     category: "SaaS B2B / Bilheteria & Eventos",
   },
+  {
+    id: "diorama-gallery",
+    type: "desktop",
+    title: "Diorama Gallery",
+    tagline: "Galeria de fotos e mídia para Windows rápida, offline e privada",
+    description:
+      "Aplicativo desktop da família Diorama para Windows 10 e 11 focado em visualização rápida e organização local de fotos e mídias — 100% offline, sem contas, sem anúncios e sem coleta de dados, publicado oficialmente na Microsoft Store.",
+    longDescription:
+      "Diorama Gallery é um aplicativo de galeria de mídia e gerenciamento de imagens para desktop Windows (x64), rápido, offline e focado em privacidade. Parte da família de aplicativos leves Diorama, permite navegar, organizar e gerenciar fotos e arquivos de mídia localmente no computador — sem logins obrigatórios, sem anúncios e sem telemetria — com instalação segura e atualizações automáticas via Microsoft Store.",
+    image: "/diorama-gallery-1.webp",
+    images: ["/diorama-gallery-1.webp", "/diorama-gallery-2.webp"],
+    imageAlts: [
+      "Interface principal do Diorama Gallery no Windows exibindo galeria local de fotos e mídias",
+      "Visualização detalhada e organização de imagens locais no aplicativo desktop Diorama Gallery",
+    ],
+    status: "public",
+    operatingSystem: "Windows 10, Windows 11",
+    technologies: [
+      { name: "Windows 10 & 11 (x64)" },
+      { name: "Microsoft Store" },
+      { name: "Local-First" },
+      { name: "Offline-First" },
+      { name: "Desktop App" },
+    ],
+    demoUrl: "https://diorama.rafaelsfcarvalho.com",
+    storeUrl: "https://apps.microsoft.com/detail/9NKL4KRHZGR7",
+    features: [
+      "Visualização rápida e organização local de fotos e arquivos de mídia",
+      "100% offline e local-first: sem anúncios, sem contas e sem coleta de dados",
+      "Distribuição oficial pela Microsoft Store com instalação segura e atualizações automáticas",
+      "Compatível com Windows 10 e Windows 11 (64 bits) e suporte a Português (Brasil) e Inglês",
+    ],
+    highlights: [
+      {
+        title: "Desempenho Local",
+        description:
+          "Navegação fluida e visualização instantânea de fotos e arquivos de mídia diretamente do armazenamento local no Windows.",
+        icon: "zap",
+      },
+      {
+        title: "Privacidade por Padrão",
+        description:
+          "Operação 100% offline sem logins obrigatórios, sem anúncios e sem telemetria — seus arquivos permanecem no seu PC.",
+        icon: "database",
+      },
+      {
+        title: "Distribuição Oficial",
+        description:
+          "Publicado na Microsoft Store (9NKL4KRHZGR7) com instalação verificada e atualizações automáticas pelo Windows.",
+        icon: "layers",
+      },
+      {
+        title: "Ecossistema Diorama",
+        description:
+          "Primeiro aplicativo publicado da família Diorama de utilitários leves e focados para área de trabalho Windows.",
+        icon: "layout",
+      },
+    ],
+    results: [
+      { label: "Distribuição", value: "Microsoft Store" },
+      { label: "Privacidade", value: "100% Offline" },
+      { label: "Plataforma", value: "Windows 10/11 x64" },
+      { label: "Licença", value: "Gratuito" },
+    ],
+    targetAudience:
+      "Usuários de Windows 10 e 11 que buscam uma galeria local rápida, leve e privada para organizar fotos e mídias sem depender de nuvem ou contas.",
+    year: 2026,
+    category: "App Desktop / Galeria Local & Privacidade",
+  },
 ];
 
 export const projectsEn: ProjectDetails[] = [
@@ -1858,6 +1927,75 @@ export const projectsEn: ProjectDetails[] = [
     },
     year: 2026,
     category: "B2B SaaS / Ticketing & Events",
+  },
+  {
+    id: "diorama-gallery",
+    type: "desktop",
+    title: "Diorama Gallery",
+    tagline: "Fast, offline, privacy-first photo and media gallery for Windows",
+    description:
+      "Desktop app from the Diorama family for Windows 10 and 11 built for fast local photo and media browsing — 100% offline, with no accounts, no ads, and no telemetry, officially published on the Microsoft Store.",
+    longDescription:
+      "Diorama Gallery is a fast, offline, privacy-first desktop media gallery and image utility app for Windows (x64). Part of the lightweight Diorama desktop app family, it lets users browse, organize, and manage photos and media files locally on their PC—with no accounts, no ads, and no data collection—distributed officially through the Microsoft Store with automatic Windows updates.",
+    image: "/diorama-gallery-1.webp",
+    images: ["/diorama-gallery-1.webp", "/diorama-gallery-2.webp"],
+    imageAlts: [
+      "Diorama Gallery main desktop interface on Windows displaying local photos and media",
+      "Detailed local media browsing and organization view in the Diorama Gallery desktop app",
+    ],
+    status: "public",
+    operatingSystem: "Windows 10, Windows 11",
+    technologies: [
+      { name: "Windows 10 & 11 (x64)" },
+      { name: "Microsoft Store" },
+      { name: "Local-First" },
+      { name: "Offline-First" },
+      { name: "Desktop App" },
+    ],
+    demoUrl: "https://diorama.rafaelsfcarvalho.com",
+    storeUrl: "https://apps.microsoft.com/detail/9NKL4KRHZGR7",
+    features: [
+      "Fast local browsing and organization for photos and media files",
+      "100% offline and local-first: no ads, no accounts, and no telemetry",
+      "Official Microsoft Store distribution with verified installation and automatic Windows updates",
+      "Compatible with Windows 10 & Windows 11 (64-bit) with English (US) and Portuguese (Brazil) support",
+    ],
+    highlights: [
+      {
+        title: "Local Performance",
+        description:
+          "Smooth browsing and instant viewing of photos and media files directly from local Windows storage.",
+        icon: "zap",
+      },
+      {
+        title: "Privacy by Default",
+        description:
+          "100% offline operation with no mandatory logins, no ads, and no telemetry — your files stay on your PC.",
+        icon: "database",
+      },
+      {
+        title: "Official Distribution",
+        description:
+          "Published on the Microsoft Store (9NKL4KRHZGR7) with verified installation and automatic Windows updates.",
+        icon: "layers",
+      },
+      {
+        title: "Diorama Ecosystem",
+        description:
+          "First published app in the Diorama family of lightweight, focused Windows desktop utilities.",
+        icon: "layout",
+      },
+    ],
+    results: [
+      { label: "Distribution", value: "Microsoft Store" },
+      { label: "Privacy", value: "100% Offline" },
+      { label: "Platform", value: "Windows 10/11 x64" },
+      { label: "Pricing", value: "Free" },
+    ],
+    targetAudience:
+      "Windows 10 and 11 users looking for a fast, lightweight, privacy-first local gallery to organize photos and media without cloud lock-in or accounts.",
+    year: 2026,
+    category: "Desktop App / Local Media Gallery",
   },
 ];
 
