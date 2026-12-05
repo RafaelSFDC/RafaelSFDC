@@ -655,15 +655,9 @@ export const projectsPt: ProjectDetails[] = [
     image: "/pedizz-app.webp",
     images: [
       "/pedizz-app.webp",
-      "/pedizz-dashboard.webp",
-      "/pedizz-frete.webp",
-      "/pedizz-pagamentos.webp",
     ],
     imageAlts: [
-      "Cardápio digital responsivo do SaaS Pedizz para pedidos diretos em restaurantes sem comissão de marketplace",
-      "Painel operacional e KDS em tempo real via Durable Objects do Pedizz para gestão de pedidos e cozinha",
-      "Motor de cálculo de frete por bairro ou raio em quilômetros configurado por restaurante no Pedizz",
-      "Configuração de checkout com Pix automático via Mercado Pago integrado no SaaS Pedizz",
+      "Interface da plataforma SaaS Pedizz exibindo loja digital, pedidos em tempo real e integração com WhatsApp",
     ],
     status: "public",
     technologies: [
@@ -798,15 +792,9 @@ export const projectsPt: ProjectDetails[] = [
     image: "/tiqx-app.webp",
     images: [
       "/tiqx-app.webp",
-      "/tiqx-dashboard.webp",
-      "/tiqx-pagamentos.webp",
-      "/tiqx-venda.webp",
     ],
     imageAlts: [
-      "Plataforma de venda de ingressos Tiqx exibindo página pública de evento e emissão de QR Code nominal antifraude",
-      "Painel administrativo do produtor de eventos no Tiqx com métricas de lotes, setores e check-in em tempo real",
-      "Configuração de recebimento direto via split no Mercado Pago com taxa de 4,9% no SaaS Tiqx",
-      "Fluxo de checkout e seleção de lotes de ingressos na plataforma Tiqx",
+      "Interface da plataforma SaaS Tiqx exibindo venda de ingressos com taxa de 4,9%, pedidos Mercado Pago e portaria em tempo real",
     ],
     status: "public",
     technologies: [
@@ -1654,15 +1642,9 @@ export const projectsEn: ProjectDetails[] = [
     image: "/pedizz-app.webp",
     images: [
       "/pedizz-app.webp",
-      "/pedizz-dashboard.webp",
-      "/pedizz-frete.webp",
-      "/pedizz-pagamentos.webp",
     ],
     imageAlts: [
-      "Pedizz SaaS responsive digital menu for restaurants selling direct delivery with zero marketplace commissions",
-      "Pedizz real-time kitchen display system (KDS) and operations dashboard powered by Cloudflare Durable Objects",
-      "Neighborhood and kilometer-radius delivery fee configuration engine inside Pedizz",
-      "Automatic Mercado Pago PIX checkout setup screen for restaurant tenants in Pedizz",
+      "Pedizz SaaS platform interface showing storefront, real-time order board, and WhatsApp order closing",
     ],
     status: "public",
     technologies: [
@@ -1797,15 +1779,9 @@ export const projectsEn: ProjectDetails[] = [
     image: "/tiqx-app.webp",
     images: [
       "/tiqx-app.webp",
-      "/tiqx-dashboard.webp",
-      "/tiqx-pagamentos.webp",
-      "/tiqx-venda.webp",
     ],
     imageAlts: [
-      "Tiqx event ticketing platform showing public event storefront and nominal anti-fraud QR Code ticket issuance",
-      "Tiqx organizer dashboard tracking ticket batches, sectors, and real-time gate check-in telemetry",
-      "Mercado Pago split payout configuration for event organizers with a 4.9% fee in Tiqx",
-      "Event ticket checkout and batch selection flow on the Tiqx SaaS platform",
+      "Tiqx SaaS platform interface showing event ticketing at a 4.9% fee, Mercado Pago orders, and real-time gate check-in",
     ],
     status: "public",
     technologies: [
