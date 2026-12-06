@@ -39,6 +39,9 @@ function getRouteLastmod(pathname) {
   if (normalizedPath === '/projetos/edgekit' || normalizedPath === '/en/projects/edgekit') {
     return getGitLastmod(['src/pages/projetos/[slug].astro', 'src/pages/en/projects/[slug].astro', 'src/data/opensource.ts']);
   }
+  if (normalizedPath === '/projetos/diorama' || normalizedPath === '/en/projects/diorama') {
+    return getGitLastmod(['src/pages/projetos/[slug].astro', 'src/pages/en/projects/[slug].astro', 'src/data/diorama.ts']);
+  }
   if (normalizedPath.startsWith('/projetos/') || normalizedPath.startsWith('/en/projects/')) {
     return getGitLastmod(['src/pages/projetos/[slug].astro', 'src/pages/en/projects/[slug].astro', 'src/data/projects.ts']);
   }

@@ -24,6 +24,7 @@ export const HeroHeader = ({ lang = "pt", isSubpage = false, alternateUrl }: Hea
 
   const NAV_ITEMS = [
     { name: t.nav.products, href: `${hashPrefix}#${projectsId}` },
+    { name: t.nav.diorama, href: `${hashPrefix}#diorama` },
     { name: t.nav.opensource, href: `${hashPrefix}#opensource` },
     { name: t.nav.advisory, href: advisoryHref },
     { name: t.nav.about, href: `${hashPrefix}#${aboutId}` },

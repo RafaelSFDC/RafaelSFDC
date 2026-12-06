@@ -109,7 +109,7 @@ export interface ProjectGraphOptions {
   siteUrl: string;
   canonicalPath: string;
   lang: Locale;
-  kind: "project" | "edgekit";
+  kind: "project" | "edgekit" | "diorama";
   pageTitle: string;
   pageDescription: string;
   projectImageUrl: string;
@@ -164,7 +164,7 @@ export function buildProjectPageGraph({
       {
         "@type": "ListItem",
         position: 3,
-        name: kind === "edgekit" ? "Edgekit" : project!.title,
+        name: kind === "edgekit" ? "Edgekit" : kind === "diorama" ? "Diorama" : project!.title,
         item: canonicalUrl,
       },
     ],
@@ -191,7 +191,22 @@ export function buildProjectPageGraph({
           url: canonicalUrl,
           author,
         }
-      : {
+      : kind === "diorama"
+        ? {
+            "@type": "SoftwareApplication",
+            "@id": softwareId,
+            name: "Diorama",
+            applicationCategory: "DesktopApplication",
+            operatingSystem: "Windows 10, Windows 11",
+            inLanguage,
+            description: pageDescription,
+            url: lang === "en" ? "https://diorama.rafaelsfcarvalho.com/en" : "https://diorama.rafaelsfcarvalho.com/",
+            mainEntityOfPage: canonicalUrl,
+            image: projectImageUrl,
+            keywords: "Tauri 2, Rust, React 19, SQLite, Windows 10, Windows 11, Local-First",
+            author,
+          }
+        : {
           "@type": "SoftwareApplication",
           "@id": softwareId,
           name: project!.title,

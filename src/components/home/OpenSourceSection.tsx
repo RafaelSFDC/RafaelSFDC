@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button"
-import { Section } from "@/components/Section"
+import { Section, type SectionVariant } from "@/components/Section"
 import { SectionHeader } from "@/components/SectionHeader"
 import { useState } from "react"
 import { getEdgekitModules } from "@/data/opensource"
@@ -93,9 +93,10 @@ const techDetails: Record<string, TechInfo> = {
 
 interface OpenSourceSectionProps {
   lang?: Locale
+  variant?: SectionVariant
 }
 
-export function OpenSourceSection({ lang = "pt" }: OpenSourceSectionProps) {
+export function OpenSourceSection({ lang = "pt", variant = "default" }: OpenSourceSectionProps) {
   const [activeModuleId, setActiveModuleId] = useState<EdgekitModuleId>("platform")
   const modules = getEdgekitModules(lang)
   const activeModule =
@@ -104,7 +105,7 @@ export function OpenSourceSection({ lang = "pt" }: OpenSourceSectionProps) {
   const t = translations[lang].sections.opensource
 
   return (
-    <Section id="opensource" variant="default">
+    <Section id="opensource" variant={variant}>
       <SectionHeader
         title={t.title}
         description={

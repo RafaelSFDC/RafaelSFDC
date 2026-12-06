@@ -3,6 +3,7 @@ export type Locale = "pt" | "en";
 export interface Translations {
   nav: {
     products: string;
+    diorama: string;
     opensource: string;
     advisory: string;
     about: string;
@@ -36,6 +37,21 @@ export interface Translations {
       bannerTitle: string;
       bannerSubtitle: string;
       viewGithub: string;
+      highlightsTitle: string;
+      techTitle: string;
+    };
+    diorama: {
+      title: string;
+      descriptionIntro: string;
+      descriptionDiorama: string;
+      descriptionSuffix: string;
+      bannerTitle: string;
+      bannerSubtitle: string;
+      visitHub: string;
+      productPage: string;
+      subdomainLabel: string;
+      storeAvailable: string;
+      comingSoon: string;
       highlightsTitle: string;
       techTitle: string;
     };
@@ -125,6 +141,8 @@ export interface Translations {
     challengesTitle: string;
     techStackTitle: string;
     modulesTitle: string;
+    dioramaBreadcrumb: string;
+    dioramaAppsTitle: string;
     viewRepository: string;
     otherProjectsTitle: string;
     ctaTitle: string;
@@ -136,6 +154,7 @@ export const translations: Record<Locale, Translations> = {
   pt: {
     nav: {
       products: "Projetos",
+      diorama: "Diorama",
       opensource: "Open-Source",
       advisory: "Serviços",
       about: "Sobre",
@@ -174,6 +193,23 @@ export const translations: Record<Locale, Translations> = {
         viewGithub: "Repositório no GitHub",
         highlightsTitle: "Recursos & Protocolos",
         techTitle: "Tecnologias & Arquitetura",
+      },
+      diorama: {
+        title: "Apps Desktop — Família Diorama",
+        descriptionIntro: "Para Windows 10 e 11, desenvolvi o ecossistema ",
+        descriptionDiorama: "Diorama",
+        descriptionSuffix:
+          " — uma família de 5 aplicativos nativos, local-first e sem telemetria em Tauri 2 + Rust, publicados na Microsoft Store.",
+        bannerTitle: "Diorama — Suíte Nativa para Windows (Tauri 2 + Rust)",
+        bannerSubtitle:
+          "5 aplicativos focados (Gallery, Updater, Rig, Care e Desktop) com privacidade 100% local, zero anúncios e distribuição oficial pela Microsoft Store.",
+        visitHub: "Visitar Subdomínio",
+        productPage: "Página do Produto",
+        subdomainLabel: "diorama.rafaelsfcarvalho.com",
+        storeAvailable: "Microsoft Store",
+        comingSoon: "Em breve",
+        highlightsTitle: "Principais Recursos",
+        techTitle: "Stack & Arquitetura Nativa",
       },
       works: {
         title: "Entregas de Clientes",
@@ -283,6 +319,8 @@ export const translations: Record<Locale, Translations> = {
       challengesTitle: "Desafios Técnicos & Arquitetura",
       techStackTitle: "Stack Tecnológica",
       modulesTitle: "Módulos do Ecossistema Edgekit",
+      dioramaBreadcrumb: "Diorama",
+      dioramaAppsTitle: "Aplicativos da Família Diorama",
       viewRepository: "Ver Repositório no GitHub",
       otherProjectsTitle: "Explore Outros Projetos",
       ctaTitle: "Precisa dessa arquitetura no seu produto?",
@@ -293,6 +331,7 @@ export const translations: Record<Locale, Translations> = {
   en: {
     nav: {
       products: "Projects",
+      diorama: "Diorama",
       opensource: "Open-Source",
       advisory: "Advisory",
       about: "About",
@@ -331,6 +370,23 @@ export const translations: Record<Locale, Translations> = {
         viewGithub: "GitHub Repository",
         highlightsTitle: "Key Features & Protocols",
         techTitle: "Tech Stack & Architecture",
+      },
+      diorama: {
+        title: "Desktop Apps — Diorama Ecosystem",
+        descriptionIntro: "For Windows 10 and 11, I built the ",
+        descriptionDiorama: "Diorama",
+        descriptionSuffix:
+          " ecosystem — a family of 5 native, local-first desktop apps powered by Tauri 2 + Rust with zero telemetry and Microsoft Store distribution.",
+        bannerTitle: "Diorama — Native Windows Desktop Suite (Tauri 2 + Rust)",
+        bannerSubtitle:
+          "5 focused apps (Gallery, Updater, Rig, Care, Desktop) engineered for 100% local privacy, zero ads, and official Microsoft Store delivery.",
+        visitHub: "Visit Subdomain",
+        productPage: "Product Page",
+        subdomainLabel: "diorama.rafaelsfcarvalho.com",
+        storeAvailable: "Microsoft Store",
+        comingSoon: "Coming soon",
+        highlightsTitle: "Key Highlights",
+        techTitle: "Native Stack & Architecture",
       },
       works: {
         title: "Selected Client Work",
@@ -440,6 +496,8 @@ export const translations: Record<Locale, Translations> = {
       challengesTitle: "Technical Challenges & Architecture",
       techStackTitle: "Tech Stack",
       modulesTitle: "Edgekit Ecosystem Modules",
+      dioramaBreadcrumb: "Diorama",
+      dioramaAppsTitle: "Diorama Family Applications",
       viewRepository: "View on GitHub",
       otherProjectsTitle: "Explore Other Case Studies",
       ctaTitle: "Need a similar edge architecture?",

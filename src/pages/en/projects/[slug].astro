@@ -2,8 +2,10 @@
 import Layout from '../../../layouts/Layout.astro';
 import ProjectDetailView from '../../../components/project/ProjectDetailView.tsx';
 import EdgekitDetailView from '../../../components/project/EdgekitDetailView.tsx';
+import DioramaDetailView from '../../../components/project/DioramaDetailView.tsx';
 import { getProjects } from '../../../data/projects';
 import { getEdgekitModules } from '../../../data/opensource';
+import { getDioramaApps } from '../../../data/diorama';
 import { translations } from '../../../i18n/translations';
 import { buildProjectPageGraph, getSiteUrl, serializeJsonLd } from '../../../lib/seo';
 import { getOptimizedImageMap } from '../../../lib/optimized-images';
@@ -21,6 +23,10 @@ export function getStaticPaths() {
       params: { slug: 'edgekit' },
       props: { kind: 'edgekit' as const, project: null },
     },
+    {
+      params: { slug: 'diorama' },
+      props: { kind: 'diorama' as const, project: null },
+    },
   ];
 }
 
@@ -32,6 +38,7 @@ const imageMap = kind === 'project' ? await getOptimizedImageMap() : undefined;
 
 const allProjects = getProjects(lang);
 const edgekitModules = getEdgekitModules(lang);
+const dioramaApps = getDioramaApps(lang);
 
 const canonical = `/en/projects/${slug}`;
 const alternateUrls = {
@@ -42,26 +49,30 @@ const alternateUrls = {
 const pageTitle =
   kind === 'edgekit'
     ? 'Edgekit — Open-Source Serverless BaaS on Cloudflare Edge | Rafael SFDC'
-    : `${project!.title} — ${project!.tagline || project!.category} | Rafael SFDC`;
+    : kind === 'diorama'
+      ? 'Diorama — Native Windows Desktop Suite (Tauri 2 + Rust) | Rafael SFDC'
+      : `${project!.title} — ${project!.tagline || project!.category} | Rafael SFDC`;
 
 const pageDescription =
   kind === 'edgekit'
     ? translations.en.sections.opensource.bannerSubtitle + ' ' + translations.en.sections.opensource.descriptionSuffix
-    : project!.description;
+    : kind === 'diorama'
+      ? translations.en.sections.diorama.bannerSubtitle + ' ' + translations.en.sections.diorama.descriptionSuffix
+      : project!.description;
 
 const ogImage = '/og-image.png';
 const projectImageUrl = new URL(
-  kind === 'edgekit' ? '/og-image.png' : project!.image || '/og-image.png',
+  kind === 'edgekit' || kind === 'diorama' ? '/og-image.png' : project!.image || '/og-image.png',
   SITE_URL
 ).toString();
 
 const otherProjects =
-  kind === 'edgekit'
+  kind === 'edgekit' || kind === 'diorama'
     ? allProjects
     : allProjects.filter((p) => p.id !== project!.id);
 
 const datePublished = '2026-11-29';
-const dateModified = '2026-11-30';
+const dateModified = '2026-12-06';
 
 const projectGraph = buildProjectPageGraph({
   siteUrl: SITE_URL,
@@ -73,9 +84,19 @@ const projectGraph = buildProjectPageGraph({
   projectImageUrl,
   project,
   homePath: '/en',
-  sectionPath: kind === 'edgekit' ? '/en#opensource' : '/en#projects',
+  sectionPath:
+    kind === 'edgekit'
+      ? '/en#opensource'
+      : kind === 'diorama'
+        ? '/en#diorama'
+        : '/en#projects',
   homeLabel: 'Home',
-  sectionLabel: kind === 'edgekit' ? 'Open-Source' : 'Projects',
+  sectionLabel:
+    kind === 'edgekit'
+      ? 'Open-Source'
+      : kind === 'diorama'
+        ? 'Diorama'
+        : 'Projects',
   datePublished,
   dateModified,
 });
@@ -98,6 +119,14 @@ const projectGraph = buildProjectPageGraph({
     <EdgekitDetailView
       client:load
       modules={edgekitModules}
+      otherProjects={otherProjects}
+      lang={lang}
+      alternateUrl={alternateUrls.pt}
+    />
+  ) : kind === 'diorama' ? (
+    <DioramaDetailView
+      client:load
+      apps={dioramaApps}
       otherProjects={otherProjects}
       lang={lang}
       alternateUrl={alternateUrls.pt}

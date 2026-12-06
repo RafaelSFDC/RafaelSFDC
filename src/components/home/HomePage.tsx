@@ -49,6 +49,7 @@ import {
   SiWhatsapp,
 } from "react-icons/si"
 import { FaGithub, FaLinkedinIn } from "react-icons/fa"
+import { DioramaSection } from "@/components/home/DioramaSection"
 import { OpenSourceSection } from "@/components/home/OpenSourceSection"
 import type { ProjectDetails } from "@/types/project"
 import type { OptimizedImageMap } from "@/lib/optimized-images"
@@ -245,11 +246,14 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
           </div>
         </Section>
 
+        {/* Diorama Desktop Ecosystem */}
+        <DioramaSection lang={lang} variant="default" />
+
         {/* Open-Source */}
-        <OpenSourceSection lang={lang} />
+        <OpenSourceSection lang={lang} variant="muted" />
 
         {/* Habilidades */}
-        <Section id={skillsId} variant="muted">
+        <Section id={skillsId} variant="default">
           <SectionHeader
             title={t.sections.skills.title}
             description={t.sections.skills.description}
@@ -288,7 +292,7 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
         </Section>
 
         {/* Sobre */}
-        <Section id={aboutId} variant="default">
+        <Section id={aboutId} variant="muted">
           <SectionHeader
             title={t.sections.about.title}
             description={t.sections.about.description}
@@ -328,7 +332,7 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
         </Section>
 
         {/* Contato — Trilha Dual */}
-        <Section id={contactId} variant="muted" className="border-b-0">
+        <Section id={contactId} variant="default" className="border-b-0">
           <div className="space-y-8">
             <div className="text-center max-w-2xl mx-auto space-y-3">
               <h2 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg">

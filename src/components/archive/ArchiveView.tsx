@@ -52,6 +52,18 @@ export default function ArchiveView({ lang, alternateUrl }: ArchiveViewProps) {
     href: `${projectBase}/edgekit`,
   };
 
+  const dioramaRow: ArchiveRow = {
+    year: 2026,
+    title: isEn ? "Diorama (5 Desktop Apps)" : "Diorama (5 Apps Desktop)",
+    category: isEn ? "Windows Desktop Suite" : "Suíte Desktop Windows",
+    context: isEn
+      ? "Native, local-first Windows 10/11 desktop suite built with Tauri 2 + Rust (Gallery, Updater, Rig, Care, Desktop)."
+      : "Suíte nativa e local-first para Windows 10/11 em Tauri 2 + Rust (Gallery, Updater, Rig, Care, Desktop).",
+    stack: ["Tauri 2", "Rust", "React 19", "SQLite"],
+    linkLabel: isEn ? "Suite Hub →" : "Ver Suíte →",
+    href: `${projectBase}/diorama`,
+  };
+
   const systemsRows: ArchiveRow[] = sistemas.map((s) => ({
     year: s.year,
     title: s.title,
@@ -76,6 +88,7 @@ export default function ArchiveView({ lang, alternateUrl }: ArchiveViewProps) {
 
   const rows: ArchiveRow[] = [
     ...saasRows,
+    dioramaRow,
     edgekitRow,
     ...systemsRows,
     ...clientRows,

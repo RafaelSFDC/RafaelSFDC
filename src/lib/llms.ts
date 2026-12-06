@@ -1,3 +1,4 @@
+import { getDioramaApps } from "@/data/diorama";
 import { getEdgekitModules } from "@/data/opensource";
 import { getProjects } from "@/data/projects";
 import type { Locale } from "@/i18n/translations";
@@ -8,6 +9,7 @@ function toUrl(siteUrl: string, path: string): string {
 
 export function buildLlmsIndex(siteUrl: string, lang: Locale): string {
   const projects = getProjects(lang);
+  const dioramaApps = getDioramaApps(lang);
   const edgekitModules = getEdgekitModules(lang);
 
   if (lang === "pt") {
@@ -15,6 +17,13 @@ export function buildLlmsIndex(siteUrl: string, lang: Locale): string {
       .map(
         (p) =>
           `- [${p.title} — Estudo de Caso](${toUrl(siteUrl, `/projetos/${p.id}`)}): ${p.description}`
+      )
+      .join("\n");
+
+    const dioramaLinks = dioramaApps
+      .map(
+        (app) =>
+          `- [${app.name}](${app.productPageUrl}): ${app.tagline}${app.storeUrl ? ` ([Microsoft Store](${app.storeUrl}))` : " (Em breve)"}`
       )
       .join("\n");
 
@@ -46,12 +55,17 @@ export function buildLlmsIndex(siteUrl: string, lang: Locale): string {
       "## Estudos de Caso & Produtos SaaS",
       projectLinks,
       "",
+      "## Apps Desktop — Família Diorama",
+      `- [Diorama — Visão Geral & Aplicativos](${toUrl(siteUrl, "/projetos/diorama")}): Suíte nativa para Windows 10/11 em Tauri 2 + Rust (https://diorama.rafaelsfcarvalho.com/).`,
+      dioramaLinks,
+      "",
       "## Open-Source — Ecossistema Edgekit",
       `- [Edgekit — Visão Geral & Arquitetura](${toUrl(siteUrl, "/projetos/edgekit")}): Suíte modular de Backend-as-a-Service (BaaS) serverless na Cloudflare Edge com custo zero em idle.`,
       moduleLinks,
       "",
       "## Seções & Páginas",
       `- [Produtos](${toUrl(siteUrl, "/#projetos")})`,
+      `- [Diorama](${toUrl(siteUrl, "/#diorama")})`,
       `- [Open-Source](${toUrl(siteUrl, "/#opensource")})`,
       `- [Serviços & Entregas de Clientes](${toUrl(siteUrl, "/servicos")})`,
       `- [Arquivo de Projetos](${toUrl(siteUrl, "/arquivo")})`,
@@ -66,6 +80,13 @@ export function buildLlmsIndex(siteUrl: string, lang: Locale): string {
     .map(
       (p) =>
         `- [${p.title} — Case Study](${toUrl(siteUrl, `/en/projects/${p.id}`)}): ${p.description}`
+    )
+    .join("\n");
+
+  const dioramaLinks = dioramaApps
+    .map(
+      (app) =>
+        `- [${app.name}](${app.productPageUrl}): ${app.tagline}${app.storeUrl ? ` ([Microsoft Store](${app.storeUrl}))` : " (Coming soon)"}`
     )
     .join("\n");
 
@@ -97,12 +118,17 @@ export function buildLlmsIndex(siteUrl: string, lang: Locale): string {
     "## SaaS Case Studies",
     projectLinks,
     "",
+    "## Desktop Apps — Diorama Ecosystem",
+    `- [Diorama — Overview & Apps](${toUrl(siteUrl, "/en/projects/diorama")}): Native Windows 10/11 suite built with Tauri 2 + Rust (https://diorama.rafaelsfcarvalho.com/en).`,
+    dioramaLinks,
+    "",
     "## Open-Source — Edgekit Ecosystem",
     `- [Edgekit — Architecture Overview](${toUrl(siteUrl, "/en/projects/edgekit")}): Modular serverless Backend-as-a-Service (BaaS) suite on Cloudflare Edge with zero idle compute cost.`,
     moduleLinks,
     "",
     "## Portfolio Pages & Sections",
     `- [Products](${toUrl(siteUrl, "/en#projects")})`,
+    `- [Diorama](${toUrl(siteUrl, "/en#diorama")})`,
     `- [Open-Source](${toUrl(siteUrl, "/en#opensource")})`,
     `- [Advisory & Client Work](${toUrl(siteUrl, "/en/advisory")})`,
     `- [Project Archive](${toUrl(siteUrl, "/en/archive")})`,
@@ -115,6 +141,7 @@ export function buildLlmsIndex(siteUrl: string, lang: Locale): string {
 
 export function buildLlmsFull(siteUrl: string): string {
   const projects = getProjects("en");
+  const dioramaApps = getDioramaApps("en");
   const edgekitModules = getEdgekitModules("en");
 
   const projectSections = projects.map((project) => {
@@ -158,6 +185,20 @@ export function buildLlmsFull(siteUrl: string): string {
     return lines.join("\n");
   });
 
+  const dioramaSections = dioramaApps.map((app) =>
+    [
+      `### ${app.name} (${app.badge})`,
+      `- Product Page: ${app.productPageUrl}`,
+      `- Microsoft Store: ${app.storeUrl ?? "Coming soon"}`,
+      `- Tagline: ${app.tagline}`,
+      `- Description: ${app.description}`,
+      `- Technologies: ${app.technologies.join(", ")}`,
+      "- Key Capabilities:",
+      ...app.highlights.map((h) => `  - ${h}`),
+      "",
+    ].join("\n")
+  );
+
   const edgekitSections = edgekitModules.map((mod) =>
     [
       `### ${mod.name} (${mod.badge})`,
@@ -177,6 +218,12 @@ export function buildLlmsFull(siteUrl: string): string {
     "> Authoritative technical summary of Rafael Silva Ferreira de Carvalho's production SaaS platforms and the Edgekit open-source Cloudflare Edge BaaS suite.",
     "",
     ...projectSections,
+    "## Diorama — Native Windows Desktop Suite (Tauri 2 + Rust)",
+    `- Overview Page (EN): ${toUrl(siteUrl, "/en/projects/diorama")}`,
+    `- Visão Geral (PT-BR): ${toUrl(siteUrl, "/projetos/diorama")}`,
+    `- Official Subdomain: https://diorama.rafaelsfcarvalho.com/en`,
+    "",
+    ...dioramaSections,
     "## Edgekit — Open-Source Cloudflare Edge BaaS Suite",
     `- Overview Page (EN): ${toUrl(siteUrl, "/en/projects/edgekit")}`,
     `- Visão Geral (PT-BR): ${toUrl(siteUrl, "/projetos/edgekit")}`,
