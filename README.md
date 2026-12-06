@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00D9FF,100:0066FF&height=200&section=header&text=Rafael%20Carvalho&fontSize=52&fontColor=ffffff&fontAlignY=38&desc=Full-Stack%20Developer%20%7C%20Edge%20Architect%20%7C%20SaaS%20%26%20Desktop%20Builder&descAlignY=58&descSize=16" width="100%" alt="Rafael Carvalho — Full-Stack Developer, Edge Architect & SaaS Builder"/>
-
 <br/>
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-rafaelsfcarvalho.com-0D1117?style=for-the-badge&labelColor=00D9FF&color=0D1117)](https://rafaelsfcarvalho.com/)
