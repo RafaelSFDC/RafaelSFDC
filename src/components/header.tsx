@@ -119,7 +119,7 @@ export const HeroHeader = ({ lang = "pt", isSubpage = false, alternateUrl }: Hea
             <div className="flex w-full items-center justify-between gap-6 lg:w-auto">
               <a
                 href={homeHref}
-                aria-label={`Rafael SFDC - ${lang === "pt" ? "Início" : "Home"}`}
+                aria-label={`Rafael - ${lang === "pt" ? "Início" : "Home"}`}
                 className="flex items-center space-x-2.5 focus:outline-none group"
               >
                 <img
@@ -131,7 +131,7 @@ export const HeroHeader = ({ lang = "pt", isSubpage = false, alternateUrl }: Hea
                   className="h-6 w-auto shrink-0 group-hover:scale-105 transition-transform"
                 />
                 <span className="font-semibold text-base sm:text-lg tracking-tight text-foreground">
-                  Rafael SFDC
+                  Rafael
                 </span>
               </a>
 
