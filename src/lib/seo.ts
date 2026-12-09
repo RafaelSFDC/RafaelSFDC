@@ -170,13 +170,6 @@ export function buildProjectPageGraph({
     ],
   };
 
-  const featureList =
-    kind === "project" && project
-      ? project.caseStudy
-        ? project.caseStudy.capabilities.flatMap((c) => c.items)
-        : project.features
-      : undefined;
-
   const softwareNode =
     kind === "edgekit"
       ? {
@@ -193,11 +186,10 @@ export function buildProjectPageGraph({
         }
       : kind === "diorama"
         ? {
-            "@type": "SoftwareApplication",
+            "@type": "CreativeWork",
             "@id": softwareId,
             name: "Diorama",
-            applicationCategory: "DesktopApplication",
-            operatingSystem: "Windows 10, Windows 11",
+            genre: "DesktopApplication",
             inLanguage,
             description: pageDescription,
             url: lang === "en" ? "https://diorama.rafaelsfcarvalho.com/en" : "https://diorama.rafaelsfcarvalho.com/",
@@ -207,19 +199,16 @@ export function buildProjectPageGraph({
             author,
           }
         : {
-          "@type": "SoftwareApplication",
+          "@type": "CreativeWork",
           "@id": softwareId,
           name: project!.title,
-          applicationCategory: project!.category,
-          operatingSystem: project!.operatingSystem || "Web",
+          genre: project!.category,
           inLanguage,
           description: project!.longDescription || project!.description,
           url: project!.demoUrl || canonicalUrl,
-          ...(project!.storeUrl ? { downloadUrl: project!.storeUrl } : {}),
           mainEntityOfPage: canonicalUrl,
           image: projectImageUrl,
           keywords: project!.technologies.map((t) => t.name).join(", "),
-          ...(featureList && featureList.length > 0 ? { featureList } : {}),
           author,
         };
 

@@ -285,7 +285,7 @@ export const translations: Record<Locale, Translations> = {
       archive: "Arquivo",
     },
     meta: {
-      title: "Rafael SFDC | Engenheiro Full-Stack, Cloudflare Edge, SaaS & Tauri",
+      title: "Rafael SFDC | Engenheiro Full-Stack & Cloudflare Edge",
       description:
         "Engenheiro Full-Stack especializado em TanStack Start, React 19, TypeScript, Cloudflare Edge (Workers, D1, R2, Durable Objects), Tauri/Rust e SEO técnico.",
       jobTitle: "Full-Stack & Edge Systems Engineer",
@@ -462,7 +462,7 @@ export const translations: Record<Locale, Translations> = {
       archive: "Archive",
     },
     meta: {
-      title: "Rafael SFDC | Full-Stack & Edge Systems Engineer (Cloudflare, React, Rust)",
+      title: "Rafael SFDC | Full-Stack & Cloudflare Edge Engineer",
       description:
         "Full-Stack & Edge Systems Engineer specializing in TanStack Start, React 19, TypeScript, Cloudflare Edge (Workers, D1, R2, Durable Objects), Tauri/Rust, and technical SEO.",
       jobTitle: "Full-Stack & Edge Systems Engineer",

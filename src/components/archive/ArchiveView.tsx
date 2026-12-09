@@ -6,7 +6,8 @@ import { getProjects } from "@/data/projects";
 import { getSites } from "@/data/sites";
 import { sistemas } from "@/data/sistemas";
 import type { Locale } from "@/i18n/translations";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { ExternalLink } from "@/components/ui/sprite-icon";
 
 interface ArchiveViewProps {
   lang: Locale;
@@ -169,8 +170,8 @@ export default function ArchiveView({ lang, alternateUrl }: ArchiveViewProps) {
               </thead>
               <tbody className="divide-y divide-white/10 text-sm">
                 {rows.map((row) => (
-                  <tr key={row.title} className="hover:bg-white/[0.02] transition-colors">
-                    <td className="px-5 py-4 font-mono text-xs text-on-surface-variant whitespace-nowrap">
+                  <tr key={row.title} className="ui-arch-row">
+                    <td className="ui-arch-cell">
                       {row.year}
                     </td>
                     <td className="px-5 py-4">
@@ -179,7 +180,7 @@ export default function ArchiveView({ lang, alternateUrl }: ArchiveViewProps) {
                         {row.context}
                       </div>
                     </td>
-                    <td className="px-5 py-4 font-mono text-xs text-on-surface-variant whitespace-nowrap">
+                    <td className="ui-arch-cell">
                       {row.category}
                     </td>
                     <td className="px-5 py-4 hidden lg:table-cell">
@@ -187,7 +188,7 @@ export default function ArchiveView({ lang, alternateUrl }: ArchiveViewProps) {
                         {row.stack.map((tech) => (
                           <span
                             key={tech}
-                            className="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-on-surface"
+                            className="ui-chip"
                           >
                             {tech}
                           </span>
@@ -199,7 +200,7 @@ export default function ArchiveView({ lang, alternateUrl }: ArchiveViewProps) {
                         href={row.href}
                         target={row.external ? "_blank" : undefined}
                         rel={row.external ? "noopener noreferrer" : undefined}
-                        className="inline-flex items-center gap-1 text-xs font-mono text-surface-tint hover:underline"
+                        className="ui-arch-link"
                       >
                         <span>{row.linkLabel}</span>
                         {row.external && <ExternalLink className="size-3" aria-hidden="true" />}

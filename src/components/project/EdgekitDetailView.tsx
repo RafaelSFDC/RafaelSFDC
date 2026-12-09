@@ -1,5 +1,5 @@
-import type { EdgekitModule } from "@/data/opensource";
-import type { ProjectDetails } from "@/types/project";
+import { getEdgekitModules } from "@/data/opensource";
+import { getProjects } from "@/data/projects";
 import { translations, type Locale } from "@/i18n/translations";
 import HeroHeader from "@/components/header";
 import Footer from "@/components/footer";
@@ -11,22 +11,20 @@ import {
   EDGEKIT_MODULE_COLORS,
   type EdgekitModuleId,
 } from "@/components/ui/edgekit-logo";
-import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
+import { ArrowLeft } from "lucide-react";
+import { ArrowRight, CheckCircle2, ExternalLink, FaGithub } from "@/components/ui/sprite-icon";
 
 interface EdgekitDetailViewProps {
-  modules: EdgekitModule[];
-  otherProjects: ProjectDetails[];
   lang?: Locale;
   alternateUrl: string;
 }
 
 export default function EdgekitDetailView({
-  modules,
-  otherProjects,
   lang = "pt",
   alternateUrl,
 }: EdgekitDetailViewProps) {
+  const modules = getEdgekitModules(lang);
+  const otherProjects = getProjects(lang);
   const t = translations[lang];
   const tp = t.projectPage;
   const to = t.sections.opensource;

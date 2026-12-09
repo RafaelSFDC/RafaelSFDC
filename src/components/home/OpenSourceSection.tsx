@@ -8,9 +8,13 @@ import {
   type EdgekitModuleId,
   EDGEKIT_MODULE_COLORS,
 } from "@/components/ui/edgekit-logo"
-import { ExternalLink, CheckCircle2, ArrowRight, ShieldCheck, Zap, Lock, Eye } from "lucide-react"
-import { FaGithub } from "react-icons/fa"
+import { ShieldCheck, Zap, Lock } from "lucide-react"
 import {
+  ExternalLink,
+  CheckCircle2,
+  ArrowRight,
+  Eye,
+  FaGithub,
   SiCloudflare,
   SiHono,
   SiSqlite,
@@ -20,7 +24,7 @@ import {
   SiJsonwebtokens,
   SiUpstash,
   SiPusher,
-} from "react-icons/si"
+} from "@/components/ui/sprite-icon"
 import { translations, type Locale } from "@/i18n/translations"
 
 interface TechInfo {
@@ -153,17 +157,17 @@ export function OpenSourceSection({ lang = "pt", variant = "default" }: OpenSour
                 key={module.id}
                 type="button"
                 onClick={() => setActiveModuleId(modId)}
-                className={`p-3.5 rounded-lg text-left transition-all border flex items-center gap-3 cursor-pointer ${
+                className={`ui-tab-btn ${
                   isSelected
                     ? "bg-white/10 text-white"
-                    : "bg-white/[0.02] border-white/10 text-on-surface-variant hover:bg-white/[0.05] hover:text-white"
+                    : "ui-tab-inactive"
                 }`}
                 style={{
                   borderColor: isSelected ? modColor : undefined,
                 }}
               >
                 <span
-                  className="size-8 rounded-lg flex items-center justify-center shrink-0 border"
+                  className="ui-app-icon-sm-shrink"
                   style={{
                     backgroundColor: `${modColor}15`,
                     borderColor: `${modColor}30`,
@@ -275,7 +279,7 @@ export function OpenSourceSection({ lang = "pt", variant = "default" }: OpenSour
                       role="img"
                       title={tech}
                       aria-label={tech}
-                      className="size-11 rounded-xl flex items-center justify-center transition-transform duration-200 hover:scale-105 cursor-default border"
+                      className="ui-app-icon-lg"
                       style={{
                         color: brandColor,
                         backgroundColor: `${brandColor}15`,
@@ -310,7 +314,7 @@ export function OpenSourceSection({ lang = "pt", variant = "default" }: OpenSour
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <span
-                    className="size-8 rounded-lg flex items-center justify-center group-hover:scale-105 transition-transform border"
+                    className="ui-app-icon-sm"
                     style={{
                       backgroundColor: `${modColor}15`,
                       borderColor: `${modColor}30`,

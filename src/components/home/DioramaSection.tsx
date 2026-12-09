@@ -14,20 +14,25 @@ import {
   type DioramaAppId,
 } from "@/components/ui/diorama-logo"
 import {
-  ArrowRight,
-  CheckCircle2,
   Clock,
   Cpu,
-  Download,
-  ExternalLink,
-  Eye,
   FileText,
   Globe,
   Monitor,
   ShieldCheck,
   Terminal,
 } from "lucide-react"
-import { SiReact, SiRust, SiSqlite, SiTauri } from "react-icons/si"
+import {
+  ArrowRight,
+  CheckCircle2,
+  Download,
+  ExternalLink,
+  Eye,
+  SiReact,
+  SiRust,
+  SiSqlite,
+  SiTauri,
+} from "@/components/ui/sprite-icon"
 import { translations, type Locale } from "@/i18n/translations"
 
 interface TechInfo {
@@ -148,17 +153,17 @@ export function DioramaSection({ lang = "pt", variant = "default" }: DioramaSect
                 key={app.id}
                 type="button"
                 onClick={() => setActiveAppId(app.id)}
-                className={`p-3.5 rounded-lg text-left transition-all border flex items-center gap-3 cursor-pointer ${
+                className={`ui-tab-btn ${
                   isSelected
                     ? "bg-white/10 text-white"
-                    : "bg-white/[0.02] border-white/10 text-on-surface-variant hover:bg-white/[0.05] hover:text-white"
+                    : "ui-tab-inactive"
                 }`}
                 style={{
                   borderColor: isSelected ? appColor : undefined,
                 }}
               >
                 <span
-                  className="size-8 rounded-lg flex items-center justify-center shrink-0 border"
+                  className="ui-app-icon-sm-shrink"
                   style={{
                     backgroundColor: `${appColor}15`,
                     borderColor: `${appColor}30`,
@@ -312,7 +317,7 @@ export function DioramaSection({ lang = "pt", variant = "default" }: DioramaSect
                         role="img"
                         title={tech}
                         aria-label={tech}
-                        className="size-11 rounded-xl flex items-center justify-center transition-transform duration-200 hover:scale-105 cursor-default border"
+                        className="ui-app-icon-lg"
                         style={{
                           color: brandColor,
                           backgroundColor: `${brandColor}15`,
@@ -343,7 +348,7 @@ export function DioramaSection({ lang = "pt", variant = "default" }: DioramaSect
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <span
-                    className="size-8 rounded-lg flex items-center justify-center group-hover:scale-105 transition-transform border"
+                    className="ui-app-icon-sm"
                     style={{
                       backgroundColor: `${appColor}15`,
                       borderColor: `${appColor}30`,

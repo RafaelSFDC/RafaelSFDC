@@ -149,7 +149,7 @@ export default defineConfig({
     }),
     compress({
       Image: false,
-      HTML: false,
+      SVG: false,
     }),
   ],
   vite: {

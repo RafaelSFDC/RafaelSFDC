@@ -6,15 +6,13 @@ import { Badge } from "@/components/ui/badge";
 import type { Locale } from "@/i18n/translations";
 import {
   ArrowLeft,
-  ArrowRight,
-  CheckCircle2,
-  ChevronDown,
   Clock,
   FileSearch,
   Mail,
   MessageCircle,
   Wrench,
 } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronDown } from "@/components/ui/sprite-icon";
 
 interface AdvisoryViewProps {
   lang: Locale;
@@ -459,7 +457,7 @@ export default function AdvisoryView({ lang, alternateUrl }: AdvisoryViewProps) 
                       {item.stack.map((tech) => (
                         <span
                           key={tech}
-                          className="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-on-surface"
+                          className="ui-chip"
                         >
                           {tech}
                         </span>

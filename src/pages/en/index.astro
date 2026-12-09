@@ -2,9 +2,14 @@
 import Layout from '../../layouts/Layout.astro';
 import HomePage from '../../components/home/HomePage.tsx';
 import { getOptimizedImageMap } from '../../lib/optimized-images';
+import { getProjects } from '../../data/projects';
 
 const imageMap = await getOptimizedImageMap();
+const homeKeys = new Set(getProjects('en').map((p) => p.image).filter(Boolean));
+const homeImageMap = Object.fromEntries(
+  Object.entries(imageMap).filter(([k]) => homeKeys.has(k))
+);
 ---
 <Layout lang="en" canonical="/en" isProfilePage alternateUrls={{ pt: '/', en: '/en' }}>
-  <HomePage client:load lang="en" imageMap={imageMap} />
+  <HomePage client:load lang="en" imageMap={homeImageMap} />
 </Layout>

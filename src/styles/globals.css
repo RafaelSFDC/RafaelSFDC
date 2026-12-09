@@ -408,3 +408,150 @@ html::-webkit-scrollbar-thumb:hover {
     transition-duration: 0.01ms !important;
   }
 }
+
+@layer components {
+  .ui-btn {
+    @apply inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4;
+  }
+  .ui-btn:active:not([aria-haspopup]) {
+    transform: translateY(1px);
+  }
+  .ui-btn-default {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90;
+  }
+  .ui-btn-outline {
+    @apply border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50;
+  }
+  .ui-btn-secondary {
+    @apply bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground;
+  }
+  .ui-btn-ghost {
+    @apply hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50;
+  }
+  .ui-btn-destructive {
+    @apply bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40;
+  }
+  .ui-btn-link {
+    @apply text-primary underline-offset-4 hover:underline;
+  }
+  .ui-btn-size-default {
+    @apply h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2;
+  }
+  .ui-btn-size-xs {
+    @apply h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3;
+  }
+  .ui-btn-size-sm {
+    @apply h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5;
+  }
+  .ui-btn-size-lg {
+    @apply h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2;
+  }
+  .ui-btn-size-xl {
+    @apply h-12 gap-2 px-5 text-base font-semibold has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4 [&_svg:not([class*='size-'])]:size-4;
+  }
+  .ui-btn-size-icon {
+    @apply size-8;
+  }
+  .ui-btn-size-icon-xs {
+    @apply size-6 rounded-[min(var(--radius-md),10px)] [&_svg:not([class*='size-'])]:size-3;
+  }
+  .ui-btn-size-icon-sm {
+    @apply size-7 rounded-[min(var(--radius-md),12px)];
+  }
+  .ui-btn-size-icon-lg {
+    @apply size-9;
+  }
+  .ui-btn-size-icon-xl {
+    @apply size-11;
+  }
+  [data-slot="button-group"] .ui-btn-size-xs,
+  [data-slot="button-group"] .ui-btn-size-sm,
+  [data-slot="button-group"] .ui-btn-size-icon-xs,
+  [data-slot="button-group"] .ui-btn-size-icon-sm {
+    border-radius: var(--radius-lg);
+  }
+
+  .ui-badge {
+    @apply inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3!;
+  }
+  .ui-badge-default {
+    @apply bg-primary text-primary-foreground;
+  }
+  a.ui-badge-default:hover {
+    background-color: color-mix(in oklab, var(--primary) 80%, transparent);
+  }
+  .ui-badge-secondary {
+    @apply bg-secondary text-secondary-foreground;
+  }
+  a.ui-badge-secondary:hover {
+    background-color: color-mix(in oklab, var(--secondary) 80%, transparent);
+  }
+  .ui-badge-destructive {
+    @apply bg-destructive/10 text-destructive focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:focus-visible:ring-destructive/40;
+  }
+  .ui-badge-outline {
+    @apply border-border text-foreground;
+  }
+  a.ui-badge-outline:hover {
+    @apply bg-muted text-muted-foreground;
+  }
+  .ui-badge-ghost {
+    @apply hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50;
+  }
+  .ui-badge-link {
+    @apply text-primary underline-offset-4 hover:underline;
+  }
+
+  .ui-footer-link {
+    @apply text-muted-foreground hover:text-foreground text-sm transition-colors duration-150 inline-flex items-center gap-1.5;
+  }
+  .ui-nav-link {
+    @apply text-sm font-medium text-muted-foreground hover:text-foreground transition-colors;
+  }
+  .ui-mobile-link {
+    @apply flex items-center gap-2.5 p-2.5 rounded-lg hover:bg-white/5 text-foreground text-sm font-medium transition-colors;
+  }
+  .ui-chip {
+    @apply text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-on-surface;
+  }
+  .ui-arch-row {
+    @apply hover:bg-white/[0.02] transition-colors;
+  }
+  .ui-arch-cell {
+    @apply px-5 py-4 font-mono text-xs text-on-surface-variant whitespace-nowrap;
+  }
+  .ui-arch-link {
+    @apply inline-flex items-center gap-1 text-xs font-mono text-surface-tint hover:underline;
+  }
+  .ui-skill-row {
+    @apply flex items-center gap-3 text-on-surface hover:text-white transition-colors;
+  }
+  .ui-skill-icon {
+    @apply size-5 flex items-center justify-center text-surface-tint shrink-0 group-hover:scale-110 transition-transform;
+  }
+  .ui-tab-btn {
+    @apply p-3.5 rounded-lg text-left transition-all border flex items-center gap-3 cursor-pointer;
+  }
+  .ui-app-icon-lg {
+    @apply size-11 rounded-xl flex items-center justify-center transition-transform duration-200 hover:scale-105 cursor-default border;
+  }
+  .ui-app-icon-sm {
+    @apply size-8 rounded-lg flex items-center justify-center group-hover:scale-105 transition-transform border;
+  }
+  .ui-app-icon-sm-shrink {
+    @apply size-8 rounded-lg flex items-center justify-center shrink-0 border;
+  }
+  .ui-tab-inactive {
+    @apply bg-white/[0.02] border-white/10 text-on-surface-variant hover:bg-white/[0.05] hover:text-white;
+  }
+  .ui-skill-text {
+    @apply text-xs md:text-sm font-medium;
+  }
+  .ui-icon-stroke {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}

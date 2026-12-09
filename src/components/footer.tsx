@@ -1,4 +1,4 @@
-import { FaGithub } from "react-icons/fa";
+import { FaGithub } from "@/components/ui/sprite-icon";
 import { translations, type Locale } from "@/i18n/translations";
 
 interface FooterProps {
@@ -32,8 +32,8 @@ export default function Footer({ lang = "pt" }: FooterProps) {
             { href: "/en", label: "Home" },
             { href: advisoryHref, label: t.footer.advisory },
             { href: archiveHref, label: t.footer.archive },
-            { href: "/en/#about", label: "About" },
-            { href: "/en/#contact", label: "Contact" },
+            { href: "/en#about", label: "About" },
+            { href: "/en#contact", label: "Contact" },
           ],
         },
         {
@@ -173,7 +173,7 @@ export default function Footer({ lang = "pt" }: FooterProps) {
                       href={link.href}
                       target={link.external ? "_blank" : undefined}
                       rel={link.external ? "noopener noreferrer" : undefined}
-                      className="text-muted-foreground hover:text-foreground text-sm transition-colors duration-150 inline-flex items-center gap-1.5"
+                      className="ui-footer-link"
                     >
                       <span>{link.label}</span>
                     </a>

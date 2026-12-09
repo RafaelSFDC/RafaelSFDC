@@ -45,7 +45,7 @@ export function EdgekitLogo({
       aria-hidden="true"
       {...props}
     >
-      <use href="#edgekit-logo-symbol" width="540" height="540" />
+      <use href="/logos-sprite.svg#edgekit-logo-symbol" width="540" height="540" />
     </svg>
   )
 }

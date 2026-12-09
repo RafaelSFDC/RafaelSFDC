@@ -1,5 +1,6 @@
 import { useState, useCallback } from "react";
 import type { ProjectCaseStudy, ProjectDetails } from "@/types/project";
+import { getProjects } from "@/data/projects";
 import type { OptimizedImageMap } from "@/lib/optimized-images";
 import { translations, type Locale, type Translations } from "@/i18n/translations";
 import HeroHeader from "@/components/header";
@@ -509,20 +510,21 @@ function LegacyProjectSections({
 }
 
 interface ProjectDetailViewProps {
-  project: ProjectDetails;
-  otherProjects: ProjectDetails[];
+  slug: string;
   lang?: Locale;
   alternateUrl: string;
   imageMap?: OptimizedImageMap;
 }
 
 export default function ProjectDetailView({
-  project,
-  otherProjects,
+  slug,
   lang = "pt",
   alternateUrl,
   imageMap,
 }: ProjectDetailViewProps) {
+  const allProjects = getProjects(lang);
+  const project = allProjects.find((p) => p.id === slug)!;
+  const otherProjects = allProjects.filter((p) => p.id !== slug);
   const t = translations[lang];
   const tp = t.projectPage;
   const homeUrl = lang === "en" ? "/en" : "/";
@@ -634,13 +636,8 @@ export default function ProjectDetailView({
               <Button
                 variant="outline"
                 size="lg"
-                render={
-                  <a
-                    href={getWhatsAppUrl(project.title, lang)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  />
-                }
+                type="button"
+                onClick={() => window.open(getWhatsAppUrl(project.title, lang), "_blank", "noopener,noreferrer")}
               >
                 <MessageCircle className="size-4" /> {tp.talkAboutProject}
               </Button>
@@ -724,13 +721,8 @@ export default function ProjectDetailView({
               )}
               <Button
                 size="lg"
-                render={
-                  <a
-                    href={getWhatsAppUrl(project.title, lang)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  />
-                }
+                type="button"
+                onClick={() => window.open(getWhatsAppUrl(project.title, lang), "_blank", "noopener,noreferrer")}
               >
                 <MessageCircle className="size-4" /> {tp.talkAboutProject}
               </Button>

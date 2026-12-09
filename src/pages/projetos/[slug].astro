@@ -35,10 +35,16 @@ const { kind, project } = Astro.props;
 const lang = 'pt' as const;
 const SITE_URL = getSiteUrl(Astro.site?.toString() ?? import.meta.env.PUBLIC_APP_URL);
 const imageMap = kind === 'project' ? await getOptimizedImageMap() : undefined;
-
-const allProjects = getProjects(lang);
-const edgekitModules = getEdgekitModules(lang);
-const dioramaApps = getDioramaApps(lang);
+const projectImageKeys =
+  kind === 'project' && project
+    ? new Set([project.image, ...(project.images ?? [])].filter(Boolean))
+    : undefined;
+const projectImageMap =
+  imageMap && projectImageKeys
+    ? Object.fromEntries(
+        Object.entries(imageMap).filter(([k]) => projectImageKeys.has(k))
+      )
+    : undefined;
 
 const canonical = `/projetos/${slug}`;
 const alternateUrls = {
@@ -46,12 +52,20 @@ const alternateUrls = {
   en: `/en/projects/${slug}`,
 };
 
+const PT_PROJECT_TITLES: Record<string, string> = {
+  cadenty: 'Cadenty — Gestão de Projetos e Aprovações | Rafael SFDC',
+  kataly: 'Kataly — E-commerce Multi-Tenant e CRM | Rafael SFDC',
+  pedizz: 'Pedizz — Cardápio Digital e Delivery | Rafael SFDC',
+  tiqx: 'Tiqx — Bilheteria Digital e Check-in | Rafael SFDC',
+  vistoriz: 'Vistoriz — Vistoria Fotográfica e PIX | Rafael SFDC',
+  zigno: 'Zigno — Propostas e Assinatura Digital | Rafael SFDC',
+  diorama: 'Diorama — Suíte Desktop Windows (Rust) | Rafael SFDC',
+  edgekit: 'Edgekit — BaaS Open-Source na Edge | Rafael SFDC',
+};
+
 const pageTitle =
-  kind === 'edgekit'
-    ? 'Edgekit — BaaS Serverless Open-Source na Cloudflare Edge | Rafael SFDC'
-    : kind === 'diorama'
-      ? 'Diorama — Suíte Nativa para Windows (Tauri 2 + Rust) | Rafael SFDC'
-      : `${project!.title} — ${project!.tagline || project!.category} | Rafael SFDC`;
+  PT_PROJECT_TITLES[slug] ||
+  `${project!.title} — ${project!.category} | Rafael SFDC`;
 
 const pageDescription =
   kind === 'edgekit'
@@ -65,11 +79,6 @@ const projectImageUrl = new URL(
   kind === 'edgekit' || kind === 'diorama' ? '/og-image.png' : project!.image || '/og-image.png',
   SITE_URL
 ).toString();
-
-const otherProjects =
-  kind === 'edgekit' || kind === 'diorama'
-    ? allProjects
-    : allProjects.filter((p) => p.id !== project!.id);
 
 const datePublished = '2026-11-29';
 const dateModified = '2026-12-06';
@@ -118,27 +127,22 @@ const projectGraph = buildProjectPageGraph({
   {kind === 'edgekit' ? (
     <EdgekitDetailView
       client:load
-      modules={edgekitModules}
-      otherProjects={otherProjects}
       lang={lang}
       alternateUrl={alternateUrls.en}
     />
   ) : kind === 'diorama' ? (
     <DioramaDetailView
       client:load
-      apps={dioramaApps}
-      otherProjects={otherProjects}
       lang={lang}
       alternateUrl={alternateUrls.en}
     />
   ) : (
     <ProjectDetailView
       client:load
-      project={project!}
-      otherProjects={otherProjects}
+      slug={project!.id}
       lang={lang}
       alternateUrl={alternateUrls.en}
-      imageMap={imageMap}
+      imageMap={projectImageMap}
     />
   )}
 </Layout>

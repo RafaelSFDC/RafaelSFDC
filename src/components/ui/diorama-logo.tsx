@@ -44,7 +44,7 @@ export function DioramaLogo({
       aria-hidden="true"
       {...props}
     >
-      <use href="#diorama-logo-symbol" width="1200" height="1200" />
+      <use href="/logos-sprite.svg#diorama-logo-symbol" width="1200" height="1200" />
     </svg>
   );
 }

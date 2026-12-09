@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { X, ArrowRight } from "lucide-react";
-import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { X } from "lucide-react";
+import { ArrowRight, FaGithub, FaLinkedinIn } from "@/components/ui/sprite-icon";
 import { translations, type Locale } from "@/i18n/translations";
 import { cn } from "@/lib/utils";
 
@@ -165,7 +165,7 @@ export const HeroHeader = ({ lang = "pt", isSubpage = false, alternateUrl }: Hea
                   <a
                     key={item.name}
                     href={item.href}
-                    className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                    className="ui-nav-link"
                   >
                     {item.name}
                   </a>
@@ -187,7 +187,7 @@ export const HeroHeader = ({ lang = "pt", isSubpage = false, alternateUrl }: Hea
                     key={item.name}
                     href={item.href}
                     onClick={() => setMenuState(false)}
-                    className="flex items-center gap-2.5 p-2.5 rounded-lg hover:bg-white/5 text-foreground text-sm font-medium transition-colors"
+                    className="ui-mobile-link"
                   >
                     {item.name}
                   </a>

@@ -9,8 +9,6 @@ import Footer from "@/components/footer"
 import DownloadResume from "@/components/download-resume"
 import { translations, type Locale } from "@/i18n/translations"
 import {
-  ExternalLink,
-  Eye,
   Mail,
   Zap,
   ShieldCheck,
@@ -19,14 +17,16 @@ import {
   TestTube2,
   Activity,
   CreditCard,
-  ArrowRight,
   Copy,
   Check,
   Briefcase,
   Terminal,
-  Download,
 } from "lucide-react"
 import {
+  ExternalLink,
+  Eye,
+  ArrowRight,
+  Download,
   SiReact,
   SiReactquery,
   SiTypescript,
@@ -47,8 +47,9 @@ import {
   SiGooglegemini,
   SiWebrtc,
   SiWhatsapp,
-} from "react-icons/si"
-import { FaGithub, FaLinkedinIn } from "react-icons/fa"
+  FaGithub,
+  FaLinkedinIn,
+} from "@/components/ui/sprite-icon"
 import { DioramaSection } from "@/components/home/DioramaSection"
 import { OpenSourceSection } from "@/components/home/OpenSourceSection"
 import type { ProjectDetails } from "@/types/project"
@@ -275,12 +276,12 @@ export default function Home({ lang = "pt", imageMap }: HomePageProps) {
                       return (
                         <li
                           key={skill.name}
-                          className="flex items-center gap-3 text-on-surface hover:text-white transition-colors group"
+                          className="ui-skill-row group"
                         >
-                          <span className="size-5 flex items-center justify-center text-surface-tint shrink-0 group-hover:scale-110 transition-transform">
+                          <span className="ui-skill-icon">
                             <Icon className="size-4" aria-hidden="true" />
                           </span>
-                          <span className="text-xs md:text-sm font-medium">{skill.name}</span>
+                          <span className="ui-skill-text">{skill.name}</span>
                         </li>
                       )
                     })}

@@ -188,7 +188,6 @@ export const sistemas: ProjectDetails[] = [
       { name: "Stripe Billing" },
     ],
     contactUrl: "#contato",
-    codeUrl: "https://github.com/RafaelSFDC/lumina",
     targetAudience:
       "Desenvolvedores, editoras de conteúdo, blogs corporativos e criadores de conteúdo que necessitam de uma base de publicação autohospedada, rápida e extensível.",
     features: [

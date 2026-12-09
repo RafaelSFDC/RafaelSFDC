@@ -1,9 +1,9 @@
 import {
   DIORAMA_HUB_URL_EN,
   DIORAMA_HUB_URL_PT,
-  type DioramaApp,
+  getDioramaApps,
 } from "@/data/diorama";
-import type { ProjectDetails } from "@/types/project";
+import { getProjects } from "@/data/projects";
 import { translations, type Locale } from "@/i18n/translations";
 import HeroHeader from "@/components/header";
 import Footer from "@/components/footer";
@@ -16,27 +16,27 @@ import {
 } from "@/components/ui/diorama-logo";
 import {
   ArrowLeft,
-  ArrowRight,
-  CheckCircle2,
   Clock,
-  Download,
-  ExternalLink,
   Globe,
 } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Download,
+  ExternalLink,
+} from "@/components/ui/sprite-icon";
 
 interface DioramaDetailViewProps {
-  apps: DioramaApp[];
-  otherProjects: ProjectDetails[];
   lang?: Locale;
   alternateUrl: string;
 }
 
 export default function DioramaDetailView({
-  apps,
-  otherProjects,
   lang = "pt",
   alternateUrl,
 }: DioramaDetailViewProps) {
+  const apps = getDioramaApps(lang);
+  const otherProjects = getProjects(lang);
   const t = translations[lang];
   const tp = t.projectPage;
   const td = t.sections.diorama;
