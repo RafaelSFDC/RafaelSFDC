@@ -1,0 +1,30 @@
+---
+import type { Locale } from '@/i18n/translations'
+
+interface Props {
+  lang: Locale
+  alternateUrl?: string
+  class?: string
+}
+
+const { lang, alternateUrl, class: className = '' } = Astro.props
+const ptHref = lang === 'pt' ? undefined : alternateUrl || '/'
+const enHref = lang === 'en' ? undefined : alternateUrl || '/en'
+---
+
+<div
+  role="group"
+  aria-label="Language selector"
+  class={`inline-flex items-center gap-0.5 rounded-full border border-white/10 bg-white/5 p-1 text-xs font-semibold backdrop-blur-sm ${className}`}
+>
+  {ptHref ? (
+    <a href={ptHref} hreflang="pt-BR" lang="pt-BR" class="px-2.5 py-1 rounded-full transition-all duration-200 text-muted-foreground hover:text-foreground">PT</a>
+  ) : (
+    <span aria-current="page" class="px-2.5 py-1 rounded-full bg-surface-tint text-background font-bold shadow-sm">PT</span>
+  )}
+  {enHref ? (
+    <a href={enHref} hreflang="en" lang="en" class="px-2.5 py-1 rounded-full transition-all duration-200 text-muted-foreground hover:text-foreground">EN</a>
+  ) : (
+    <span aria-current="page" class="px-2.5 py-1 rounded-full bg-surface-tint text-background font-bold shadow-sm">EN</span>
+  )}
+</div>

@@ -1,6 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import HomePage from '../../components/home/HomePage.tsx';
+import HomePage from '../../components/site/HomePage.astro';
 import { getOptimizedImageMap } from '../../lib/optimized-images';
 import { getProjects } from '../../data/projects';
 
@@ -11,5 +11,5 @@ const homeImageMap = Object.fromEntries(
 );
 ---
 <Layout lang="en" canonical="/en" isProfilePage alternateUrls={{ pt: '/', en: '/en' }}>
-  <HomePage client:load lang="en" imageMap={homeImageMap} />
+  <HomePage lang="en" imageMap={homeImageMap} />
 </Layout>

@@ -1,0 +1,135 @@
+---
+import type { Locale } from '@/i18n/translations'
+import type { OptimizedImageMap } from '@/lib/optimized-images'
+import Icon from './Icon.astro'
+
+interface Props {
+  images: string[]
+  imageAlts?: string[]
+  title: string
+  galleryTitle: string
+  lang: Locale
+  imageMap?: OptimizedImageMap
+}
+
+const { images, imageAlts, title, galleryTitle, lang, imageMap } = Astro.props
+const hasMultiple = images.length > 1
+const prevLabel = lang === 'en' ? 'Previous screenshot' : 'Captura anterior'
+const nextLabel = lang === 'en' ? 'Next screenshot' : 'Próxima captura'
+const selectLabel = (idx: number) =>
+  lang === 'en' ? `Select screenshot ${idx + 1}` : `Selecionar captura ${idx + 1}`
+const pad = (n: number) => String(n).padStart(2, '0')
+---
+
+<section class="space-y-4" data-gallery data-index="0">
+  <div class="flex items-center justify-between gap-4">
+    <h2 class="text-xs font-mono uppercase tracking-wider text-on-surface-variant">{galleryTitle}</h2>
+    {hasMultiple && (
+      <span class="text-xs font-mono text-on-surface-variant" data-gallery-counter>
+        {pad(1)} / {pad(images.length)}
+      </span>
+    )}
+  </div>
+
+  <div class="relative w-full overflow-hidden rounded-xl border border-white/10 bg-black/40" style="aspect-ratio:16/9">
+    <div class="flex h-full transition-transform duration-500 ease-in-out" data-gallery-track style="transform:translateX(-0%)">
+      {images.map((src, i) => {
+        const opt = src ? imageMap?.[src] : undefined
+        return (
+          <div class="relative h-full w-full shrink-0">
+            <img
+              src={opt?.src ?? (src || '/placeholder.svg')}
+              srcset={opt?.srcSet || undefined}
+              sizes={opt ? '(max-width: 1023px) calc(100vw - 2.5rem), 1152px' : undefined}
+              alt={imageAlts?.[i] || `${title} — ${galleryTitle} (${i + 1})`}
+              width={opt?.width}
+              height={opt?.height}
+              loading={i === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              class="h-full w-full object-cover object-top"
+            />
+          </div>
+        )
+      })}
+    </div>
+
+    {hasMultiple && (
+      <>
+        <button
+          type="button"
+          data-gallery-prev
+          aria-label={prevLabel}
+          class="absolute left-3 top-1/2 -translate-y-1/2 size-10 rounded-full bg-black/75 border border-white/15 text-white flex items-center justify-center hover:bg-black/90 transition-colors cursor-pointer"
+        >
+          <Icon name="LucideChevronLeft" class="size-5" />
+        </button>
+        <button
+          type="button"
+          data-gallery-next
+          aria-label={nextLabel}
+          class="absolute right-3 top-1/2 -translate-y-1/2 size-10 rounded-full bg-black/75 border border-white/15 text-white flex items-center justify-center hover:bg-black/90 transition-colors cursor-pointer"
+        >
+          <Icon name="LucideChevronRight" class="size-5" />
+        </button>
+      </>
+    )}
+  </div>
+
+  {hasMultiple && (
+    <div class="flex items-center justify-center gap-2 pt-1">
+      {images.map((_, i) => (
+        <button
+          type="button"
+          data-gallery-dot
+          data-index={i}
+          aria-label={selectLabel(i)}
+          class:list={[
+            'h-2 rounded-full transition-all cursor-pointer',
+            i === 0 ? 'w-8 bg-surface-tint' : 'w-2 bg-white/20 hover:bg-white/40',
+          ]}
+        />
+      ))}
+    </div>
+  )}
+</section>
+
+<script is:inline>
+  (function () {
+    if (window.__projectGalleryBound) return
+    window.__projectGalleryBound = true
+
+    document.addEventListener('click', (event) => {
+      const root = event.target.closest('[data-gallery]')
+      if (!root) return
+      const track = root.querySelector('[data-gallery-track]')
+      if (!track) return
+      const count = track.children.length
+      if (!count) return
+
+      let current = Number(root.dataset.index || 0)
+      if (event.target.closest('[data-gallery-prev]')) {
+        current = (current - 1 + count) % count
+      } else if (event.target.closest('[data-gallery-next]')) {
+        current = (current + 1) % count
+      } else {
+        const dot = event.target.closest('[data-gallery-dot]')
+        if (!dot) return
+        current = Number(dot.dataset.index)
+      }
+
+      root.dataset.index = String(current)
+      track.style.transform = `translateX(-${current * 100}%)`
+
+      const pad = (n) => String(n).padStart(2, '0')
+      const counter = root.querySelector('[data-gallery-counter]')
+      if (counter) counter.textContent = `${pad(current + 1)} / ${pad(count)}`
+
+      root.querySelectorAll('[data-gallery-dot]').forEach((dot, i) => {
+        dot.className =
+          i === current
+            ? 'h-2 rounded-full transition-all cursor-pointer w-8 bg-surface-tint'
+            : 'h-2 rounded-full transition-all cursor-pointer w-2 bg-white/20 hover:bg-white/40'
+      })
+    })
+  })()
+</script>

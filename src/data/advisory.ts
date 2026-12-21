@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/translations";
 
-export interface AdvisoryFormatSeo {
+export interface AdvisoryFormat {
   id: "diagnostic" | "audit" | "sprint";
   tag: string;
   title: string;
@@ -8,25 +8,76 @@ export interface AdvisoryFormatSeo {
   deliverables: readonly string[];
 }
 
-export interface AdvisoryFaqSeo {
+export interface AdvisoryFaq {
   q: string;
   a: string;
 }
 
-export interface AdvisorySeoLocaleData {
+export interface AdvisoryDelivery {
+  client: string;
+  period: string;
+  role: string;
+  summary: string;
+  stack: readonly string[];
+  href?: string;
+  ctaLabel?: string;
+}
+
+export interface AdvisoryLocaleData {
+  // SEO / structured data
   serviceName: string;
   serviceDescription: string;
   serviceType: string;
-  formats: readonly AdvisoryFormatSeo[];
-  faqs: readonly AdvisoryFaqSeo[];
+  // Page content
+  breadcrumbHome: string;
+  breadcrumbCurrent: string;
+  badge: string;
+  h1: string;
+  lead: string;
+  primaryCta: string;
+  mailtoSubject: string;
+  secondaryCta: string;
+  backHome: string;
+  formatsTitle: string;
+  formatsSubtitle: string;
+  formats: readonly AdvisoryFormat[];
+  howIWorkTitle: string;
+  howIWorkItems: readonly { title: string; body: string }[];
+  clientsTitle: string;
+  clientsSubtitle: string;
+  deliveries: readonly AdvisoryDelivery[];
+  archiveLinkLabel: string;
+  faqsTitle: string;
+  faqs: readonly AdvisoryFaq[];
+  ctaTitle: string;
+  ctaBody: string;
 }
 
-export const ADVISORY_SEO_DATA: Record<Locale, AdvisorySeoLocaleData> = {
+/** Icon (sprite id) shown per engagement format. */
+export const ADVISORY_FORMAT_ICONS: Record<AdvisoryFormat["id"], string> = {
+  diagnostic: "LucideClock",
+  audit: "LucideFileSearch",
+  sprint: "LucideWrench",
+};
+
+export const ADVISORY_CONTENT: Record<Locale, AdvisoryLocaleData> = {
   pt: {
     serviceName: "Consultoria e Auditorias Técnicas em Cloudflare Edge, Performance e SaaS",
     serviceDescription:
       "Diagnóstico técnico de 90 minutos, auditoria de Core Web Vitals e SEO técnico e sprints de implementação hands-on em Cloudflare Edge, TanStack Start e React 19.",
     serviceType: "Consultoria de Engenharia de Software e Auditoria Técnica",
+    breadcrumbHome: "Início",
+    breadcrumbCurrent: "Serviços",
+    badge: "Serviços & Auditorias Técnicas",
+    h1: "Serviços de Engenharia: Cloudflare Edge, Performance e Sistemas sob Demanda",
+    lead: "Ajudo times de engenharia e fundadores B2B a eliminar gargalos na Cloudflare Edge, destravar Core Web Vitals (LCP, INP, CLS), estruturar SEO técnico bilíngue e acelerar arquiteturas SaaS multi-tenant — com escopo fechado e execução hands-on.",
+    primaryCta: "Solicitar Diagnóstico por E-mail",
+    mailtoSubject: "Serviços Técnicos — Diagnóstico / Auditoria",
+    secondaryCta: "Conversar no WhatsApp",
+    backHome: "Voltar ao Portfólio",
+    formatsTitle: "Formatos de Engajamento",
+    formatsSubtitle:
+      "Três modelos objetivos para resolver gargalos arquiteturais sem burocracia de agência.",
     formats: [
       {
         id: "diagnostic",
@@ -65,6 +116,54 @@ export const ADVISORY_SEO_DATA: Record<Locale, AdvisorySeoLocaleData> = {
         ],
       },
     ],
+    howIWorkTitle: "Como Funciona na Prática",
+    howIWorkItems: [
+      {
+        title: "Código no seu repositório desde o dia 1",
+        body: "Zero dependência de fornecedor: todo código, ADR e teste nasce diretamente no GitHub da sua empresa.",
+      },
+      {
+        title: "Escopo previsível e comunicação assíncrona",
+        body: "Marcos claros, updates objetivos em texto/Loom e disponibilidade em horário comercial (Brasil UTC-3, sobreposição US/EU).",
+      },
+      {
+        title: "NDA e confidencialidade nativos",
+        body: "Atuação sob acordo de confidencialidade para codebases proprietárias e auditorias de infraestrutura.",
+      },
+    ],
+    clientsTitle: "Entregas Alinhadas à Stack",
+    clientsSubtitle:
+      "Sistemas corporativos em React/Next.js e arquiteturas na Cloudflare Edge entregues com foco em performance, RBAC e confiabilidade.",
+    deliveries: [
+      {
+        client: "Alucamp Máquinas",
+        period: "Fev – Mar 2024",
+        role: "CRM & Painel Operacional (Next.js)",
+        summary:
+          "Painel operacional e CRM completo em Next.js e TypeScript centralizando catálogo de máquinas, clientes corporativos, geração de orçamentos, autenticação RBAC e relatórios analíticos.",
+        stack: ["Next.js", "TypeScript", "RBAC"],
+      },
+      {
+        client: "Rede Trade",
+        period: "Ago 2023 – Jan 2024",
+        role: "Refatoração de Dashboard (React.js)",
+        summary:
+          "Refatoração e expansão de módulos de dashboard corporativo em React.js e TypeScript, reduzindo gargalos de renderização e integrando APIs REST de fluxos críticos.",
+        stack: ["React.js", "TypeScript", "REST APIs"],
+      },
+      {
+        client: "Kataly & Edgekit",
+        period: "2026 · Produção & Open-Source",
+        role: "Cloudflare Edge & SaaS Multi-Tenant",
+        summary:
+          "SaaS multi-workspace (53 tabelas D1, 2 Durable Objects, 300 testes Vitest + Playwright) e suíte open-source modular na borda com custo zero em idle.",
+        stack: ["Cloudflare Workers", "D1 SQLite", "TanStack Start"],
+        href: "/projetos/kataly",
+        ctaLabel: "Ver Case Kataly",
+      },
+    ],
+    archiveLinkLabel: "Ver arquivo completo (inclui sites WordPress & legado)",
+    faqsTitle: "Perguntas Frequentes",
     faqs: [
       {
         q: "Vocês trabalham sob NDA e diretamente no nosso repositório?",
@@ -83,12 +182,27 @@ export const ADVISORY_SEO_DATA: Record<Locale, AdvisorySeoLocaleData> = {
         a: "React 19, TypeScript, TanStack Start/Router/Query, Astro, Next.js, Cloudflare Workers/D1/R2/Durable Objects, Drizzle ORM, Better Auth, Tauri/Rust e SEO técnico.",
       },
     ],
+    ctaTitle: "Quer destravar um gargalo de arquitetura ou performance?",
+    ctaBody:
+      "Envie um resumo breve da stack, do contexto atual e do objetivo. Respondo em até 1 dia útil.",
   },
   en: {
     serviceName: "Cloudflare Edge, Web Performance & Multi-Tenant SaaS Advisory",
     serviceDescription:
       "90-minute technical diagnostics, Core Web Vitals & technical SEO audits, and hands-on implementation sprints for Cloudflare Edge, TanStack Start, and React 19.",
     serviceType: "Software Engineering Advisory & Technical Audit",
+    breadcrumbHome: "Home",
+    breadcrumbCurrent: "Advisory",
+    badge: "Advisory & Technical Audits",
+    h1: "Cloudflare Edge, Web Performance & Multi-Tenant SaaS Advisory",
+    lead: "I help engineering teams and B2B SaaS founders eliminate Cloudflare Edge bottlenecks, hit Core Web Vitals (LCP, INP, CLS), fix bilingual technical SEO architecture, and ship multi-tenant systems — through fixed-scope audits and hands-on sprints.",
+    primaryCta: "Request Diagnostic via Email",
+    mailtoSubject: "Technical Advisory — Diagnostic / Audit",
+    secondaryCta: "Chat on WhatsApp",
+    backHome: "Back to Portfolio",
+    formatsTitle: "Engagement Formats",
+    formatsSubtitle:
+      "Three fixed-scope formats built to resolve expensive architectural bottlenecks without agency overhead.",
     formats: [
       {
         id: "diagnostic",
@@ -127,6 +241,54 @@ export const ADVISORY_SEO_DATA: Record<Locale, AdvisorySeoLocaleData> = {
         ],
       },
     ],
+    howIWorkTitle: "How We Work Together",
+    howIWorkItems: [
+      {
+        title: "Code lives in your repository from day one",
+        body: "Zero vendor lock-in: all code, ADRs, and automated tests are committed directly to your organization's GitHub.",
+      },
+      {
+        title: "Predictable scope & async communication",
+        body: "Clear milestones, concise written/Loom updates, and daily working-hours overlap with US Eastern/Pacific and European teams (Brazil UTC-3).",
+      },
+      {
+        title: "NDA-ready by default",
+        body: "Standard confidentiality coverage for proprietary codebases, production telemetry, and infrastructure audits.",
+      },
+    ],
+    clientsTitle: "Stack-Aligned Engineering Deliveries",
+    clientsSubtitle:
+      "Corporate React/Next.js systems and Cloudflare Edge architectures shipped with focus on performance, RBAC, and reliability.",
+    deliveries: [
+      {
+        client: "Alucamp Máquinas",
+        period: "Feb – Mar 2024",
+        role: "CRM & Operational Dashboard (Next.js)",
+        summary:
+          "Full operational dashboard and CRM in Next.js and TypeScript centralizing equipment catalog, corporate clients, quoting workflows, role-based access control (RBAC), and analytics.",
+        stack: ["Next.js", "TypeScript", "RBAC"],
+      },
+      {
+        client: "Rede Trade",
+        period: "Aug 2023 – Jan 2024",
+        role: "Dashboard Refactoring (React.js)",
+        summary:
+          "Refactored and expanded corporate dashboard modules in React.js and TypeScript, eliminating rendering bottlenecks and integrating critical REST APIs.",
+        stack: ["React.js", "TypeScript", "REST APIs"],
+      },
+      {
+        client: "Kataly & Edgekit",
+        period: "2026 · Production & Open-Source",
+        role: "Cloudflare Edge & Multi-Tenant SaaS",
+        summary:
+          "Multi-workspace SaaS (53 D1 tables, 2 Durable Objects, 300 Vitest + Playwright specs) and modular open-source edge BaaS suite with zero idle compute cost.",
+        stack: ["Cloudflare Workers", "D1 SQLite", "TanStack Start"],
+        href: "/en/projects/kataly",
+        ctaLabel: "Read Kataly Case Study",
+      },
+    ],
+    archiveLinkLabel: "View complete archive (includes WordPress & legacy sites)",
+    faqsTitle: "Frequently Asked Questions",
     faqs: [
       {
         q: "Do you work under NDA and directly inside our repository?",
@@ -145,5 +307,8 @@ export const ADVISORY_SEO_DATA: Record<Locale, AdvisorySeoLocaleData> = {
         a: "React 19, TypeScript, TanStack Start/Router/Query, Astro, Next.js, Cloudflare Workers/D1/R2/Durable Objects, Drizzle ORM, Better Auth, Tauri/Rust, and technical SEO.",
       },
     ],
+    ctaTitle: "Need to unblock an edge or performance bottleneck?",
+    ctaBody:
+      "Send a short note with your stack, current bottleneck, and timeline. I reply within 1 business day.",
   },
 };

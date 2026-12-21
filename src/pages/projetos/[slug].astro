@@ -1,8 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import ProjectDetailView from '../../components/project/ProjectDetailView.tsx';
-import EdgekitDetailView from '../../components/project/EdgekitDetailView.tsx';
-import DioramaDetailView from '../../components/project/DioramaDetailView.tsx';
+import ProjectDetailPage from '../../components/site/ProjectDetailPage.astro';
+import EdgekitDetailPage from '../../components/site/EdgekitDetailPage.astro';
+import DioramaDetailPage from '../../components/site/DioramaDetailPage.astro';
 import { getProjects } from '../../data/projects';
 import { getEdgekitModules } from '../../data/opensource';
 import { getDioramaApps } from '../../data/diorama';
@@ -125,20 +125,17 @@ const projectGraph = buildProjectPageGraph({
   </Fragment>
 
   {kind === 'edgekit' ? (
-    <EdgekitDetailView
-      client:load
+    <EdgekitDetailPage
       lang={lang}
       alternateUrl={alternateUrls.en}
     />
   ) : kind === 'diorama' ? (
-    <DioramaDetailView
-      client:load
+    <DioramaDetailPage
       lang={lang}
       alternateUrl={alternateUrls.en}
     />
   ) : (
-    <ProjectDetailView
-      client:load
+    <ProjectDetailPage
       slug={project!.id}
       lang={lang}
       alternateUrl={alternateUrls.en}

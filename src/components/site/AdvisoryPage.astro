@@ -1,0 +1,191 @@
+---
+import type { Locale } from '@/i18n/translations'
+import { ADVISORY_CONTENT, ADVISORY_FORMAT_ICONS } from '@/data/advisory'
+import Header from './Header.astro'
+import Footer from './Footer.astro'
+import Section from './Section.astro'
+import Icon from './Icon.astro'
+
+interface Props {
+  lang: Locale
+  alternateUrl: string
+}
+
+const { lang, alternateUrl } = Astro.props
+const c = ADVISORY_CONTENT[lang]
+const homeUrl = lang === 'en' ? '/en' : '/'
+const archiveUrl = lang === 'en' ? '/en/archive' : '/arquivo'
+const mailtoHref = `mailto:rafaelsfcarvalho@outlook.com?subject=${encodeURIComponent(c.mailtoSubject)}`
+---
+
+<div class="min-h-screen bg-background text-on-surface overflow-x-hidden selection:bg-surface-tint/30">
+  <Header lang={lang} isSubpage alternateUrl={alternateUrl} />
+
+  <main class="relative flex flex-col pt-16">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[900px] glow-bg -z-10 pointer-events-none"></div>
+
+    {/* Breadcrumb & Header */}
+    <Section variant="default" spacing="compact" class="pt-12 md:pt-16" containerClass="space-y-10">
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-on-surface-variant">
+        <a href={homeUrl} class="hover:text-foreground transition-colors">{c.breadcrumbHome}</a>
+        <span>/</span>
+        <span class="text-foreground font-medium">{c.breadcrumbCurrent}</span>
+      </nav>
+
+      <header class="space-y-6 max-w-4xl">
+        <span class="ui-badge ui-badge-outline rounded-full bg-surface-tint/10 border-surface-tint/30 text-surface-tint px-3 py-1 text-xs uppercase tracking-wider">
+          {c.badge}
+        </span>
+        <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white text-balance">
+          {c.h1}
+        </h1>
+        <p class="text-base sm:text-lg text-on-surface-variant leading-relaxed">{c.lead}</p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href={mailtoHref} class="ui-btn ui-btn-default ui-btn-size-lg group/button">
+            <Icon name="LucideMail" class="size-4" />
+            {c.primaryCta}
+          </a>
+          <a
+            href="https://api.whatsapp.com/send?phone=5521979674045&text=Ol%C3%A1%20Rafael!%20Gostaria%20de%20conversar%20sobre%20consultoria%20t%C3%A9cnica."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ui-btn ui-btn-outline ui-btn-size-lg group/button"
+          >
+            <Icon name="LucideMessageCircle" class="size-4" />
+            {c.secondaryCta}
+          </a>
+          <a href={homeUrl} class="ui-btn ui-btn-ghost ui-btn-size-lg group/button">
+            <Icon name="LucideArrowLeft" class="size-4" />
+            {c.backHome}
+          </a>
+        </div>
+      </header>
+    </Section>
+
+    {/* Engagement Formats */}
+    <Section variant="muted" spacing="compact" aria-labelledby="formats-heading" containerClass="space-y-6">
+      <div class="space-y-2 max-w-2xl">
+        <h2 id="formats-heading" class="font-headline-md text-2xl md:text-3xl font-bold text-white">{c.formatsTitle}</h2>
+        <p class="text-sm sm:text-base text-on-surface-variant">{c.formatsSubtitle}</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+        {c.formats.map((format) => (
+          <article class="glass-card rounded-xl p-6 md:p-8 border border-white/10 flex flex-col justify-between gap-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-3">
+                <span class="size-10 rounded-lg bg-surface-tint/10 border border-surface-tint/25 flex items-center justify-center text-surface-tint">
+                  <Icon name={ADVISORY_FORMAT_ICONS[format.id]} class="size-5" />
+                </span>
+                <span class="text-[11px] font-mono uppercase tracking-wider text-surface-tint px-2.5 py-1 rounded-full bg-white/5 border border-white/10">
+                  {format.tag}
+                </span>
+              </div>
+              <h3 class="font-bold text-xl text-white">{format.title}</h3>
+              <p class="text-sm text-on-surface-variant leading-relaxed">{format.description}</p>
+            </div>
+
+            <ul class="space-y-2.5 pt-4 border-t border-white/10">
+              {format.deliverables.map((item) => (
+                <li class="flex items-start gap-2.5 text-sm text-on-surface">
+                  <Icon name="LucideCheckCircle2" class="size-4 text-surface-tint shrink-0 mt-0.5" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </Section>
+
+    {/* How I Work */}
+    <Section variant="default" spacing="compact" aria-labelledby="how-heading" containerClass="space-y-6">
+      <h2 id="how-heading" class="font-headline-md text-2xl font-bold text-white">{c.howIWorkTitle}</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+        {c.howIWorkItems.map((item) => (
+          <div class="glass-card rounded-xl p-6 border border-white/10 border-l-2 border-l-surface-tint space-y-2">
+            <h3 class="font-bold text-base text-white">{item.title}</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">{item.body}</p>
+          </div>
+        ))}
+      </div>
+    </Section>
+
+    {/* Selected Client Work */}
+    <Section variant="muted" spacing="compact" aria-labelledby="clients-heading" containerClass="space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-2 max-w-2xl">
+          <h2 id="clients-heading" class="font-headline-md text-2xl md:text-3xl font-bold text-white">{c.clientsTitle}</h2>
+          <p class="text-sm sm:text-base text-on-surface-variant">{c.clientsSubtitle}</p>
+        </div>
+        <a href={archiveUrl} class="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-surface-tint hover:underline shrink-0">
+          {c.archiveLinkLabel} <Icon name="LucideArrowRight" class="size-3.5" />
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+        {c.deliveries.map((item) => (
+          <article class="glass-card rounded-xl p-6 md:p-7 border border-white/10 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2 text-xs font-mono">
+                <span class="text-surface-tint">{item.period}</span>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-white">{item.client}</h3>
+                <p class="text-xs font-medium text-on-surface mt-0.5">{item.role}</p>
+              </div>
+              <p class="text-sm text-on-surface-variant leading-relaxed">{item.summary}</p>
+            </div>
+
+            <div class="space-y-4 pt-4 border-t border-white/10">
+              <div class="flex flex-wrap gap-1.5">
+                {item.stack.map((tech) => (
+                  <span class="ui-chip">{tech}</span>
+                ))}
+              </div>
+              {item.href && (
+                <a href={item.href} class="inline-flex items-center gap-1.5 text-xs font-mono text-surface-tint hover:underline">
+                  {item.ctaLabel} <Icon name="LucideArrowRight" class="size-3.5" />
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </Section>
+
+    {/* FAQs */}
+    <Section variant="default" spacing="compact" aria-labelledby="faq-heading" containerClass="space-y-6">
+      <h2 id="faq-heading" class="font-headline-md text-2xl font-bold text-white">{c.faqsTitle}</h2>
+      <div class="space-y-3">
+        {c.faqs.map((faq) => (
+          <details class="glass-card rounded-xl border border-white/10 group">
+            <summary class="flex items-center justify-between gap-4 p-5 cursor-pointer list-none font-semibold text-white">
+              <span>{faq.q}</span>
+              <Icon name="LucideChevronDown" class="size-4 text-surface-tint shrink-0 transition-transform group-open:rotate-180" />
+            </summary>
+            <div class="px-5 pb-5 text-sm text-on-surface-variant leading-relaxed border-t border-white/10 pt-4">{faq.a}</div>
+          </details>
+        ))}
+      </div>
+    </Section>
+
+    {/* CTA */}
+    <Section variant="muted" spacing="compact" class="border-b-0">
+      <div class="glass-card rounded-xl p-8 md:p-12 border border-white/10 text-center space-y-6">
+        <div class="space-y-3 max-w-2xl mx-auto">
+          <h2 class="font-headline-md text-2xl md:text-3xl font-bold text-white">{c.ctaTitle}</h2>
+          <p class="text-on-surface-variant">{c.ctaBody}</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3">
+          <a href={mailtoHref} class="ui-btn ui-btn-default ui-btn-size-lg group/button">
+            <Icon name="LucideMail" class="size-4" />
+            rafaelsfcarvalho@outlook.com
+          </a>
+        </div>
+      </div>
+    </Section>
+  </main>
+
+  <Footer lang={lang} />
+</div>

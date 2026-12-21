@@ -1,0 +1,49 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+export type SectionVariant = 'default' | 'muted' | 'card' | 'none'
+export type SectionSpacing = 'default' | 'compact' | 'tight' | 'none'
+
+interface Props extends HTMLAttributes<'section'> {
+  id?: string
+  variant?: SectionVariant
+  spacing?: SectionSpacing
+  class?: string
+  containerClass?: string
+  fluid?: boolean
+}
+
+const variantClasses: Record<SectionVariant, string> = {
+  default: 'bg-background',
+  muted: 'bg-surface-container-lowest border-y border-white/[0.07]',
+  card: 'bg-card/80 border-y border-white/[0.08]',
+  none: '',
+}
+
+const spacingClasses: Record<SectionSpacing, string> = {
+  default: 'py-16 md:py-24',
+  compact: 'py-12 md:py-16',
+  tight: 'py-8 md:py-12',
+  none: 'py-0',
+}
+
+const {
+  id,
+  variant = 'default',
+  spacing = 'default',
+  class: className = '',
+  containerClass = '',
+  fluid = false,
+  ...rest
+} = Astro.props
+---
+
+<section id={id} class:list={['w-full', variantClasses[variant], spacingClasses[spacing], className]} {...rest}>
+  {fluid ? (
+    <slot />
+  ) : (
+    <div class:list={['max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col', containerClass]}>
+      <slot />
+    </div>
+  )}
+</section>

@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ArchiveView from '../components/archive/ArchiveView.tsx';
+import ArchivePage from '../components/site/ArchivePage.astro';
 import { getProjects } from '../data/projects';
 import { buildArchivePageGraph, getSiteUrl, serializeJsonLd } from '../lib/seo';
 
@@ -57,5 +57,5 @@ const archiveGraph = buildArchivePageGraph({
   <Fragment slot="head">
     <script type="application/ld+json" set:html={serializeJsonLd(archiveGraph)} />
   </Fragment>
-  <ArchiveView client:load lang="pt" alternateUrl={alternateUrls.en} />
+  <ArchivePage lang="pt" alternateUrl={alternateUrls.en} />
 </Layout>

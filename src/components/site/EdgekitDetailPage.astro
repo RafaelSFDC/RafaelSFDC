@@ -1,0 +1,216 @@
+---
+import type { Locale } from '@/i18n/translations'
+import { translations } from '@/i18n/translations'
+import { getEdgekitModules } from '@/data/opensource'
+import { getProjects } from '@/data/projects'
+import { EDGEKIT_MODULE_COLORS, type EdgekitModuleId } from '@/components/ui/edgekit-logo'
+import Header from './Header.astro'
+import Footer from './Footer.astro'
+import Section from './Section.astro'
+import Icon from './Icon.astro'
+import EdgekitLogo from './EdgekitLogo.astro'
+
+interface Props {
+  lang?: Locale
+  alternateUrl: string
+}
+
+const { lang = 'pt', alternateUrl } = Astro.props
+const modules = getEdgekitModules(lang)
+const otherProjects = getProjects(lang)
+const t = translations[lang]
+const tp = t.projectPage
+const to = t.sections.opensource
+const homeUrl = lang === 'en' ? '/en' : '/'
+const opensourceSectionUrl = lang === 'en' ? '/en#opensource' : '/#opensource'
+const projectBasePath = lang === 'en' ? '/en/projects' : '/projetos'
+---
+
+<div class="min-h-screen bg-background text-on-surface overflow-x-hidden selection:bg-surface-tint/30">
+  <Header lang={lang} isSubpage alternateUrl={alternateUrl} />
+
+  <main class="relative flex flex-col pt-16">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[900px] glow-bg -z-10 pointer-events-none"></div>
+
+    <Section variant="default" spacing="compact" class="pt-12 md:pt-16" containerClass="space-y-10">
+      {/* Breadcrumb */}
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-on-surface-variant">
+        <a href={homeUrl} class="hover:text-foreground transition-colors">{tp.homeBreadcrumb}</a>
+        <span>/</span>
+        <a href={opensourceSectionUrl} class="hover:text-foreground transition-colors">{tp.opensourceBreadcrumb}</a>
+        <span>/</span>
+        <span class="text-foreground font-medium">Edgekit</span>
+      </nav>
+
+      {/* Hero */}
+      <header class="space-y-6">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="size-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center">
+            <EdgekitLogo size={24} color={EDGEKIT_MODULE_COLORS.platform} />
+          </span>
+          <span class="ui-badge ui-badge-outline rounded-full bg-surface-tint/10 border-surface-tint/30 text-surface-tint px-3 py-1 text-xs uppercase tracking-wider">
+            Open-Source & Cloudflare Edge
+          </span>
+          <time datetime="2026-11-30" class="text-xs font-mono text-on-surface-variant">
+            {lang === 'en' ? 'Updated 2026-11-30' : 'Atualizado em 2026-11-30'}
+          </time>
+        </div>
+
+        <div class="space-y-4 max-w-4xl">
+          <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">{to.bannerTitle}</h1>
+          <p class="text-base sm:text-lg text-on-surface-variant leading-relaxed">
+            {to.descriptionIntro}<strong class="text-white font-semibold">{to.descriptionEdgekit}</strong>{to.descriptionSuffix}
+          </p>
+          <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed">{to.bannerSubtitle}</p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="https://github.com/RafaelSFDC/Edgekit-Platform" target="_blank" rel="noopener noreferrer" class="ui-btn ui-btn-default ui-btn-size-lg group/button">
+            <Icon name="FaGithub" class="size-4" /> {tp.viewRepository}
+          </a>
+          <a href={opensourceSectionUrl} class="ui-btn ui-btn-ghost ui-btn-size-lg group/button">
+            <Icon name="LucideArrowLeft" class="size-4" /> {tp.backToPortfolio}
+          </a>
+        </div>
+      </header>
+
+      {/* Answer-First Executive Architecture Summary */}
+      <section aria-labelledby="edgekit-summary-heading" class="glass-card rounded-xl p-6 md:p-8 border border-white/10 border-l-2 border-l-surface-tint space-y-2.5">
+        <h2 id="edgekit-summary-heading" class="text-xs font-mono uppercase tracking-wider text-surface-tint font-semibold">
+          {tp.executiveSummaryTitle}
+        </h2>
+        <p class="text-sm sm:text-base text-on-surface leading-relaxed">
+          {lang === 'en'
+            ? 'Edgekit is a modular 5-package open-source Backend-as-a-Service (BaaS) suite engineered by Rafael SFDC on Cloudflare Workers, D1 SQLite, R2 Object Storage, and Durable Objects. Instead of forcing a monolithic server or per-seat SaaS lock-in, each package runs independently with zero idle compute cost: Edgekit Platform (D1 + Drizzle REST Data API & Admin Studio), Edgekit Auth (Better Auth + WebAuthn Passkeys + JWKS), Edgekit Storage (R2 zero-egress + HMAC-SHA256 URLs), Edgekit Queue (Durable Object alarms + DLQ + Upstash Redis REST compatibility), and Edgekit Events (WebSocket Hibernation compatible with pusher-js and Laravel Echo).'
+            : 'Edgekit é uma suíte modular open-source de 5 pacotes de Backend-as-a-Service (BaaS) projetada por Rafael SFDC sobre Cloudflare Workers, D1 SQLite, R2 Object Storage e Durable Objects. Em vez de impor um servidor monolítico ou lock-in de SaaS proprietário, cada pacote opera de forma independente com custo zero em idle: Edgekit Platform (D1 + Drizzle REST Data API e Admin Studio), Edgekit Auth (Better Auth + Passkeys WebAuthn + JWKS), Edgekit Storage (R2 zero-egress + URLs assinadas HMAC-SHA256), Edgekit Queue (alarmes de Durable Objects + DLQ + compatibilidade Upstash Redis REST) e Edgekit Events (WebSocket Hibernation compatível com pusher-js e Laravel Echo).'}
+        </p>
+      </section>
+    </Section>
+
+    {/* Semantic Module Comparison Table */}
+    <Section variant="muted" spacing="compact" containerClass="space-y-4">
+      <h2 class="font-headline-md text-2xl font-bold text-white">
+        {lang === 'en' ? 'Module Matrix & Protocol Compatibility' : 'Matriz de Módulos & Compatibilidade'}
+      </h2>
+      <div class="glass-card rounded-xl border border-white/10 overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="border-b border-white/10 bg-white/[0.02]">
+            <tr>
+              <th class="px-5 py-3 text-[11px] font-mono uppercase tracking-wider text-surface-tint">{lang === 'en' ? 'Module' : 'Módulo'}</th>
+              <th class="px-5 py-3 text-[11px] font-mono uppercase tracking-wider text-surface-tint">{lang === 'en' ? 'Responsibility' : 'Responsabilidade'}</th>
+              <th class="px-5 py-3 text-[11px] font-mono uppercase tracking-wider text-surface-tint">{lang === 'en' ? 'Core Stack' : 'Stack Principal'}</th>
+              <th class="px-5 py-3 text-[11px] font-mono uppercase tracking-wider text-surface-tint">{lang === 'en' ? 'Repository' : 'Repositório'}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10 text-sm">
+            {modules.map((mod) => (
+              <tr class="hover:bg-white/[0.02] transition-colors">
+                <td class="px-5 py-3.5 font-semibold text-white whitespace-nowrap">
+                  <a href={`#${mod.id}`} class="hover:text-surface-tint transition-colors">{mod.name}</a>
+                </td>
+                <td class="px-5 py-3.5 text-on-surface-variant">{mod.tagline}</td>
+                <td class="px-5 py-3.5 font-mono text-xs text-on-surface">{mod.technologies.slice(0, 3).join(' · ')}</td>
+                <td class="px-5 py-3.5 whitespace-nowrap">
+                  <a href={mod.githubUrl} target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-surface-tint hover:underline">
+                    GitHub ↗
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </Section>
+
+    {/* Modules Full List */}
+    <Section variant="default" spacing="compact" containerClass="space-y-6">
+      <h2 class="font-headline-md text-2xl md:text-3xl font-bold text-white">{tp.modulesTitle}</h2>
+
+      <div class="grid grid-cols-1 gap-6">
+        {modules.map((mod) => {
+          const modColor = EDGEKIT_MODULE_COLORS[mod.id as EdgekitModuleId]
+          return (
+            <article id={mod.id} class="glass-card rounded-lg p-6 md:p-8 border transition-all space-y-6" style={`border-color:${modColor}35`}>
+              <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                <div class="flex items-start gap-4">
+                  <span
+                    class="size-12 rounded-lg flex items-center justify-center shrink-0 border"
+                    style={`background-color:${modColor}15;border-color:${modColor}35`}
+                  >
+                    <EdgekitLogo size={28} color={modColor} />
+                  </span>
+                  <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                      <h3 class="font-headline-md text-xl md:text-2xl font-bold text-white">{mod.name}</h3>
+                      <span
+                        class="text-[11px] font-mono px-2.5 py-0.5 rounded-full border"
+                        style={`color:${modColor};border-color:${modColor}40;background-color:${modColor}10`}
+                      >
+                        {mod.badge}
+                      </span>
+                    </div>
+                    <p class="text-sm font-medium" style={`color:${modColor}`}>{mod.tagline}</p>
+                  </div>
+                </div>
+
+                <a href={mod.githubUrl} target="_blank" rel="noopener noreferrer" class="ui-btn ui-btn-outline ui-btn-size-default group/button shrink-0">
+                  <Icon name="FaGithub" class="size-4" /> GitHub
+                  <Icon name="LucideExternalLink" class="size-3.5" />
+                </a>
+              </div>
+
+              <p class="text-on-surface-variant text-sm md:text-base leading-relaxed">{mod.description}</p>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-white/10">
+                <div class="space-y-3">
+                  <h4 class="text-xs uppercase tracking-wider font-semibold text-on-surface-variant">{to.highlightsTitle}</h4>
+                  <ul class="space-y-2">
+                    {mod.highlights.map((h) => (
+                      <li class="flex items-start gap-2.5 text-sm text-on-surface">
+                        <Icon name="LucideCheckCircle2" class="size-4 shrink-0 mt-0.5" style={`color:${modColor}`} />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="space-y-3">
+                  <h4 class="text-xs uppercase tracking-wider font-semibold text-on-surface-variant">{to.techTitle}</h4>
+                  <div class="flex flex-wrap gap-2">
+                    {mod.technologies.map((tech) => (
+                      <span class="ui-badge ui-badge-outline rounded-full bg-white/5 border-white/15 text-on-surface px-3 py-1 text-xs">{tech}</span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </article>
+          )
+        })}
+      </div>
+    </Section>
+
+    {/* Other Projects */}
+    {otherProjects.length > 0 && (
+      <Section variant="muted" spacing="compact" class="border-b-0" containerClass="space-y-6">
+        <h2 class="font-headline-md text-2xl font-bold text-white">{tp.otherProjectsTitle}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+          {otherProjects.map((other) => (
+            <a
+              href={`${projectBasePath}/${other.id}`}
+              class="glass-card rounded-lg p-6 border border-white/10 hover:border-surface-tint/40 transition-all group flex items-center justify-between gap-4"
+            >
+              <div class="space-y-1.5 min-w-0">
+                <div class="text-xs font-mono text-surface-tint">{other.category}</div>
+                <h3 class="font-bold text-lg text-white group-hover:text-surface-tint transition-colors">{other.title}</h3>
+                <p class="text-sm text-on-surface-variant line-clamp-2">{other.description}</p>
+              </div>
+              <Icon name="LucideArrowRight" class="size-5 text-on-surface-variant group-hover:text-surface-tint group-hover:translate-x-1 transition-all shrink-0" />
+            </a>
+          ))}
+        </div>
+      </Section>
+    )}
+  </main>
+
+  <Footer lang={lang} />
+</div>

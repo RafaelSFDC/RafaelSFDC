@@ -1,0 +1,160 @@
+---
+import type { Locale } from '@/i18n/translations'
+import { translations } from '@/i18n/translations'
+import type { ProjectDetails } from '@/types/project'
+import Icon from './Icon.astro'
+
+interface Props {
+  project: ProjectDetails
+  lang: Locale
+}
+
+const { project, lang } = Astro.props
+const caseStudy = project.caseStudy!
+const tp = translations[lang].projectPage
+---
+
+{/* Engineering Scope & Footprint */}
+{caseStudy.scope && caseStudy.scope.length > 0 && (
+  <section aria-labelledby="scope-heading" class="space-y-3">
+    <h2 id="scope-heading" class="text-xs font-mono uppercase tracking-wider text-on-surface-variant">
+      {tp.scopeTitle}
+    </h2>
+    <div class="glass-card rounded-xl border border-white/10 overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead class="border-b border-white/10 bg-white/[0.02]">
+          <tr>
+            <th class="px-5 py-3 text-[11px] font-mono uppercase tracking-wider text-surface-tint">{tp.scopeMetricCol}</th>
+            <th class="px-5 py-3 text-[11px] font-mono uppercase tracking-wider text-surface-tint">{tp.scopeValueCol}</th>
+            <th class="px-5 py-3 text-[11px] font-mono uppercase tracking-wider text-surface-tint">{tp.scopeDetailCol}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/10 text-sm">
+          {caseStudy.scope.map((item) => (
+            <tr class="hover:bg-white/[0.02] transition-colors">
+              <td class="px-5 py-3.5 font-mono text-xs text-on-surface-variant whitespace-nowrap">{item.label}</td>
+              <td class="px-5 py-3.5 font-semibold text-white whitespace-nowrap">{item.value}</td>
+              <td class="px-5 py-3.5 text-on-surface-variant">{item.detail || '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+)}
+
+{/* Problem & Context */}
+<section aria-labelledby="context-heading" class="space-y-6">
+  <h2 id="context-heading" class="font-headline-md text-2xl md:text-3xl font-bold text-white">{tp.contextTitle}</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+    <div class="glass-card rounded-xl p-6 md:p-8 border border-white/10 space-y-3">
+      <div class="flex items-center gap-2.5 text-surface-tint">
+        <Icon name="LucideTarget" class="size-4 shrink-0" />
+        <h3 class="text-xs font-mono uppercase tracking-wider font-semibold">{tp.problemLabel}</h3>
+      </div>
+      <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed">{caseStudy.context.problem}</p>
+    </div>
+
+    <div class="glass-card rounded-xl p-6 md:p-8 border border-white/10 space-y-3">
+      <div class="flex items-center gap-2.5 text-surface-tint">
+        <Icon name="LucideUsers" class="size-4 shrink-0" />
+        <h3 class="text-xs font-mono uppercase tracking-wider font-semibold">{tp.audienceLabel}</h3>
+      </div>
+      <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed">{caseStudy.context.audience}</p>
+    </div>
+  </div>
+</section>
+
+{/* Core Capabilities */}
+<section aria-labelledby="capabilities-heading" class="space-y-6">
+  <h2 id="capabilities-heading" class="font-headline-md text-2xl md:text-3xl font-bold text-white">{tp.capabilitiesTitle}</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+    {caseStudy.capabilities.map((group, idx) => (
+      <article class="glass-card rounded-xl p-6 md:p-8 border border-white/10 flex flex-col justify-between gap-5">
+        <div class="space-y-2">
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-mono text-surface-tint">{String(idx + 1).padStart(2, '0')}</span>
+            <h3 class="font-bold text-lg md:text-xl text-white">{group.title}</h3>
+          </div>
+          {group.summary && <p class="text-sm text-on-surface-variant leading-relaxed">{group.summary}</p>}
+        </div>
+
+        <ul class="space-y-3 pt-4 border-t border-white/10">
+          {group.items.map((item) => (
+            <li class="flex items-start gap-3 text-sm text-on-surface leading-relaxed">
+              <Icon name="LucideCheckCircle2" class="size-4 text-surface-tint shrink-0 mt-0.5" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </article>
+    ))}
+  </div>
+</section>
+
+{/* Architecture & Engineering Decisions */}
+<section aria-labelledby="architecture-heading" class="space-y-6">
+  <div class="space-y-4">
+    <h2 id="architecture-heading" class="font-headline-md text-2xl md:text-3xl font-bold text-white">{tp.architectureTitle}</h2>
+    <div class="glass-card rounded-xl p-6 md:p-8 border border-white/10 border-l-2 border-l-surface-tint flex items-start gap-4">
+      <Icon name="LucideCpu" class="size-5 text-surface-tint shrink-0 mt-1" />
+      <p class="text-sm sm:text-base text-on-surface leading-relaxed">{caseStudy.architecture.summary}</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+    {caseStudy.architecture.decisions.map((decision) => (
+      <article class="glass-card rounded-xl p-6 md:p-7 border border-white/10 space-y-4">
+        <h3 class="font-bold text-base md:text-lg text-white leading-snug">{decision.title}</h3>
+
+        <div class="space-y-3 text-sm leading-relaxed">
+          <div class="space-y-1">
+            <span class="inline-block text-[11px] font-mono uppercase tracking-wider text-on-surface-variant">{tp.decisionProblemLabel}</span>
+            <p class="text-on-surface-variant">{decision.problem}</p>
+          </div>
+
+          {decision.discarded && (
+            <div class="space-y-1 pt-3 border-t border-white/10">
+              <span class="inline-block text-[11px] font-mono uppercase tracking-wider text-amber-300/90">{tp.decisionDiscardedLabel}</span>
+              <p class="text-on-surface-variant">{decision.discarded}</p>
+            </div>
+          )}
+
+          <div class="space-y-1 pt-3 border-t border-white/10">
+            <span class="inline-block text-[11px] font-mono uppercase tracking-wider text-surface-tint">{tp.decisionSolutionLabel}</span>
+            <p class="text-on-surface">{decision.solution}</p>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+{/* Tech Stack */}
+<section aria-labelledby="tech-heading" class="space-y-6">
+  <h2 id="tech-heading" class="font-headline-md text-2xl font-bold text-white">{tp.techStackTitle}</h2>
+  {caseStudy.techGroups && caseStudy.techGroups.length > 0 ? (
+    <div class="glass-card rounded-xl p-6 md:p-8 border border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {caseStudy.techGroups.map((group) => (
+        <div class="space-y-3">
+          <h3 class="text-xs font-mono uppercase tracking-wider text-surface-tint font-semibold">{group.category}</h3>
+          <div class="flex flex-wrap gap-2">
+            {group.items.map((item) => (
+              <span class="ui-badge ui-badge-outline rounded-full bg-white/5 border-white/15 text-on-surface px-3 py-1 text-xs font-medium">
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  ) : (
+    <div class="glass-card rounded-xl p-6 md:p-8 border border-white/10 flex flex-wrap gap-2.5">
+      {project.technologies.map((tech) => (
+        <span class="ui-badge ui-badge-outline rounded-full bg-white/5 border-white/15 text-on-surface px-3.5 py-1.5 text-xs sm:text-sm font-medium">
+          {tech.name}
+        </span>
+      ))}
+    </div>
+  )}
+</section>

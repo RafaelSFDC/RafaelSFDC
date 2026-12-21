@@ -1,0 +1,183 @@
+---
+import { translations, type Locale } from '@/i18n/translations'
+import LanguageSwitcher from './LanguageSwitcher.astro'
+import Icon from './Icon.astro'
+
+interface Props {
+  lang?: Locale
+  isSubpage?: boolean
+  alternateUrl?: string
+}
+
+const { lang = 'pt', isSubpage = false, alternateUrl } = Astro.props
+const t = translations[lang]
+const isEn = lang === 'en'
+const hashPrefix = isSubpage ? (isEn ? '/en' : '/') : ''
+const advisoryHref = isEn ? '/en/advisory' : '/servicos'
+const homeHref = isEn ? '/en' : '/'
+
+const projectsId = isEn ? 'projects' : 'projetos'
+const aboutId = isEn ? 'about' : 'sobre'
+const contactId = isEn ? 'contact' : 'contato'
+
+const navItems = [
+  { name: t.nav.products, href: `${hashPrefix}#${projectsId}` },
+  { name: t.nav.diorama, href: `${hashPrefix}#diorama` },
+  { name: t.nav.opensource, href: `${hashPrefix}#opensource` },
+  { name: t.nav.advisory, href: advisoryHref },
+  { name: t.nav.about, href: `${hashPrefix}#${aboutId}` },
+  { name: t.nav.contact, href: `${hashPrefix}#${contactId}` },
+]
+---
+
+<header class="relative z-30 font-sans">
+  <nav
+    data-site-nav
+    data-menu="closed"
+    class="group bg-background/90 backdrop-blur-md border-b border-border/40 fixed top-0 z-30 w-full max-lg:group-data-[menu=open]:bottom-0 transition-colors"
+  >
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+      <div class="relative flex flex-wrap items-center justify-between gap-4 py-3.5 lg:gap-0">
+        <div class="flex w-full items-center justify-between gap-6 lg:w-auto">
+          <a href={homeHref} aria-label={`Rafael - ${isEn ? 'Home' : 'Início'}`} class="flex items-center space-x-2.5 focus:outline-none group/logo">
+            <img src="/logo.svg" alt="" aria-hidden="true" width="24" height="24" class="h-6 w-auto shrink-0 group-hover/logo:scale-105 transition-transform" />
+            <span class="font-semibold text-base sm:text-lg tracking-tight text-foreground">Rafael</span>
+          </a>
+
+          <div class="flex items-center gap-2 lg:hidden">
+            <LanguageSwitcher lang={lang} alternateUrl={alternateUrl} />
+
+            <button
+              type="button"
+              data-menu-toggle
+              aria-expanded="false"
+              aria-controls="site-menu"
+              aria-label={t.nav.menuOpen}
+              data-open-label={t.nav.menuOpen}
+              data-close-label={t.nav.menuClose}
+              class="relative z-20 block cursor-pointer p-1 focus:outline-none"
+            >
+              <div
+                aria-hidden
+                class="size-5 m-auto flex flex-col items-center justify-center gap-[6px] duration-200 group-data-[menu=open]:scale-0 group-data-[menu=open]:opacity-0 group-data-[menu=open]:rotate-180"
+              >
+                <span class="bg-foreground h-0.5 w-5 rounded-full"></span>
+                <span class="bg-foreground h-0.5 w-5 rounded-full"></span>
+              </div>
+              <Icon
+                name="LucideX"
+                class="absolute inset-0 m-auto size-6 duration-200 text-foreground scale-0 opacity-0 -rotate-180 group-data-[menu=open]:scale-100 group-data-[menu=open]:opacity-100 group-data-[menu=open]:rotate-0"
+              />
+            </button>
+          </div>
+
+          <div class="max-lg:hidden flex items-center gap-7 ml-6">
+            {navItems.map((item) => (
+              <a href={item.href} class="ui-nav-link">{item.name}</a>
+            ))}
+          </div>
+        </div>
+
+        <div
+          id="site-menu"
+          class="hidden lg:flex mb-4 w-full flex-wrap items-center justify-end max-lg:space-y-6 md:flex-nowrap lg:m-0 lg:w-fit lg:gap-3 max-lg:group-data-[menu=open]:block"
+        >
+          <div class="lg:hidden mt-4 w-full space-y-1 mb-6">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-2 px-2">
+              {t.nav.navigation}
+            </div>
+            {navItems.map((item) => (
+              <a href={item.href} data-menu-close class="ui-mobile-link">{item.name}</a>
+            ))}
+          </div>
+
+          <div class="flex items-center gap-1">
+            <a
+              href="https://github.com/RafaelSFDC"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              title="GitHub"
+              class="inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors"
+            >
+              <Icon name="FaGithub" class="size-4" />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/rafael-silva-ferreira-de-carvalho"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+              class="inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors"
+            >
+              <Icon name="FaLinkedinIn" class="size-4" />
+            </a>
+          </div>
+
+          <div class="max-lg:hidden">
+            <LanguageSwitcher lang={lang} alternateUrl={alternateUrl} />
+          </div>
+
+          <div class="flex w-full flex-col sm:flex-row sm:gap-2 sm:space-y-0 md:w-fit">
+            <a
+              href={`${hashPrefix}#${contactId}`}
+              data-menu-close
+              class="ui-btn ui-btn-default ui-btn-size-default group/button w-full sm:w-auto"
+            >
+              <span>{t.nav.contact}</span>
+              <Icon name="LucideArrowRight" class="size-4 transition-transform duration-200 group-hover/button:translate-x-0.5" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script is:inline>
+  (function () {
+    if (window.__siteMenuBound) return
+    window.__siteMenuBound = true
+
+    const mq = window.matchMedia('(max-width: 1023px)')
+
+    function setOpen(nav, open) {
+      nav.dataset.menu = open ? 'open' : 'closed'
+      const toggle = nav.querySelector('[data-menu-toggle]')
+      if (toggle) {
+        toggle.setAttribute('aria-expanded', String(open))
+        toggle.setAttribute('aria-label', open ? toggle.getAttribute('data-close-label') : toggle.getAttribute('data-open-label'))
+      }
+      document.documentElement.classList.toggle('overflow-hidden', open && mq.matches)
+    }
+
+    document.addEventListener('click', (event) => {
+      const nav = document.querySelector('[data-site-nav]')
+      if (!nav) return
+      const toggle = event.target.closest('[data-menu-toggle]')
+      if (toggle && nav.contains(toggle)) {
+        setOpen(nav, nav.dataset.menu !== 'open')
+        return
+      }
+      if (event.target.closest('[data-menu-close]') || event.target.closest('#site-menu a')) {
+        setOpen(nav, false)
+      }
+    })
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return
+      const nav = document.querySelector('[data-site-nav]')
+      if (nav) setOpen(nav, false)
+    })
+
+    mq.addEventListener('change', () => {
+      const nav = document.querySelector('[data-site-nav]')
+      if (nav && !mq.matches) setOpen(nav, false)
+      if (!mq.matches) document.documentElement.classList.remove('overflow-hidden')
+    })
+
+    document.addEventListener('astro:before-swap', () => {
+      document.documentElement.classList.remove('overflow-hidden')
+    })
+  })()
+</script>

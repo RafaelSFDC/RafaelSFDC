@@ -1,0 +1,72 @@
+---
+interface Props {
+  title: string
+  align?: 'left' | 'center'
+  class?: string
+  headerClass?: string
+  titleClass?: string
+  descriptionClass?: string
+  iconContainerClass?: string
+}
+
+const {
+  title,
+  align = 'left',
+  class: className = '',
+  headerClass = '',
+  titleClass = '',
+  descriptionClass = '',
+  iconContainerClass = '',
+} = Astro.props
+
+const isCentered = align === 'center'
+const hasIcon = Astro.slots.has('icon')
+const hasDescription = Astro.slots.has('description')
+const hasAction = Astro.slots.has('action')
+---
+
+<div class:list={['w-full', isCentered && 'text-center mx-auto max-w-3xl', className]}>
+  <div
+    class:list={[
+      'flex items-center gap-4',
+      hasDescription ? 'mb-4' : 'mb-8 sm:mb-12',
+      isCentered && 'justify-center',
+      hasAction && 'justify-between',
+      headerClass,
+    ]}
+  >
+    <div class:list={['flex items-center gap-4', isCentered && 'justify-center']}>
+      {hasIcon && (
+        <div
+          class:list={[
+            'size-12 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center shrink-0',
+            iconContainerClass,
+          ]}
+        >
+          <slot name="icon" />
+        </div>
+      )}
+      <h2 class:list={['text-balance text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-foreground', titleClass]}>
+        {title}
+      </h2>
+    </div>
+
+    {hasAction && (
+      <div class="shrink-0">
+        <slot name="action" />
+      </div>
+    )}
+  </div>
+
+  {hasDescription && (
+    <p
+      class:list={[
+        'text-muted-foreground text-balance text-base sm:text-lg leading-relaxed mb-10 max-w-3xl',
+        isCentered && 'mx-auto text-center',
+        descriptionClass,
+      ]}
+    >
+      <slot name="description" />
+    </p>
+  )}
+</div>

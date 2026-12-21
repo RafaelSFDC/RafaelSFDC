@@ -1,0 +1,25 @@
+---
+interface Props {
+  name: string
+  class?: string
+  size?: number | string
+  sprite?: string
+  style?: string
+}
+
+const { name, class: className = '', size, sprite, style } = Astro.props
+const isStroke = name.startsWith('Lucide')
+const href = sprite ?? (isStroke ? '/icons-lucide.svg' : '/icons-sprite.svg')
+const classes = isStroke ? `ui-icon-stroke ${className}` : className
+---
+
+<svg
+  aria-hidden="true"
+  class={classes}
+  style={style}
+  width={size}
+  height={size}
+  fill={isStroke ? undefined : 'currentColor'}
+  stroke={isStroke ? undefined : 'currentColor'}
+  stroke-width={isStroke ? undefined : 0}
+><use href={`${href}#${name}`} /></svg>

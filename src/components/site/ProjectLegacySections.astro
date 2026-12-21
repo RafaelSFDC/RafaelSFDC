@@ -1,0 +1,96 @@
+---
+import type { Locale } from '@/i18n/translations'
+import { translations } from '@/i18n/translations'
+import type { ProjectDetails } from '@/types/project'
+import Icon from './Icon.astro'
+
+interface Props {
+  project: ProjectDetails
+  lang: Locale
+}
+
+const { project, lang } = Astro.props
+const tp = translations[lang].projectPage
+
+const ICON_MAP: Record<string, string> = {
+  brain: 'LucideSparkles',
+  layout: 'LucideLayout',
+  layers: 'LucideLayers',
+  tag: 'LucideTag',
+  smartphone: 'LucideSmartphone',
+  'file-text': 'LucideFileText',
+  database: 'LucideDatabase',
+  github: 'LucideGithub',
+  code: 'LucideCode',
+  users: 'LucideUsers',
+  zap: 'LucideZap',
+  sparkles: 'LucideSparkles',
+}
+---
+
+{project.longDescription && (
+  <section class="glass-card rounded-xl p-6 md:p-10 border border-white/10 space-y-4">
+    <h2 class="font-headline-md text-2xl font-bold text-white">{tp.aboutTitle}</h2>
+    <p class="text-on-surface-variant leading-relaxed text-base md:text-lg">{project.longDescription}</p>
+  </section>
+)}
+
+{project.highlights && project.highlights.length > 0 && (
+  <section class="space-y-6">
+    <h2 class="font-headline-md text-2xl font-bold text-white">{tp.highlightsTitle}</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+      {project.highlights.map((item) => (
+        <div class="glass-card rounded-xl p-6 border border-white/10 space-y-3">
+          <div class="size-10 rounded-lg bg-surface-tint/10 border border-surface-tint/25 flex items-center justify-center text-surface-tint">
+            <Icon name={(item.icon && ICON_MAP[item.icon]) || 'LucideSparkles'} class="size-5" />
+          </div>
+          <h3 class="font-bold text-lg text-white">{item.title}</h3>
+          <p class="text-sm text-on-surface-variant leading-relaxed">{item.description}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+)}
+
+{((project.features && project.features.length > 0) || (project.challenges && project.challenges.length > 0)) && (
+  <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+    {project.features && project.features.length > 0 && (
+      <div class="glass-card rounded-xl p-6 md:p-8 border border-white/10 space-y-5">
+        <h2 class="font-headline-md text-xl md:text-2xl font-bold text-white">{tp.featuresTitle}</h2>
+        <ul class="space-y-3">
+          {project.features.map((feature) => (
+            <li class="flex items-start gap-3 text-sm md:text-base text-on-surface-variant">
+              <Icon name="LucideCheckCircle2" class="size-4 text-surface-tint shrink-0 mt-1" />
+              <span>{feature}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    {project.challenges && project.challenges.length > 0 && (
+      <div class="glass-card rounded-xl p-6 md:p-8 border border-white/10 space-y-5">
+        <h2 class="font-headline-md text-xl md:text-2xl font-bold text-white">{tp.challengesTitle}</h2>
+        <ul class="space-y-3">
+          {project.challenges.map((challenge) => (
+            <li class="flex items-start gap-3 text-sm md:text-base text-on-surface-variant">
+              <Icon name="LucideZap" class="size-4 text-surface-tint shrink-0 mt-1" />
+              <span>{challenge}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </section>
+)}
+
+<section class="glass-card rounded-xl p-6 md:p-8 border border-white/10 space-y-4">
+  <h2 class="font-headline-md text-xl md:text-2xl font-bold text-white">{tp.techStackTitle}</h2>
+  <div class="flex flex-wrap gap-2.5">
+    {project.technologies.map((tech) => (
+      <span class="ui-badge ui-badge-outline rounded-full bg-white/5 border-white/15 text-on-surface px-3.5 py-1.5 text-xs sm:text-sm font-medium">
+        {tech.name}
+      </span>
+    ))}
+  </div>
+</section>

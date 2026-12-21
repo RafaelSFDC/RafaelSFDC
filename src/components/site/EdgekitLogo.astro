@@ -1,0 +1,24 @@
+---
+interface Props {
+  size?: number
+  class?: string
+  color?: string
+  style?: string
+}
+
+const { size = 24, class: className = '', color, style } = Astro.props
+const styles = [color ? `color:${color}` : '', style ?? ''].filter(Boolean).join(';')
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 540 540"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  class={className}
+  style={styles}
+  aria-hidden="true"
+>
+  <use href="/logos-sprite.svg#edgekit-logo-symbol" width="540" height="540" />
+</svg>

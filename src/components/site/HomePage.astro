@@ -1,0 +1,376 @@
+---
+import type { Locale } from '@/i18n/translations'
+import { translations } from '@/i18n/translations'
+import { getProjects } from '@/data/projects'
+import { getSkillCategories } from '@/data/skills'
+import type { OptimizedImageMap } from '@/lib/optimized-images'
+import Header from './Header.astro'
+import Footer from './Footer.astro'
+import Section from './Section.astro'
+import SectionHeader from './SectionHeader.astro'
+import Icon from './Icon.astro'
+import DioramaSection from './DioramaSection.astro'
+import OpenSourceSection from './OpenSourceSection.astro'
+
+interface Props {
+  lang?: Locale
+  imageMap?: OptimizedImageMap
+}
+
+const { lang = 'pt', imageMap } = Astro.props
+
+const t = translations[lang]
+const projects = getProjects(lang)
+const skillCategories = getSkillCategories(lang)
+const isEn = lang === 'en'
+const projectsId = isEn ? 'projects' : 'projetos'
+const skillsId = isEn ? 'skills' : 'habilidades'
+const aboutId = isEn ? 'about' : 'sobre'
+const contactId = isEn ? 'contact' : 'contato'
+const advisoryHref = isEn ? '/en/advisory' : '/servicos'
+const projectsHref = isEn ? '#projects' : '#projetos'
+const resume = t.resume
+---
+
+<div class="min-h-screen bg-background text-on-surface overflow-x-hidden selection:bg-surface-tint/30">
+  <Header lang={lang} />
+
+  <main class="relative flex flex-col">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[1024px] glow-bg -z-10 pointer-events-none"></div>
+    <div class="absolute top-[1536px] right-0 w-full h-[1024px] glow-bg -z-10 pointer-events-none opacity-50"></div>
+
+    {/* Hero */}
+    <section class="relative overflow-hidden pt-28 pb-8 md:pt-36 md:pb-12">
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[900px] glow-bg -z-10 pointer-events-none"></div>
+
+      <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+        <div class="max-w-3xl text-left">
+          <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.08] text-white mb-5 text-balance">
+            {t.hero.headlinePrefix}
+            {t.hero.headlineSuffix && <span class="text-surface-tint">{t.hero.headlineSuffix}</span>}
+          </h1>
+
+          <p class="font-body text-base sm:text-lg md:text-xl text-on-surface-variant max-w-[65ch] mb-8 leading-relaxed">
+            {t.hero.bio}
+          </p>
+
+          <div class="flex flex-wrap flex-col sm:flex-row gap-stack-md w-full sm:w-auto">
+            <a href={projectsHref} class="ui-btn ui-btn-default ui-btn-size-xl group/button">
+              {t.hero.ctaProjects}
+              <Icon name="LucideArrowRight" class="size-5 transition-transform duration-200 group-hover/button:translate-x-0.5" />
+            </a>
+            <a href={resume.downloadPath} download={resume.fileName} class="ui-btn ui-btn-outline ui-btn-size-xl group/button">
+              <Icon name="LucideDownload" class="size-4" />
+              {t.hero.ctaResume}
+            </a>
+            <a href={advisoryHref} class="ui-btn ui-btn-ghost ui-btn-size-xl group/button">
+              {t.hero.ctaAdvisory}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Sistemas em Destaque (SaaS) */}
+    <Section id={projectsId} variant="muted">
+      <SectionHeader title={t.sections.products.title}>
+        <Fragment slot="description">{t.sections.products.description}</Fragment>
+      </SectionHeader>
+
+      <div class="grid grid-cols-1 gap-stack-lg">
+        {projects.map((project) => {
+          const opt = project.image ? imageMap?.[project.image] : undefined
+          return (
+            <div class="glass-card rounded-lg overflow-hidden group border border-white/10 transition-colors duration-300 hover:border-white/20">
+              <div class="grid grid-cols-1 lg:grid-cols-2">
+                <div class="relative overflow-hidden aspect-video lg:aspect-auto lg:min-h-[320px] lg:h-full">
+                  <img
+                    src={opt?.src ?? (project.image || '/placeholder.svg')}
+                    srcset={opt?.srcSet || undefined}
+                    sizes={opt ? '(max-width: 1023px) calc(100vw - 3rem), 580px' : undefined}
+                    alt={project.imageAlts?.[0] || `${project.title} — ${project.tagline || project.category}`}
+                    width={opt?.width ?? 800}
+                    height={opt?.height ?? 600}
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full h-full lg:absolute lg:inset-0 object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors duration-500"></div>
+                </div>
+                <div class="p-8 md:p-10 flex flex-col justify-center">
+                  <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-surface-tint mb-3">
+                    <span>{project.category}</span>
+                    <span class="text-white/25" aria-hidden="true">·</span>
+                    <span class="text-on-surface-variant">{project.year}</span>
+                    {project.caseStudy && (
+                      <>
+                        <span class="text-white/25" aria-hidden="true">·</span>
+                        <span class="text-on-surface-variant">{project.caseStudy.role}</span>
+                      </>
+                    )}
+                  </div>
+
+                  <h3 class="font-headline-md text-headline-md mb-3">{project.title}</h3>
+                  <p class="text-on-surface-variant mb-8 leading-relaxed">{project.description}</p>
+
+                  <div class="flex flex-wrap gap-3 sm:gap-4 mt-auto">
+                    {project.demoUrl && (
+                      <a
+                        href={project.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${t.cards.visitSite} - ${project.title}`}
+                        class="ui-btn ui-btn-default ui-btn-size-default group/button flex-1 sm:flex-initial"
+                      >
+                        <Icon name="LucideExternalLink" class="size-4" /> {t.cards.visitSite}
+                      </a>
+                    )}
+                    {project.storeUrl && (
+                      <a
+                        href={project.storeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Microsoft Store - ${project.title}`}
+                        class="ui-btn ui-btn-outline ui-btn-size-default group/button flex-1 sm:flex-initial"
+                      >
+                        <Icon name="LucideDownload" class="size-4" /> Microsoft Store
+                      </a>
+                    )}
+                    <a
+                      href={isEn ? `/en/projects/${project.id}` : `/projetos/${project.id}`}
+                      aria-label={`${t.cards.details} - ${project.title}`}
+                      class="ui-btn ui-btn-outline ui-btn-size-default group/button flex-1 sm:flex-initial"
+                    >
+                      <Icon name="LucideEye" class="size-4" /> {t.cards.details}
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )
+        })}
+      </div>
+    </Section>
+
+    {/* Diorama Desktop Ecosystem */}
+    <DioramaSection lang={lang} variant="default" />
+
+    {/* Open-Source */}
+    <OpenSourceSection lang={lang} variant="muted" />
+
+    {/* Habilidades */}
+    <Section id={skillsId} variant="default">
+      <SectionHeader title={t.sections.skills.title}>
+        <Fragment slot="description">{t.sections.skills.description}</Fragment>
+      </SectionHeader>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter">
+        {skillCategories.map((category) => (
+          <div class="glass-card p-6 md:p-8 rounded-lg border-l-4 border-l-surface-tint flex flex-col justify-between hover:border-l-primary transition-all duration-300">
+            <div>
+              <h3 class="font-headline-md text-xl font-bold text-white tracking-tight mb-6">{category.title}</h3>
+              <ul class="space-y-3.5 font-label-sm text-label-sm">
+                {category.skills.map((skill) => (
+                  <li class="ui-skill-row group">
+                    <span class="ui-skill-icon">
+                      <Icon name={skill.icon} class="size-4" />
+                    </span>
+                    <span class="ui-skill-text">{skill.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Section>
+
+    {/* Sobre */}
+    <Section id={aboutId} variant="muted">
+      <SectionHeader title={t.sections.about.title}>
+        <Fragment slot="description">{t.sections.about.description}</Fragment>
+      </SectionHeader>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-stack-lg">
+        <div class="glass-card p-8 md:p-10 rounded-lg">
+          <h3 class="font-headline-md text-headline-md mb-6">{t.sections.about.whoIAmTitle}</h3>
+          <p class="text-on-surface-variant leading-relaxed mb-6">{t.sections.about.whoIAmP1}</p>
+          <p class="text-on-surface-variant leading-relaxed">{t.sections.about.whoIAmP2}</p>
+        </div>
+
+        <div class="glass-card p-8 md:p-10 rounded-lg">
+          <h3 class="font-headline-md text-headline-md mb-6">{t.sections.about.expertiseTitle}</h3>
+          <ul class="space-y-6">
+            {t.sections.about.items.map((item) => (
+              <li>
+                <div>
+                  <h4 class="font-bold mb-1">{item.title}</h4>
+                  <p class="text-on-surface-variant text-sm">{item.description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </Section>
+
+    {/* Contato — Trilha Dual */}
+    <Section id={contactId} variant="default" class="border-b-0">
+      <div class="space-y-8">
+        <div class="text-center max-w-2xl mx-auto space-y-3">
+          <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg">
+            {t.sections.contact.title}
+          </h2>
+          <p class="text-on-surface-variant">{t.sections.contact.subtitle}</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+          {/* Trilha A: Hiring / Full-Time */}
+          <div class="glass-card p-6 sm:p-8 rounded-lg border border-white/10 flex flex-col justify-between gap-6">
+            <div class="space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-surface-tint">
+                <Icon name="LucideTerminal" class="size-4" />
+                <span>{t.sections.contact.hiringTitle}</span>
+              </div>
+              <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed">{t.sections.contact.hiringDescription}</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <a href={resume.downloadPath} download={resume.fileName} target="_blank" rel="noopener noreferrer" class="ui-btn ui-btn-outline ui-btn-size-lg group/button">
+                <Icon name="LucideDownload" class="size-5" />
+                {resume.label}
+              </a>
+              <button
+                type="button"
+                data-copy-email
+                data-email="rafaelsfcarvalho@outlook.com"
+                class="ui-btn ui-btn-outline ui-btn-size-lg group/button"
+              >
+                <span data-copy-default class="inline-flex items-center gap-2">
+                  <Icon name="LucideCopy" class="size-4" />
+                  <span>{t.sections.contact.copyEmail}</span>
+                </span>
+                <span data-copy-done style="display:none" class="inline-flex items-center gap-2">
+                  <Icon name="LucideCheck" class="size-4 text-emerald-400" />
+                  <span>{t.sections.contact.emailCopied}</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          {/* Trilha B: Consulting / Advisory */}
+          <div class="glass-card p-6 sm:p-8 rounded-lg border border-white/10 flex flex-col justify-between gap-6">
+            <div class="space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-surface-tint">
+                <Icon name="LucideBriefcase" class="size-4" />
+                <span>{t.sections.contact.advisoryTitle}</span>
+              </div>
+              <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed">{t.sections.contact.advisoryDescription}</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <a href={advisoryHref} class="ui-btn ui-btn-default ui-btn-size-lg group/button">
+                {t.sections.contact.advisoryCta}
+                <Icon name="LucideArrowRight" class="size-4 transition-transform duration-200 group-hover/button:translate-x-0.5" />
+              </a>
+              <a
+                href="https://api.whatsapp.com/send?phone=5521979674045&text=Ol%C3%A1%20Rafael!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto."
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t.sections.contact.whatsappAria}
+                class="ui-btn ui-btn-outline ui-btn-size-lg group/button"
+              >
+                <Icon name="SiWhatsapp" class="size-4" />
+                <span>{t.sections.contact.whatsappLabel}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card px-6 py-5 rounded-lg border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <a href="mailto:rafaelsfcarvalho@outlook.com" class="inline-flex items-center gap-3 text-sm sm:text-base hover:text-surface-tint transition-colors">
+            <Icon name="LucideMail" class="size-4 text-surface-tint shrink-0" />
+            <span class="font-mono">rafaelsfcarvalho@outlook.com</span>
+          </a>
+
+          <div class="flex items-center gap-3">
+            <a
+              href="https://github.com/RafaelSFDC"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub de Rafael SFDC"
+              class="ui-btn ui-btn-ghost ui-btn-size-sm group/button"
+            >
+              <Icon name="FaGithub" class="size-4" /> GitHub
+            </a>
+            <a
+              href="https://www.linkedin.com/in/rafael-silva-ferreira-de-carvalho"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn de Rafael SFDC"
+              class="ui-btn ui-btn-ghost ui-btn-size-sm group/button"
+            >
+              <Icon name="FaLinkedinIn" class="size-4" /> LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </Section>
+  </main>
+
+  <Footer lang={lang} />
+</div>
+
+<script is:inline>
+  (function () {
+    if (window.__homeTabsBound) return
+    window.__homeTabsBound = true
+
+    document.addEventListener('click', (event) => {
+      const btn = event.target.closest('[data-tab-btn]')
+      if (!btn) return
+      const root = btn.closest('[data-tab-root]')
+      if (!root) return
+      const target = btn.getAttribute('data-target')
+
+      root.querySelectorAll('[data-tab-btn]').forEach((tab) => {
+        const active = tab.getAttribute('data-target') === target
+        tab.classList.toggle('bg-white/10', active)
+        tab.classList.toggle('text-white', active)
+        tab.classList.toggle('ui-tab-inactive', !active)
+        tab.style.borderColor = active ? tab.getAttribute('data-color') : ''
+        tab.setAttribute('aria-selected', String(active))
+      })
+
+      root.querySelectorAll('[data-tab-panel]').forEach((panel) => {
+        const active = panel.getAttribute('data-id') === target
+        panel.hidden = !active
+        if (active) {
+          panel.classList.remove('animate-panel-in')
+          void panel.offsetWidth
+          panel.classList.add('animate-panel-in')
+        }
+      })
+    })
+
+    document.addEventListener('click', async (event) => {
+      const btn = event.target.closest('[data-copy-email]')
+      if (!btn) return
+      const email = btn.getAttribute('data-email')
+      try {
+        await navigator.clipboard.writeText(email)
+        const def = btn.querySelector('[data-copy-default]')
+        const done = btn.querySelector('[data-copy-done]')
+        def.style.display = 'none'
+        done.style.display = ''
+        clearTimeout(btn._copyTimer)
+        btn._copyTimer = setTimeout(() => {
+          def.style.display = ''
+          done.style.display = 'none'
+        }, 2000)
+      } catch {
+        window.location.href = 'mailto:' + email
+      }
+    })
+  })()
+</script>

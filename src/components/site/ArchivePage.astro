@@ -1,0 +1,180 @@
+---
+import type { Locale } from '@/i18n/translations'
+import { getProjects } from '@/data/projects'
+import { getSites } from '@/data/sites'
+import { sistemas } from '@/data/sistemas'
+import Header from './Header.astro'
+import Footer from './Footer.astro'
+import Section from './Section.astro'
+import Icon from './Icon.astro'
+
+interface Props {
+  lang: Locale
+  alternateUrl: string
+}
+
+interface ArchiveRow {
+  year: number
+  title: string
+  category: string
+  context: string
+  stack: string[]
+  linkLabel: string
+  href: string
+  external?: boolean
+}
+
+const { lang, alternateUrl } = Astro.props
+const isEn = lang === 'en'
+const homeUrl = isEn ? '/en' : '/'
+const advisoryUrl = isEn ? '/en/advisory' : '/servicos'
+const projectBase = isEn ? '/en/projects' : '/projetos'
+
+const saasRows: ArchiveRow[] = getProjects(lang).map((p) => ({
+  year: p.year,
+  title: p.title,
+  category: p.category,
+  context: p.description,
+  stack: p.technologies.slice(0, 4).map((t) => t.name),
+  linkLabel: isEn ? 'Case Study →' : 'Detalhes →',
+  href: `${projectBase}/${p.id}`,
+}))
+
+const edgekitRow: ArchiveRow = {
+  year: 2026,
+  title: 'Edgekit (5 Modules)',
+  category: 'Open-Source BaaS',
+  context: isEn
+    ? 'Modular serverless BaaS suite on Cloudflare Edge (Platform, Auth, Storage, Queue, Events).'
+    : 'Suíte modular de BaaS serverless na Cloudflare Edge (Platform, Auth, Storage, Queue, Events).',
+  stack: ['Cloudflare Workers', 'D1 SQLite', 'Durable Objects', 'R2'],
+  linkLabel: isEn ? 'Suite Hub →' : 'Ver Suíte →',
+  href: `${projectBase}/edgekit`,
+}
+
+const dioramaRow: ArchiveRow = {
+  year: 2026,
+  title: isEn ? 'Diorama (5 Desktop Apps)' : 'Diorama (5 Apps Desktop)',
+  category: isEn ? 'Windows Desktop Suite' : 'Suíte Desktop Windows',
+  context: isEn
+    ? 'Native, local-first Windows 10/11 desktop suite built with Tauri 2 + Rust (Gallery, Updater, Rig, Care, Desktop).'
+    : 'Suíte nativa e local-first para Windows 10/11 em Tauri 2 + Rust (Gallery, Updater, Rig, Care, Desktop).',
+  stack: ['Tauri 2', 'Rust', 'React 19', 'SQLite'],
+  linkLabel: isEn ? 'Suite Hub →' : 'Ver Suíte →',
+  href: `${projectBase}/diorama`,
+}
+
+const systemsRows: ArchiveRow[] = sistemas.map((s) => ({
+  year: s.year,
+  title: s.title,
+  category: s.category,
+  context: s.description,
+  stack: s.technologies.slice(0, 4).map((t) => t.name),
+  linkLabel: s.codeUrl ? 'GitHub ↗' : isEn ? 'Advisory →' : 'Serviços →',
+  href: s.codeUrl || advisoryUrl,
+  external: Boolean(s.codeUrl),
+}))
+
+const clientRows: ArchiveRow[] = getSites(lang).map((s) => ({
+  year: s.year,
+  title: s.title,
+  category: s.category,
+  context: s.description,
+  stack: s.technologies.slice(0, 4).map((t) => t.name),
+  linkLabel: s.demoUrl ? (isEn ? 'Live ↗' : 'Visitar ↗') : isEn ? 'Advisory →' : 'Serviços →',
+  href: s.demoUrl || advisoryUrl,
+  external: Boolean(s.demoUrl),
+}))
+
+const rows: ArchiveRow[] = [
+  ...saasRows,
+  dioramaRow,
+  edgekitRow,
+  ...systemsRows,
+  ...clientRows,
+].sort((a, b) => b.year - a.year)
+---
+
+<div class="min-h-screen bg-background text-on-surface overflow-x-hidden selection:bg-surface-tint/30">
+  <Header lang={lang} isSubpage alternateUrl={alternateUrl} />
+
+  <main class="relative flex flex-col pt-16">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[700px] glow-bg -z-10 pointer-events-none"></div>
+
+    <Section variant="default" spacing="compact" class="pt-12 md:pt-16" containerClass="space-y-8">
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-on-surface-variant">
+        <a href={homeUrl} class="hover:text-foreground transition-colors">{isEn ? 'Home' : 'Início'}</a>
+        <span>/</span>
+        <span class="text-foreground font-medium">{isEn ? 'Archive' : 'Arquivo'}</span>
+      </nav>
+
+      <header class="space-y-4 max-w-3xl">
+        <span class="ui-badge ui-badge-outline rounded-full bg-surface-tint/10 border-surface-tint/30 text-surface-tint px-3 py-1 text-xs uppercase tracking-wider">
+          {isEn ? 'Complete Project Index' : 'Índice Completo de Projetos'}
+        </span>
+        <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
+          {isEn ? 'Project & Systems Archive' : 'Arquivo de Projetos & Sistemas'}
+        </h1>
+        <p class="text-base text-on-surface-variant leading-relaxed">
+          {isEn
+            ? 'Chronological record of SaaS platforms, open-source infrastructure, white-label systems, and client deliveries.'
+            : 'Registro cronológico de plataformas SaaS, infraestrutura open-source, sistemas white-label e entregas comerciais para clientes.'}
+        </p>
+        <div class="pt-1">
+          <a href={homeUrl} class="inline-flex items-center gap-2 text-sm text-on-surface-variant hover:text-surface-tint transition-colors">
+            <Icon name="LucideArrowLeft" class="size-4" />
+            <span>{isEn ? 'Back to Featured Work' : 'Voltar aos Destaques'}</span>
+          </a>
+        </div>
+      </header>
+    </Section>
+
+    <Section variant="muted" spacing="compact" class="border-b-0">
+      <div class="glass-card rounded-xl border border-white/10 overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="border-b border-white/10 bg-white/[0.02]">
+            <tr>
+              <th class="px-5 py-3.5 text-[11px] font-mono uppercase tracking-wider text-surface-tint">{isEn ? 'Year' : 'Ano'}</th>
+              <th class="px-5 py-3.5 text-[11px] font-mono uppercase tracking-wider text-surface-tint">{isEn ? 'Project' : 'Projeto'}</th>
+              <th class="px-5 py-3.5 text-[11px] font-mono uppercase tracking-wider text-surface-tint">{isEn ? 'Category' : 'Categoria'}</th>
+              <th class="px-5 py-3.5 text-[11px] font-mono uppercase tracking-wider text-surface-tint hidden lg:table-cell">{isEn ? 'Built With' : 'Stack'}</th>
+              <th class="px-5 py-3.5 text-[11px] font-mono uppercase tracking-wider text-surface-tint">{isEn ? 'Link' : 'Acesso'}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10 text-sm">
+            {rows.map((row) => (
+              <tr class="ui-arch-row">
+                <td class="ui-arch-cell">{row.year}</td>
+                <td class="px-5 py-4">
+                  <div class="font-semibold text-white">{row.title}</div>
+                  <div class="text-xs text-on-surface-variant mt-0.5 max-w-md">{row.context}</div>
+                </td>
+                <td class="ui-arch-cell">{row.category}</td>
+                <td class="px-5 py-4 hidden lg:table-cell">
+                  <div class="flex flex-wrap gap-1.5">
+                    {row.stack.map((tech) => (
+                      <span class="ui-chip">{tech}</span>
+                    ))}
+                  </div>
+                </td>
+                <td class="px-5 py-4 whitespace-nowrap">
+                  <a
+                    href={row.href}
+                    target={row.external ? '_blank' : undefined}
+                    rel={row.external ? 'noopener noreferrer' : undefined}
+                    class="ui-arch-link"
+                  >
+                    <span>{row.linkLabel}</span>
+                    {row.external && <Icon name="LucideExternalLink" class="size-3" />}
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </Section>
+  </main>
+
+  <Footer lang={lang} />
+</div>

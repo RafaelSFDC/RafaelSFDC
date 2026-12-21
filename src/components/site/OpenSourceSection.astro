@@ -1,0 +1,199 @@
+---
+import type { Locale } from '@/i18n/translations'
+import { translations } from '@/i18n/translations'
+import { getEdgekitModules, type EdgekitModule } from '@/data/opensource'
+import { EDGEKIT_MODULE_COLORS, type EdgekitModuleId } from '@/components/ui/edgekit-logo'
+import Section from './Section.astro'
+import SectionHeader from './SectionHeader.astro'
+import Icon from './Icon.astro'
+import EdgekitLogo from './EdgekitLogo.astro'
+
+interface Props {
+  lang?: Locale
+  variant?: 'default' | 'muted' | 'card' | 'none'
+}
+
+const { lang = 'pt', variant = 'default' } = Astro.props
+const modules = getEdgekitModules(lang)
+const activeModule = modules[0]
+const t = translations[lang].sections.opensource
+
+const techDetails: Record<string, { icon: string; color: string }> = {
+  'Cloudflare Workers': { icon: 'SiCloudflare', color: '#F38020' },
+  'Cloudflare R2': { icon: 'SiCloudflare', color: '#F38020' },
+  Hono: { icon: 'SiHono', color: '#E36002' },
+  'D1 SQLite': { icon: 'SiSqlite', color: '#0EA5E9' },
+  SQLite: { icon: 'SiSqlite', color: '#0EA5E9' },
+  'Drizzle ORM': { icon: 'SiDrizzle', color: '#C5F74F' },
+  'React Studio': { icon: 'SiReact', color: '#61DAFB' },
+  'React 19': { icon: 'SiReact', color: '#61DAFB' },
+  'Better Auth': { icon: 'LucideShieldCheck', color: '#6366F1' },
+  'WebAuthn / FIDO2': { icon: 'SiWebauthn', color: '#3B82F6' },
+  JWKS: { icon: 'SiJsonwebtokens', color: '#D63AFF' },
+  'HMAC-SHA256': { icon: 'LucideLock', color: '#10B981' },
+  'Durable Objects': { icon: 'LucideZap', color: '#F38020' },
+  'QStash v2': { icon: 'SiUpstash', color: '#00E599' },
+  'WebSocket Hibernation': { icon: 'SiPusher', color: '#6875F5' },
+}
+
+const techInfo = (mod: EdgekitModule, tech: string) =>
+  techDetails[tech] ?? { icon: 'SiCloudflare', color: '#F38020' }
+---
+
+<Section id="opensource" variant={variant}>
+  <SectionHeader title={t.title}>
+    <Fragment slot="description">
+      {t.descriptionIntro}<strong class="text-white font-semibold">{t.descriptionEdgekit}</strong>{t.descriptionSuffix}
+    </Fragment>
+  </SectionHeader>
+
+  {/* Banner de Ecossistema */}
+  <div class="glass-card rounded-lg p-6 md:p-10 mb-8 border border-white/10" data-tab-root>
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-white/10">
+      <div class="flex items-center gap-4">
+        <div>
+          <h3 class="font-headline-md text-2xl md:text-3xl font-bold text-white mb-2">{t.bannerTitle}</h3>
+          <p class="text-on-surface-variant max-w-2xl text-sm md:text-base">{t.bannerSubtitle}</p>
+        </div>
+      </div>
+      <a
+        href={lang === 'en' ? '/en/projects/edgekit' : '/projetos/edgekit'}
+        class="ui-btn ui-btn-outline ui-btn-size-default group/button shrink-0 self-start lg:self-center"
+      >
+        <Icon name="LucideEye" class="size-4" /> {translations[lang].cards.details}
+      </a>
+    </div>
+
+    {/* Seletor de Módulos */}
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 pt-6 mb-8" role="tablist" aria-label={t.bannerTitle}>
+      {modules.map((module) => {
+        const modId = module.id as EdgekitModuleId
+        const isSelected = modId === activeModule.id
+        const modColor = EDGEKIT_MODULE_COLORS[modId]
+        return (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={isSelected ? 'true' : 'false'}
+            data-tab-btn
+            data-target={module.id}
+            data-color={modColor}
+            class:list={['ui-tab-btn', isSelected ? 'bg-white/10 text-white' : 'ui-tab-inactive']}
+            style={isSelected ? `border-color:${modColor}` : undefined}
+          >
+            <span class="ui-app-icon-sm-shrink" style={`background-color:${modColor}15;border-color:${modColor}30`}>
+              <EdgekitLogo size={20} color={modColor} />
+            </span>
+            <div class="min-w-0">
+              <div class="font-bold text-xs sm:text-sm truncate">{module.shortName}</div>
+              <div class="text-[10px] text-on-surface-variant truncate">{module.badge}</div>
+            </div>
+          </button>
+        )
+      })}
+    </div>
+
+    {/* Detalhe dos Módulos */}
+    {modules.map((module) => {
+      const modColor = EDGEKIT_MODULE_COLORS[module.id as EdgekitModuleId]
+      const isActive = module.id === activeModule.id
+      return (
+        <div
+          data-tab-panel
+          data-id={module.id}
+          role="tabpanel"
+          hidden={!isActive}
+          class:list={['bg-background/60 border rounded-lg p-6 md:p-8 transition-colors duration-200', isActive && 'animate-panel-in']}
+          style={`border-color:${modColor}40`}
+        >
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-6">
+            <div>
+              <div class="flex items-center gap-3 mb-2">
+                <span
+                  class="size-11 rounded-lg flex items-center justify-center shrink-0 border"
+                  style={`background-color:${modColor}15;border-color:${modColor}30`}
+                >
+                  <EdgekitLogo size={28} color={modColor} />
+                </span>
+                <div>
+                  <h4 class="font-headline-md text-xl md:text-2xl font-bold text-white">{module.name}</h4>
+                  <p class="text-xs sm:text-sm font-semibold mt-0.5" style={`color:${modColor}`}>{module.tagline}</p>
+                </div>
+              </div>
+
+              <p class="text-on-surface-variant text-sm md:text-base leading-relaxed max-w-3xl mt-4">{module.description}</p>
+            </div>
+
+            <a href={module.githubUrl} target="_blank" rel="noopener noreferrer" class="ui-btn ui-btn-default ui-btn-size-default group/button shrink-0">
+              <Icon name="FaGithub" class="size-4" /> {lang === 'en' ? 'Open Source' : 'Código Aberto'}
+              <Icon name="LucideArrowRight" class="size-4 transition-transform duration-200 group-hover/button:translate-x-0.5" />
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-white/10 items-start">
+            <div>
+              <p class="font-label-sm text-xs uppercase tracking-wider text-on-surface-variant mb-3 font-semibold">{t.highlightsTitle}</p>
+              <ul class="space-y-2">
+                {module.highlights.map((highlight) => (
+                  <li class="flex items-start gap-2.5 text-xs sm:text-sm text-on-surface">
+                    <Icon name="LucideCheckCircle2" class="size-4 shrink-0 mt-0.5" style={`color:${modColor}`} />
+                    <span>{highlight}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <p class="font-label-sm text-xs uppercase tracking-wider text-on-surface-variant mb-3 font-semibold">{t.techTitle}</p>
+              <div class="flex flex-wrap gap-2.5">
+                {module.technologies.map((tech) => {
+                  const info = techInfo(module, tech)
+                  return (
+                    <div
+                      role="img"
+                      title={tech}
+                      aria-label={tech}
+                      class="ui-app-icon-lg"
+                      style={`color:${info.color};background-color:${info.color}15;border-color:${info.color}35`}
+                    >
+                      <Icon name={info.icon} class="size-5" />
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      )
+    })}
+  </div>
+
+  {/* Grid Rápido com ícones oficiais do Edgekit */}
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+    {modules.map((module) => {
+      const modColor = EDGEKIT_MODULE_COLORS[module.id as EdgekitModuleId]
+      return (
+        <a
+          href={module.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="glass-card p-4 rounded-lg border border-white/10 hover:border-white/30 transition-all group flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="ui-app-icon-sm" style={`background-color:${modColor}15;border-color:${modColor}30`}>
+                <EdgekitLogo size={20} color={modColor} />
+              </span>
+              <Icon name="LucideExternalLink" class="size-3.5 text-on-surface-variant group-hover:text-white transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </div>
+            <div class="font-bold text-sm text-white mb-1 group-hover:text-surface-tint transition-colors">{module.name}</div>
+            <p class="text-xs text-on-surface-variant line-clamp-2 mb-3">{module.tagline}</p>
+          </div>
+          <div class="flex items-center gap-1.5 text-[11px] font-medium transition-colors" style={`color:${modColor}`}>
+            <Icon name="FaGithub" class="size-3" /> {lang === 'en' ? 'View Repository' : 'Ver Repositório'}
+          </div>
+        </a>
+      )
+    })}
+  </div>
+</Section>
