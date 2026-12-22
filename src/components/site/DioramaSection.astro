@@ -7,7 +7,7 @@ import {
   getDioramaApps,
   type DioramaApp,
 } from '@/data/diorama'
-import { DIORAMA_APP_COLORS, type DioramaAppId } from '@/components/ui/diorama-logo'
+import { DIORAMA_APP_COLORS, DIORAMA_APP_TEXT_COLORS, type DioramaAppId } from '@/components/ui/diorama-logo'
 import Section from './Section.astro'
 import SectionHeader from './SectionHeader.astro'
 import Icon from './Icon.astro'
@@ -101,6 +101,7 @@ const techInfo = (app: DioramaApp, tech: string) =>
     {/* Detalhe dos Aplicativos */}
     {apps.map((app) => {
       const appColor = DIORAMA_APP_COLORS[app.id]
+      const appTextColor = DIORAMA_APP_TEXT_COLORS[app.id]
       const isActive = app.id === activeApp.id
       return (
         <div
@@ -133,7 +134,7 @@ const techInfo = (app: DioramaApp, tech: string) =>
                       </span>
                     )}
                   </div>
-                  <p class="text-xs sm:text-sm font-semibold mt-0.5" style={`color:${appColor}`}>{app.tagline}</p>
+                  <p class="text-xs sm:text-sm font-semibold mt-0.5" style={`color:${appTextColor}`}>{app.tagline}</p>
                 </div>
               </div>
 
@@ -164,7 +165,7 @@ const techInfo = (app: DioramaApp, tech: string) =>
               <ul class="space-y-2">
                 {app.highlights.map((highlight) => (
                   <li class="flex items-start gap-2.5 text-xs sm:text-sm text-on-surface">
-                    <Icon name="LucideCheckCircle2" class="size-4 shrink-0 mt-0.5" style={`color:${appColor}`} />
+                    <Icon name="LucideCheckCircle2" class="size-4 shrink-0 mt-0.5" style={`color:${appTextColor}`} />
                     <span>{highlight}</span>
                   </li>
                 ))}
@@ -200,6 +201,7 @@ const techInfo = (app: DioramaApp, tech: string) =>
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
     {apps.map((app) => {
       const appColor = DIORAMA_APP_COLORS[app.id]
+      const appTextColor = DIORAMA_APP_TEXT_COLORS[app.id]
       return (
         <div class="glass-card p-4 rounded-lg border border-white/10 hover:border-white/30 transition-all group flex flex-col justify-between gap-4">
           <div>
@@ -222,7 +224,7 @@ const techInfo = (app: DioramaApp, tech: string) =>
           </div>
 
           <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10 text-[11px] font-medium">
-            <a href={app.productPageUrl} target="_blank" rel="noopener noreferrer" class="hover:underline inline-flex items-center gap-1" style={`color:${appColor}`}>
+            <a href={app.productPageUrl} target="_blank" rel="noopener noreferrer" class="hover:underline inline-flex items-center gap-1" style={`color:${appTextColor}`}>
               <span>{t.productPage}</span>
             </a>
             {app.storeUrl ? (

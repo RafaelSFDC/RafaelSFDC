@@ -39,7 +39,7 @@ const navItems = [
     <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
       <div class="relative flex flex-wrap items-center justify-between gap-4 py-3.5 lg:gap-0">
         <div class="flex w-full items-center justify-between gap-6 lg:w-auto">
-          <a href={homeHref} aria-label={`Rafael - ${isEn ? 'Home' : 'Início'}`} class="flex items-center space-x-2.5 focus:outline-none group/logo">
+          <a href={homeHref} aria-label={`Rafael - ${isEn ? 'Home' : 'Início'}`} class="flex items-center space-x-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background group/logo">
             <img src="/logo.svg" alt="" aria-hidden="true" width="24" height="24" class="h-6 w-auto shrink-0 group-hover/logo:scale-105 transition-transform" />
             <span class="font-semibold text-base sm:text-lg tracking-tight text-foreground">Rafael</span>
           </a>
@@ -55,7 +55,7 @@ const navItems = [
               aria-label={t.nav.menuOpen}
               data-open-label={t.nav.menuOpen}
               data-close-label={t.nav.menuClose}
-              class="relative z-20 block cursor-pointer p-1 focus:outline-none"
+              class="relative z-20 block cursor-pointer p-1 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <div
                 aria-hidden

@@ -45,6 +45,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
               width={opt?.width}
               height={opt?.height}
               loading={i === 0 ? 'eager' : 'lazy'}
+              fetchpriority={i === 0 ? 'high' : undefined}
               decoding="async"
               class="h-full w-full object-cover object-top"
             />
@@ -76,18 +77,24 @@ const pad = (n: number) => String(n).padStart(2, '0')
   </div>
 
   {hasMultiple && (
-    <div class="flex items-center justify-center gap-2 pt-1">
+    <div class="flex items-center justify-center gap-1 pt-1">
       {images.map((_, i) => (
         <button
           type="button"
           data-gallery-dot
           data-index={i}
           aria-label={selectLabel(i)}
-          class:list={[
-            'h-2 rounded-full transition-all cursor-pointer',
-            i === 0 ? 'w-8 bg-surface-tint' : 'w-2 bg-white/20 hover:bg-white/40',
-          ]}
-        />
+          aria-current={i === 0 ? 'true' : 'false'}
+          class="group/dot inline-flex h-7 min-w-7 items-center justify-center px-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full"
+        >
+          <span
+            data-gallery-dot-pill
+            class:list={[
+              'block h-2 rounded-full transition-all',
+              i === 0 ? 'w-8 bg-surface-tint' : 'w-2 bg-white/25 group-hover/dot:bg-white/50',
+            ]}
+          />
+        </button>
       ))}
     </div>
   )}
@@ -125,10 +132,14 @@ const pad = (n: number) => String(n).padStart(2, '0')
       if (counter) counter.textContent = `${pad(current + 1)} / ${pad(count)}`
 
       root.querySelectorAll('[data-gallery-dot]').forEach((dot, i) => {
-        dot.className =
-          i === current
-            ? 'h-2 rounded-full transition-all cursor-pointer w-8 bg-surface-tint'
-            : 'h-2 rounded-full transition-all cursor-pointer w-2 bg-white/20 hover:bg-white/40'
+        const active = i === current
+        dot.setAttribute('aria-current', String(active))
+        const pill = dot.querySelector('[data-gallery-dot-pill]')
+        if (pill) {
+          pill.className = active
+            ? 'block h-2 rounded-full transition-all w-8 bg-surface-tint'
+            : 'block h-2 rounded-full transition-all w-2 bg-white/25 group-hover/dot:bg-white/50'
+        }
       })
     })
   })()
